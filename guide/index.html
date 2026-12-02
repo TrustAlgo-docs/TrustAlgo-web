@@ -101,27 +101,49 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
 <div class="wrap">
 <article>
 <p class="lead">Everything you need once your account is active: how fees are paid, the few rules that keep the model working, the Telegram commands, and how to stop.</p>
-<div class="toc"><a href="#fees">FEES</a><a href="#rules">RULES</a><a href="#key">API KEY</a><a href="#commands">COMMANDS</a><a href="#stop">HOW TO STOP</a><a href="#taxes">TAXES</a></div>
+<div class="toc"><a href="#fees">FEES</a><a href="#terms">TERMS</a><a href="#rules">RULES</a><a href="#key">API KEY</a><a href="#commands">COMMANDS</a><a href="#stop">HOW TO STOP</a><a href="#taxes">TAXES</a></div>
 
 <h2 id="fees">How the fee is paid</h2>
 <p>At the end of each quarter (1 January, 1 April, 1 July, 1 October) TrustAlgo checks your account. A fee is due only if your balance ended <strong>above your high-water mark</strong>: 20% of the new profit, net of your deposits, withdrawals and transfers. If there is no new profit, there is nothing to pay.</p>
-<p>The fee is paid in <strong>USDC on Arbitrum One, from your wallet</strong>, not from your Hyperliquid balance. You choose one of two methods after approval, and you can switch at any time with /billing.</p>
+<p>When a fee is due, the invoice arrives in the Telegram terminal on the 1st of the month, with the amount and one button for each payment method. You have <strong>72 hours</strong> to pay. Payments from your registered wallet are <strong>detected automatically</strong>: no transaction hash to paste, no command to type.</p>
 <div class="steps">
   <article class="step"><div class="n">A</div><div>
-    <h3>Automatic (smart contract)</h3>
-    <p>You sign an approval for the TrustAlgo billing contract on Arbitrum One. Signing moves no funds; at the end of a profitable quarter the contract collects the fee due.</p>
-    <p><strong>Keep enough USDC in your wallet on Arbitrum</strong> at quarter end, plus a little ETH. If your USDC is all on Hyperliquid, withdraw the amount to your wallet first.</p>
+    <h3>From Hyperliquid (recommended)</h3>
+    <p>In Hyperliquid open <strong>Portfolio &rarr; Send</strong>, choose USDC and send the amount shown in the invoice to the address shown in the invoice. No gas, no withdrawal to your wallet: the USDC moves directly from your Hyperliquid account.</p>
+    <p>Within a few minutes the terminal confirms the payment and new positions resume.</p>
   </div></article>
   <article class="step"><div class="n">B</div><div>
-    <h3>Manual</h3>
-    <p>You receive the invoice in the Telegram terminal. Within <strong>72 hours</strong>, send the exact amount of USDC on Arbitrum One to the address shown in the invoice, then confirm with <code>/settle &lt;transaction hash&gt;</code>.</p>
+    <h3>Automatic (smart contract)</h3>
+    <p>You sign, once, an approval for the TrustAlgo billing contract on Arbitrum One. Signing moves no funds. On days 1, 2 and 3 of the quarter, at 10:00 Italian time, the contract collects the fee due: zero clicks.</p>
+    <p>For this to work, <strong>keep at least the invoice amount in USDC in your wallet on Arbitrum</strong> at quarter end. Seven days before quarter end the terminal tells you the estimated fee and whether your Arbitrum wallet is ready. If it is not, no transaction is sent and you can simply pay with method A.</p>
+  </div></article>
+  <article class="step"><div class="n">C</div><div>
+    <h3>Transfer on Arbitrum One</h3>
+    <p>Send the amount in USDC on Arbitrum One to the address in the invoice (the invoice has a MetaMask button with amount and address already filled in). From your registered wallet it is detected automatically. Only if you pay from a different wallet, confirm it with <code>/settle &lt;transaction hash&gt;</code>.</p>
   </div></article>
 </div>
+<table class="cmd">
+  <tr><td>Day 1, 08:00 (Italian time)</td><td>Quarterly invoice in the Telegram terminal. New positions pause until payment; open ones keep being managed.</td></tr>
+  <tr><td>Days 1&ndash;3, 10:00</td><td>Automatic collection for accounts with the smart contract approved and enough USDC on Arbitrum.</td></tr>
+  <tr><td>After 48 hours</td><td>Reminder: 24 hours left, with amount and payment buttons.</td></tr>
+  <tr><td>After 72 hours</td><td>If still unpaid, the account is deactivated.</td></tr>
+</table>
 <div class="warn">
-  <p><strong>Not enough funds for the smart contract?</strong> You can still pay manually within 72 hours, as in method B.</p>
   <p><strong>Until the fee is paid</strong>, no new positions are opened; positions already open keep being managed.</p>
-  <p style="margin:0"><strong>If it is not paid within 72 hours, the account is deactivated</strong> and TrustAlgo stops trading it. Any position still open stays on your Hyperliquid account, for you to manage.</p>
+  <p><strong>If it is not paid within 72 hours, the account is deactivated</strong> and TrustAlgo stops trading it. Any position still open stays on your Hyperliquid account with its stop, for you to manage.</p>
+  <p style="margin:0"><strong>Paying later reactivates it automatically</strong>: as soon as the payment is detected, the account is active again. Partial payments are counted and reduce the amount due.</p>
 </div>
+<p>Pay only to the address shown in your invoice inside the Telegram terminal. TrustAlgo never asks you to send funds anywhere else, and never asks for your main wallet&rsquo;s private key or recovery phrase.</p>
+
+<h2 id="terms">Terms used on this site</h2>
+<table class="cmd">
+  <tr><td>High-water mark</td><td>The highest balance your account has reached at a quarter end, net of deposits and withdrawals. The fee applies only to profit above it, so you never pay twice for the same gain.</td></tr>
+  <tr><td>Main wallet</td><td>Your own wallet (MetaMask, Rabby, a hardware wallet...). It owns the Hyperliquid account and is the only one that can withdraw.</td></tr>
+  <tr><td>API wallet</td><td>A key created on Hyperliquid that can place and cancel orders on your account but can never withdraw or transfer funds. It is what you give TrustAlgo.</td></tr>
+  <tr><td>Approval</td><td>A signature that lets the billing contract collect up to the authorized amount of USDC from your Arbitrum wallet. It moves no funds by itself and can be revoked at any time.</td></tr>
+  <tr><td>Gas</td><td>The small network fee, paid in ETH, for transactions on Arbitrum (a few cents). Transfers inside Hyperliquid have no gas.</td></tr>
+  <tr><td>Transaction hash</td><td>The unique ID of a blockchain transaction (0x followed by 64 characters), shown by your wallet or on arbiscan.io.</td></tr>
+</table>
 
 <h2 id="rules">Rules while the model is running</h2>
 <ul class="check">
@@ -136,26 +158,27 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
 <h2 id="key">Renewing the API key</h2>
 <p>Hyperliquid API wallets last at most 180 days. The terminal reminds you <strong>7 days and 24 hours</strong> before expiry. To renew:</p>
 <ol class="plain">
-  <li>On app.hyperliquid.xyz/API create a new API wallet, copy its private key and authorize it with Days Valid set to <strong>MAX</strong>.</li>
+  <li>On app.hyperliquid.xyz/API create a new API wallet, copy its private key and authorize it with Days Valid set to <strong>MAX</strong> (MAX is 180 days, the longest Hyperliquid allows).</li>
   <li>In the Telegram terminal send <code>/renew</code>: it asks for your main wallet address and the new key, and deletes your messages after reading them.</li>
 </ol>
 <p>Nothing else changes: balance, high-water mark and allocation stay as they are.</p>
 
 <h2 id="commands">Telegram commands</h2>
 <table class="cmd">
-  <tr><td>/status</td><td>Account state (active, paused, fee due), high-water mark, pending fee and allocation</td></tr>
+  <tr><td>/menu</td><td>Main menu with buttons: account, positions, closed trades, fees and payments, settings, help</td></tr>
+  <tr><td>/status</td><td>Account state (active, paused, fee due), balance, high-water mark, accrued fee, next invoice and allocation</td></tr>
   <tr><td>/balance</td><td>Current balance of your Hyperliquid account</td></tr>
   <tr><td>/positions</td><td>Positions opened by the model, with entry price</td></tr>
   <tr><td>/history</td><td>Last closed trades</td></tr>
   <tr><td>/reallocate</td><td>Change the split between BTC, ETH and SOL, e.g. <code>50 25 25</code></td></tr>
   <tr><td>/renew</td><td>Replace the API key before it expires</td></tr>
-  <tr><td>/billing</td><td>Choose or change how fees are paid</td></tr>
-  <tr><td>/settle</td><td>Confirm a manual payment with its Arbitrum transaction hash</td></tr>
+  <tr><td>/billing</td><td>Fee due with payment buttons, or payment method and fees paid so far</td></tr>
+  <tr><td>/settle</td><td>Only for an Arbitrum payment sent from a wallet other than the registered one: confirm it with its transaction hash</td></tr>
   <tr><td>/lang</td><td>English, Italiano, Español, Fran&ccedil;ais</td></tr>
   <tr><td>/guide</td><td>Every command explained, in your language</td></tr>
   <tr><td>/help</td><td>Write to support; the answer arrives in the same chat</td></tr>
 </table>
-<p>Automatic messages: weekly report, API key expiry reminders, quarterly invoice.</p>
+<p>Automatic messages: weekly report, API key expiry reminders, quarter-end fee estimate, quarterly invoice, payment confirmation, 24-hour payment reminder.</p>
 
 <h2 id="stop">How to stop</h2>
 <ol class="plain">
