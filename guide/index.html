@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Using TrustAlgo | TrustAlgo</title>
-<meta name="description" content="Fees, rules, API key renewal, Telegram commands and how to stop: everything for active TrustAlgo clients.">
+<meta name="description" content="Subscription, rules, API key renewal, Telegram commands and how to stop: everything for active TrustAlgo clients.">
 <link rel="canonical" href="https://trustalgo.co/guide/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="TrustAlgo">
-<meta property="og:title" content="Using TrustAlgo: fees, rules and commands">
-<meta property="og:description" content="Fees, rules, API key renewal, Telegram commands and how to stop: everything for active TrustAlgo clients.">
+<meta property="og:title" content="Using TrustAlgo: plan, rules and commands">
+<meta property="og:description" content="Subscription, rules, API key renewal, Telegram commands and how to stop: everything for active TrustAlgo clients.">
 <meta property="og:url" content="https://trustalgo.co/guide/">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:image" content="https://trustalgo.co/og/home-v3.jpg">
+<meta property="og:image" content="https://trustalgo.co/og/home-v4.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@TrustAlgo_DEX">
-<meta name="twitter:image" content="https://trustalgo.co/og/home-v3.jpg">
+<meta name="twitter:image" content="https://trustalgo.co/og/home-v4.jpg">
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -98,16 +98,23 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
   <a class="back" href="/">&larr; TRUSTALGO.CO</a>
 </header>
 <div class="meta"><span class="badge">CLIENT GUIDE</span><span class="date">FOR ACTIVE ACCOUNTS</span></div>
-<h1>Using TrustAlgo.<span>Fees, rules, commands.</span></h1>
+<h1>Using TrustAlgo.<span>Plan, rules, commands.</span></h1>
 </div></section>
 <div class="wrap">
 <article>
-<p class="lead">Everything you need once your account is active: how fees are paid, the few rules that keep the model working, the Telegram commands, and how to stop.</p>
-<div class="toc"><a href="#fees">FEES</a><a href="#terms">TERMS</a><a href="#rules">RULES</a><a href="#key">API KEY</a><a href="#commands">COMMANDS</a><a href="#stop">HOW TO STOP</a><a href="#taxes">TAXES</a></div>
+<p class="lead">Everything you need once your account is active: how your subscription works, the few rules that keep the model working, the Telegram commands, and how to stop.</p>
+<div class="toc"><a href="#fees">SUBSCRIPTION</a><a href="#terms">TERMS</a><a href="#rules">RULES</a><a href="#key">API KEY</a><a href="#commands">COMMANDS</a><a href="#stop">HOW TO STOP</a><a href="#taxes">TAXES</a></div>
 
-<h2 id="fees">How the fee is paid</h2>
-<p>At the end of each quarter (1 January, 1 April, 1 July, 1 October) TrustAlgo checks your account. A fee is due only if your balance ended <strong>above your high-water mark</strong>: 20% of the new profit, net of your deposits, withdrawals and transfers. If there is no new profit, there is nothing to pay.</p>
-<p>When a fee is due, the invoice arrives in the Telegram terminal on the 1st of the month, with the amount and one button for each payment method. You have <strong>72 hours</strong> to pay. Payments from your registered wallet are <strong>detected automatically</strong>: no transaction hash to paste, no command to type.</p>
+<h2 id="fees">Your subscription</h2>
+<p>TrustAlgo is a <strong>fixed monthly subscription</strong>, set by the maximum capital on your Hyperliquid account. It does not depend on results: there is no share of your profits and no setup fee. Every account starts with a <strong>free 14-day trial</strong>.</p>
+<table class="cmd">
+  <tr><td>Core</td><td>59 &euro;/month or 590 &euro;/year &mdash; up to 10,000 $ on one account</td></tr>
+  <tr><td>Pro</td><td>129 &euro;/month or 1,290 &euro;/year &mdash; up to 50,000 $ on one account</td></tr>
+  <tr><td>Elite</td><td>249 &euro;/month or 2,490 &euro;/year &mdash; up to 250,000 $, on up to three accounts</td></tr>
+  <tr><td>Custom</td><td>Above 250,000 $: ask with /help</td></tr>
+</table>
+<p>The balance is read directly from Hyperliquid, with a 10% tolerance above the plan limit. If your balance stays above it, the terminal asks you to move to the next plan. Founding members (the first 50 subscribers) keep 30% off for as long as they stay subscribed.</p>
+<p>The invoice arrives in the Telegram terminal at the start of each period, monthly or yearly, with the amount and one button for each payment method. You have <strong>72 hours</strong> to pay. Payments from your registered wallet are <strong>detected automatically</strong>: no transaction hash to paste, no command to type.</p>
 <div class="steps">
   <article class="step"><div class="n">A</div><div>
     <h3>From Hyperliquid (recommended)</h3>
@@ -116,8 +123,8 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
   </div></article>
   <article class="step"><div class="n">B</div><div>
     <h3>Automatic (smart contract)</h3>
-    <p>You sign, once, an approval for the TrustAlgo billing contract on Arbitrum One. Signing moves no funds. On days 1, 2 and 3 of the quarter, at 10:00 Italian time, the contract collects the fee due: zero clicks.</p>
-    <p>For this to work, <strong>keep at least the invoice amount in USDC in your wallet on Arbitrum</strong> at quarter end. Seven days before quarter end the terminal tells you the estimated fee and whether your Arbitrum wallet is ready. If it is not, no transaction is sent and you can simply pay with method A.</p>
+    <p>You sign, once, an approval for the TrustAlgo billing contract on Arbitrum One. Signing moves no funds. On the first three days of each period, at 10:00 Italian time, the contract collects the invoice amount: zero clicks.</p>
+    <p>For this to work, <strong>keep at least the invoice amount in USDC in your wallet on Arbitrum</strong> before each renewal. Seven days before renewal the terminal tells you the amount and whether your Arbitrum wallet is ready. If it is not, no transaction is sent and you can simply pay with method A.</p>
   </div></article>
   <article class="step"><div class="n">C</div><div>
     <h3>Transfer on Arbitrum One</h3>
@@ -125,13 +132,13 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
   </div></article>
 </div>
 <table class="cmd">
-  <tr><td>Day 1, 08:00 (Italian time)</td><td>Quarterly invoice in the Telegram terminal. New positions pause until payment; open ones keep being managed.</td></tr>
-  <tr><td>Days 1&ndash;3, 10:00</td><td>Automatic collection for accounts with the smart contract approved and enough USDC on Arbitrum.</td></tr>
+  <tr><td>Renewal day, 08:00 (Italian time)</td><td>Invoice for the new period in the Telegram terminal. New positions pause until payment; open ones keep being managed.</td></tr>
+  <tr><td>First three days, 10:00</td><td>Automatic collection for accounts with the smart contract approved and enough USDC on Arbitrum.</td></tr>
   <tr><td>After 48 hours</td><td>Reminder: 24 hours left, with amount and payment buttons.</td></tr>
   <tr><td>After 72 hours</td><td>If still unpaid, the account is deactivated.</td></tr>
 </table>
 <div class="warn">
-  <p><strong>Until the fee is paid</strong>, no new positions are opened; positions already open keep being managed.</p>
+  <p><strong>Until the invoice is paid</strong>, no new positions are opened; positions already open keep being managed.</p>
   <p><strong>If it is not paid within 72 hours, the account is deactivated</strong> and TrustAlgo stops trading it. Any position still open stays on your Hyperliquid account with its stop, for you to manage.</p>
   <p style="margin:0"><strong>Paying later reactivates it automatically</strong>: as soon as the payment is detected, the account is active again. Partial payments are counted and reduce the amount due.</p>
 </div>
@@ -139,7 +146,7 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
 
 <h2 id="terms">Terms used on this site</h2>
 <table class="cmd">
-  <tr><td>High-water mark</td><td>The highest balance your account has reached at a quarter end, net of deposits and withdrawals. The fee applies only to profit above it, so you never pay twice for the same gain.</td></tr>
+  <tr><td>Plan limit</td><td>The maximum capital your plan covers, read from your Hyperliquid account balance with a 10% tolerance.</td></tr>
   <tr><td>Main wallet</td><td>Your own wallet (MetaMask, Rabby, a hardware wallet...). It owns the Hyperliquid account and is the only one that can withdraw.</td></tr>
   <tr><td>API wallet</td><td>A key created on Hyperliquid that can place and cancel orders on your account but can never withdraw or transfer funds. It is what you give TrustAlgo.</td></tr>
   <tr><td>Approval</td><td>A signature that lets the billing contract collect up to the authorized amount of USDC from your Arbitrum wallet. It moves no funds by itself and can be revoked at any time.</td></tr>
@@ -149,10 +156,10 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
 
 <h2 id="rules">Rules while the model is running</h2>
 <ul class="check">
-  <li><strong>Use a wallet dedicated to TrustAlgo.</strong> It keeps results, fees and positions clean.</li>
+  <li><strong>Use a wallet dedicated to TrustAlgo.</strong> It keeps results and positions clean.</li>
   <li><strong>Do not trade BTC, ETH or SOL by hand on the same account.</strong> The model would treat your positions as its own.</li>
   <li><strong>Do not change leverage or margin mode</strong> on BTC, ETH or SOL. The model sets them before each trade.</li>
-  <li><strong>Deposits and withdrawals are fine</strong> and never count as profit. Avoid withdrawing most of the balance while positions are open: they need margin.</li>
+  <li><strong>Deposits and withdrawals are fine.</strong> Stay within your plan limit. Avoid withdrawing most of the balance while positions are open: they need margin.</li>
   <li><strong>Keep at least 1,000 USDC</strong> on the account, or orders can fall below Hyperliquid&rsquo;s minimum sizes.</li>
   <li><strong>To change the split between coins</strong>, use /reallocate. Do not create a new API wallet for it.</li>
 </ul>
@@ -163,33 +170,33 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
   <li>On app.hyperliquid.xyz/API create a new API wallet, copy its private key and authorize it with Days Valid set to <strong>MAX</strong> (MAX is 180 days, the longest Hyperliquid allows).</li>
   <li>In the Telegram terminal send <code>/renew</code>: it asks for your main wallet address and the new key, and deletes your messages after reading them.</li>
 </ol>
-<p>Nothing else changes: balance, high-water mark and allocation stay as they are.</p>
+<p>Nothing else changes: balance, plan and allocation stay as they are.</p>
 
 <h2 id="commands">Telegram commands</h2>
 <table class="cmd">
-  <tr><td>/menu</td><td>Main menu with buttons: account, positions, closed trades, fees and payments, settings, help</td></tr>
-  <tr><td>/status</td><td>Account state (active, paused, fee due), balance, high-water mark, accrued fee, next invoice and allocation</td></tr>
+  <tr><td>/menu</td><td>Main menu with buttons: account, positions, closed trades, plan and payments, settings, help</td></tr>
+  <tr><td>/status</td><td>Account state (trial, active, paused, payment due), balance, plan, next renewal and allocation</td></tr>
   <tr><td>/balance</td><td>Current balance of your Hyperliquid account</td></tr>
   <tr><td>/positions</td><td>Positions opened by the model, with entry price</td></tr>
   <tr><td>/history</td><td>Last closed trades</td></tr>
   <tr><td>/reallocate</td><td>Change the split between BTC, ETH and SOL, e.g. <code>50 25 25</code></td></tr>
   <tr><td>/renew</td><td>Replace the API key before it expires</td></tr>
-  <tr><td>/billing</td><td>Fee due with payment buttons, or payment method and fees paid so far</td></tr>
+  <tr><td>/billing</td><td>Invoice due with payment buttons, or payment method and payments made so far</td></tr>
   <tr><td>/settle</td><td>Only for an Arbitrum payment sent from a wallet other than the registered one: confirm it with its transaction hash</td></tr>
   <tr><td>/lang</td><td>English, Italiano, Español, Fran&ccedil;ais</td></tr>
   <tr><td>/guide</td><td>Every command explained, in your language</td></tr>
   <tr><td>/help</td><td>Write to support; the answer arrives in the same chat</td></tr>
 </table>
-<p>Automatic messages: weekly report, API key expiry reminders, quarter-end fee estimate, quarterly invoice, payment confirmation, 24-hour payment reminder.</p>
+<p>Automatic messages: weekly report, API key expiry reminders, renewal notice, invoice, payment confirmation, 24-hour payment reminder.</p>
 
 <h2 id="stop">How to stop</h2>
 <ol class="plain">
-  <li><strong>Ask to pause</strong> with /help in the Telegram terminal. No new positions are opened from then on.</li>
+  <li><strong>Cancel the subscription</strong> from the Telegram terminal (/help). No new positions are opened after the period you have paid for.</li>
   <li><strong>Let open positions close</strong> on their own, or close them yourself on Hyperliquid.</li>
   <li><strong>Revoke the API wallet</strong> on app.hyperliquid.xyz/API.</li>
   <li><strong>Withdraw</strong> whenever you like: only your main wallet can, and Hyperliquid charges 1 USDC per withdrawal.</li>
 </ol>
-<p>Invoices already issued must still be paid.</p>
+<p>After you cancel, nothing more is charged.</p>
 
 <h2 id="taxes">Taxes</h2>
 <p>You are responsible for declaring and paying any taxes on your trading results according to the rules of your country. TrustAlgo does not provide tax advice.</p>

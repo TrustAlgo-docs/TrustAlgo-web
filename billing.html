@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TrustAlgo | Smart Contract Billing" />
-  <meta property="og:description" content="Quarterly High-Water Mark performance fee settlement on Arbitrum One." />
+  <meta property="og:description" content="Authorize automatic payment of TrustAlgo invoices on Arbitrum One." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -144,12 +144,12 @@
     <div class="spec-box">
       <div><span>NETWORK</span><strong>Arbitrum One (42161)</strong></div>
       <div><span>ASSET</span><strong>USDC (Native)</strong></div>
-      <div><span>FEE MODEL</span><strong>20% High-Water Mark (Quarterly)</strong></div>
+      <div><span>CHARGES</span><strong>Only invoices issued to you</strong></div>
       <div><span>CONTRACT</span><strong>0x679a...9DbF</strong></div>
     </div>
 
     <div class="note">
-      <strong>Zero immediate charge:</strong> Signing the <code>Approve</code> transaction moves zero funds today. It only grants permission to pull settled performance fees at the end of a profitable quarter.
+      <strong>Zero immediate charge:</strong> Signing the <code>Approve</code> transaction moves zero funds today. It only grants permission to collect the amount of an invoice already issued to you in the Telegram terminal. You can revoke it at any time.
     </div>
 
     <button id="approveBtn" class="btn btn-primary" onclick="executeWeb3Approval()">
@@ -172,7 +172,7 @@
     </div>
 
     <div class="manual-box">
-      <strong>Prefer manual payments?</strong> You do not have to sign this Smart Contract. You can close this page and pay each quarterly invoice from your Hyperliquid account (Portfolio &rarr; Send, no gas) or on Arbitrum. Payments from your registered wallet are detected automatically by the Telegram Terminal.
+      <strong>Prefer manual payments?</strong> You do not have to sign this Smart Contract. You can close this page and pay each invoice from your Hyperliquid account (Portfolio &rarr; Send, no gas) or on Arbitrum. Payments from your registered wallet are detected automatically by the Telegram Terminal.
       <div style="margin-top: 12px;">
         <a href="https://t.me/TrustAlgo_Terminal_Bot" class="btn btn-ghost" style="margin-bottom: 0;">
           [ RETURN TO TELEGRAM TERMINAL ]
