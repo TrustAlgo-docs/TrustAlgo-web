@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy – lista d’attesa | TrustAlgo</title>
+<meta name="description" content="Come TrustAlgo tratta i dati della lista d’attesa: quali dati, perché, per quanto e i tuoi diritti.">
+<link rel="canonical" href="https://trustalgo.co/privacy/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TrustAlgo">
+<meta property="og:title" content="Privacy – lista d’attesa">
+<meta property="og:description" content="Come TrustAlgo tratta i dati della lista d’attesa: quali dati, perché, per quanto e i tuoi diritti.">
+<meta property="og:url" content="https://trustalgo.co/privacy/">
+<meta property="og:image" content="https://trustalgo.co/og/home-v3.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TrustAlgo_DEX">
+<meta name="twitter:image" content="https://trustalgo.co/og/home-v3.jpg">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1114;--panel:#11181b;--line:#1d2a2d;--text:#c3cbcf;--white:#e8ecef;--teal:#9fc2c2;--badge:#1b3335;--badgetx:#8fb3b1;--muted:#5f686f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--bg)}
+.band{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 88% -10%,rgba(121,184,184,.16),transparent 60%),#0c1014;border-bottom:1px solid rgba(121,184,184,.16);padding:30px 0 52px}
+.rays{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(121,184,184,.14) 14px 15px),repeating-linear-gradient(102deg,transparent 0 22px,rgba(121,184,184,.08) 22px 23px);-webkit-mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%);mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%)}
+.band-inner{position:relative;max-width:720px;margin:0 auto;padding:0 24px}
+.band h1{margin-bottom:0;font-weight:500;font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.03em}
+.band h1 span{color:#79b8b8}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:44px 24px 64px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.brand{display:flex;align-items:center;gap:12px;color:#d9dce0;font-weight:600;letter-spacing:.06em;font-size:15px}
+.brand img{height:34px;width:auto}
+.back{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.meta{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;margin-bottom:22px}
+.badge{background:var(--badge);color:var(--badgetx);padding:5px 10px;border-radius:3px}
+.date{color:var(--muted)}
+h1{font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.2;margin:0 0 28px;color:var(--white);letter-spacing:-.01em}
+h1 span{display:block;color:var(--teal)}
+.lead{font-size:19px;color:#d3d9dc;margin:0 0 40px}
+h2{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--badgetx);margin:44px 0 12px}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:20px}li{margin:0 0 8px}
+strong{color:var(--white);font-weight:600}
+.note{font-size:14px;color:var(--muted)}
+.w{color:#9fc2c2}.l{color:#6f7a80}
+.log td{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--text)}
+th{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+td{color:var(--white);font-variant-numeric:tabular-nums}
+.cta{margin:52px 0 0;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.cta p{margin:0 0 16px;color:#d3d9dc}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;font-size:15px;font-weight:500}
+.btn.primary{background:var(--teal);color:#0c1114}
+.btn.ghost{border:1px solid #2c3d40;color:var(--teal)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+
+.steps{display:grid;gap:12px;margin:8px 0 20px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:10px;border:1px solid var(--line);background:var(--panel);padding:18px 18px 16px;border-radius:6px}
+.step .n{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;color:var(--badgetx);font-size:13px;padding-top:2px}
+.step h3{font-size:17px;font-weight:500;color:var(--white);margin:0 0 6px}
+.step p{margin:0;font-size:15px;color:var(--text)}
+.step strong{color:var(--white)}
+.box{border:1px solid #2c3d40;border-radius:6px;padding:16px 18px;font-size:15px;margin:8px 0 0}
+
+.gloss{display:grid;gap:0;margin:8px 0 18px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gloss div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.gloss div:first-child{border-top:0}
+.gloss b{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--badgetx);font-weight:500;padding-top:2px}
+.gloss span{font-size:15px}
+.step p+p{margin-top:9px}
+.time{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-left:8px;font-weight:400}
+.warn{border:1px solid #4a3a2a;background:rgba(201,138,74,.06);border-radius:6px;padding:16px 18px;font-size:15px;margin:10px 0 0}
+.warn strong{color:#e0b88a}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relative}ul.check li:before{content:"\2713";position:absolute;left:0;color:var(--teal)}
+@media (max-width:520px){.gloss div{grid-template-columns:1fr;gap:2px}}
+
+table.cmd{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+table.cmd td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;color:var(--text)}
+table.cmd td:first-child{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:13px;color:var(--badgetx);white-space:nowrap;width:120px}
+code{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:13px;color:var(--white);word-break:break-all}
+ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 8px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<section class="band"><div class="rays"></div><div class="band-inner">
+<header>
+  <a class="brand" href="/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a>
+  <a class="back" href="/">&larr; TRUSTALGO.CO</a>
+</header>
+<div class="meta"><span class="badge">PRIVACY</span><span class="date">LISTA D’ATTESA</span></div>
+<h1>Privacy.<span>I dati della lista d’attesa.</span></h1>
+</div></section>
+<div class="wrap">
+<article>
+<p class="lead">Questa informativa riguarda solo la lista d'attesa di TrustAlgo. Raccogliamo il minimo indispensabile e non vendiamo né cediamo i dati a nessuno. <a href="#en">English below.</a></p>
+
+<h2>Titolare e contatti</h2>
+<p>Il titolare del trattamento è il fondatore di TrustAlgo, persona fisica con sede in Italia. Per qualsiasi richiesta sui tuoi dati scrivi al terminale ufficiale <a href="https://t.me/TrustAlgo_Terminal_Bot">@TrustAlgo_Terminal_Bot</a> con il comando /help, indicando l'email con cui ti sei iscritto.</p>
+
+<h2>Quali dati</h2>
+<ul>
+<li>L'email.</li>
+<li>Le risposte facoltative del modulo: fascia di capitale, uso di Hyperliquid, interesse per il prezzo, come ci hai conosciuto.</li>
+<li>La lingua della pagina e il canale di provenienza del link (per esempio X o Telegram). Nessun cookie di profilazione e nessun tracciamento pubblicitario.</li>
+</ul>
+
+<h2>Perché e su quale base</h2>
+<p>Per avvisarti del lancio, inviarti l'invito alla prova gratuita e poche email sul progetto (in media non più di due al mese), e per capire, in forma aggregata, se il servizio interessa. La base giuridica è il tuo consenso (art. 6.1.a GDPR), che puoi revocare in qualsiasi momento senza conseguenze.</p>
+
+<h2>Dove e per quanto</h2>
+<p>I dati sono conservati in un database su un server dedicato in Europa, con accesso riservato al titolare. Restano finché non chiedi la cancellazione, e comunque non oltre 24 mesi dall'iscrizione se non diventi cliente. Non vengono ceduti a terzi né trasferiti fuori dallo Spazio economico europeo; se in futuro useremo un servizio di invio email, lo indicheremo qui prima di usarlo.</p>
+
+<h2>I tuoi diritti</h2>
+<p>Puoi chiedere accesso, correzione, cancellazione, limitazione e portabilità dei dati e revocare il consenso, con la stessa richiesta via /help oppure con il link di disiscrizione presente in ogni email. Puoi anche presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+
+<h2 id="en">English</h2>
+<p>This notice covers only the TrustAlgo waitlist. The controller is the founder of TrustAlgo, a private individual based in Italy; contact via <a href="https://t.me/TrustAlgo_Terminal_Bot">@TrustAlgo_Terminal_Bot</a> (/help). We store your email, your optional form answers, the page language and the link source, on a dedicated server in Europe, to notify you of the launch and send a few project emails (about two per month at most). Legal basis: your consent (Art. 6(1)(a) GDPR), which you can withdraw at any time. Data are not sold or shared, and are kept until you ask for deletion and no longer than 24 months if you do not become a client. You can request access, correction, deletion, restriction and portability, and complain to the Italian data protection authority (garanteprivacy.it).</p>
+<p class="note">Ultimo aggiornamento / Last updated: 7 dicembre 2026.</p>
+</article>
+<footer>
+TrustAlgo – Informativa ai sensi degli artt. 13-14 del Regolamento UE 2016/679 (GDPR).
+</footer>
+</div>
+</body>
+</html>
