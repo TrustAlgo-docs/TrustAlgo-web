@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#0c0f14}
+.c{position:relative;width:1200px;height:630px;overflow:hidden;background:radial-gradient(ellipse at 30% 110%,#080d11 0%,#0b0f14 55%,#0c0f14 100%);font-family:'DejaVu Sans',sans-serif}
+svg{position:absolute;inset:0}
+.brand{position:absolute;left:64px;top:48px;display:flex;align-items:center;gap:20px}
+.brand img{height:72px}
+.brand span{color:#e6eaee;font-size:22px;letter-spacing:.02em}
+.meta{position:absolute;left:64px;top:168px;display:flex;align-items:center;gap:18px;font-family:'DejaVu Sans Mono',monospace;font-size:18px}
+.badge{background:#1b3335;color:#7fb6b4;padding:7px 14px 7px 14px;border-radius:4px;min-width:66px}
+.date{color:#7d8a93;letter-spacing:.02em}
+.h{position:absolute;left:64px;top:248px;font-size:54px;line-height:72px;letter-spacing:.005em}
+.l1{color:#e8ecef}.l2{color:#79b8b8}
+</style></head><body><div class="c" id="c">
+<svg width="1200" height="630"><defs><radialGradient id="f" cx="1035" cy="5" r="900" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff" stop-opacity=".85"/><stop offset=".85" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="m"><rect width="1200" height="630" fill="url(#f)"/></mask></defs><circle cx="1035" cy="5" r="275" fill="#182126"/><g id="r" stroke="#3b5054" stroke-width="1.1" mask="url(#m)"></g></svg>
+<div class="brand"><img src="logo.png"><span>TRUSTALGO</span></div>
+<div class="meta"><span class="badge" id="badge"></span><span class="date" id="date"></span></div>
+<div class="h"><div class="l1" id="l1"></div><div class="l2" id="l2"></div></div>
+</div><script>
+const p=new URLSearchParams(location.search);for(const k of['badge','date','l1','l2'])document.getElementById(k).textContent=p.get(k)||'';
+const g=document.getElementById('r');for(let i=0;i<=34;i++){const a=(72+i*3)*Math.PI/180;const L=(i%2==0)?1600:285;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',1035);l.setAttribute('y1',5);l.setAttribute('x2',1035+Math.cos(a)*L);l.setAttribute('y2',5+Math.sin(a)*L);g.appendChild(l);}
+</script></body></html>

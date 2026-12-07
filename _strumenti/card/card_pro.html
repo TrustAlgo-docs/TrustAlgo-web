@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#0b0e12}
+.c{position:relative;width:1200px;height:630px;overflow:hidden;background:#0b0e12;font-family:'Inter',sans-serif;-webkit-font-smoothing:antialiased}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(121,184,184,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(121,184,184,.045) 1px,transparent 1px);background-size:40px 40px;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 55%,#000 100%)}
+svg{position:absolute;inset:0}
+.bar{position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(#79b8b8,#2f5b5c)}
+.top{position:absolute;left:64px;right:64px;top:46px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{height:52px}
+.brand span{color:#e6eaee;font-size:20px;font-weight:600;letter-spacing:.14em}
+.tag{font-family:'DejaVu Sans Mono',monospace;font-size:14px;letter-spacing:.14em;color:#6f8a8c}
+.meta{position:absolute;left:64px;top:150px;display:flex;align-items:center;gap:16px;font-family:'DejaVu Sans Mono',monospace;font-size:16px;letter-spacing:.1em}
+.badge{background:#15292b;border:1px solid #2a4a4c;color:#8fc4c2;padding:7px 14px;border-radius:3px}
+.date{color:#7d8a93}
+.h{position:absolute;left:64px;right:140px;top:212px;font-size:60px;line-height:70px;font-weight:600;letter-spacing:-.02em}
+.l1{color:#eef1f3}.l2{color:#79b8b8;font-weight:500}
+.metrics{position:absolute;left:64px;right:64px;bottom:96px;display:flex;gap:0;border-top:1px solid #1f2d31;border-bottom:1px solid #1f2d31}
+.m{flex:1;padding:18px 0 18px 0;border-right:1px solid #1f2d31;padding-left:22px}
+.m:first-child{padding-left:0}.m:last-child{border-right:none}
+.m b{display:block;font-family:'DejaVu Sans Mono',monospace;font-weight:400;font-size:13px;letter-spacing:.14em;color:#6f7d85;margin-bottom:8px}
+.m span{white-space:nowrap;display:inline-block;font-size:34px;font-weight:600;color:#e8ecef;letter-spacing:-.01em}
+.m span.t{color:#8fc4c2}
+.foot{position:absolute;left:64px;right:64px;bottom:40px;display:flex;justify-content:space-between;font-family:'DejaVu Sans Mono',monospace;font-size:15px;letter-spacing:.12em;color:#5f6d75}
+.foot .u{color:#8fc4c2}
+.nometrics .h{top:232px;font-size:66px;line-height:78px}
+</style></head><body><div class="c" id="c">
+<div class="grid"></div>
+<svg width="1200" height="630"><defs><radialGradient id="f" cx="1060" cy="0" r="760" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="mk"><rect width="1200" height="630" fill="url(#f)"/></mask></defs><circle cx="1060" cy="0" r="250" fill="#141d22"/><circle cx="1060" cy="0" r="250" fill="none" stroke="#2a4146" stroke-width="1"/><g id="r" stroke="#38555a" stroke-width="1" mask="url(#mk)"></g></svg>
+<div class="bar"></div>
+<div class="top"><div class="brand"><img src="logo.png"><span>TRUSTALGO</span></div><div class="tag" id="tag">NON-CUSTODIAL · HYPERLIQUID</div></div>
+<div class="meta"><span class="badge" id="badge"></span><span class="date" id="date"></span></div>
+<div class="h"><div class="l1" id="l1"></div><div class="l2" id="l2"></div></div>
+<div class="metrics" id="metrics"></div>
+<div class="foot"><span class="u" id="url">TRUSTALGO.CO</span><span>SYSTEMATIC TRADING · YOUR KEYS, YOUR FUNDS</span></div>
+</div><script>
+const p=new URLSearchParams(location.search);for(const k of['badge','date','l1','l2'])document.getElementById(k).textContent=p.get(k)||'';
+if(p.get('url'))document.getElementById('url').textContent=p.get('url');
+const ms=document.getElementById('metrics');let n=0;
+for(let i=1;i<=4;i++){const l=p.get('m'+i+'l');if(!l)continue;n++;const d=document.createElement('div');d.className='m';d.innerHTML='<b></b><span></span>';d.querySelector('b').textContent=l;const s=d.querySelector('span');s.textContent=p.get('m'+i+'v');if(i==1)s.className='t';ms.appendChild(d);}
+if(!n){ms.style.display='none';document.getElementById('c').classList.add('nometrics');}
+const g=document.getElementById('r');for(let i=0;i<=40;i++){const a=(88+i*2.3)*Math.PI/180;const L=(i%2==0)?900:250;const l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',1060);l.setAttribute('y1',0);l.setAttribute('x2',1060+Math.cos(a)*L);l.setAttribute('y2',Math.sin(a)*L);g.appendChild(l);}
+
+const h=document.querySelector('.h');const lim=n?document.getElementById('metrics').offsetTop-28:560;let fs=n?60:66;
+while(h.offsetTop+h.offsetHeight>lim&&fs>36){fs-=2;h.style.fontSize=fs+'px';h.style.lineHeight=Math.round(fs*1.17)+'px';}
+document.querySelectorAll('.m').forEach(m=>{const s=m.querySelector('span');let f=34;while(s.offsetWidth>m.clientWidth-26&&f>20){f-=1;s.style.fontSize=f+'px';}});
+</script></body></html>
