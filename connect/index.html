@@ -128,7 +128,7 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 </div></section>
 <div class="wrap">
 <article>
-<p class="lead">Connect the wallet you use on Hyperliquid and sign once. This page creates an <strong>API wallet</strong> for TrustAlgo: it can trade on your account, it can <strong>never withdraw</strong>. Your funds never leave Hyperliquid.</p>
+<p class="lead">Connect the wallet you use on Hyperliquid and sign once. This page creates an <strong>API wallet</strong> for TrustAlgo: it can trade on your account, it can <strong>never withdraw</strong>. Your funds never leave Hyperliquid. No email, no sign-up form.</p>
 
 <noscript><div class="warn">This page needs JavaScript. You can also connect from the <a href="https://t.me/TrustAlgo_Terminal_Bot">Telegram terminal</a>.</div></noscript>
 
@@ -311,8 +311,10 @@ const TAC = (() => {
   }, 400);
 
   async function hlInfo(body) {
-    const r = await fetch(HL + '/info', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    if (!r.ok) throw new Error('Hyperliquid not reachable');
+    let r;
+    try { r = await fetch(HL + '/info', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+    catch (_) { throw new Error('Hyperliquid is not reachable right now. Check your connection and try again.'); }
+    if (!r.ok) throw new Error('Hyperliquid is not reachable right now. Try again in a minute.');
     return r.json();
   }
   async function balances(addr) {
@@ -402,8 +404,13 @@ const TAC = (() => {
     }
   }
   async function register(addr, priv, name, alloc) {
-    const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ client_name: name, api_key: addr, api_secret: priv, alloc_btc: alloc[0], alloc_eth: alloc[1], alloc_sol: alloc[2] }) });
+    let r;
+    try {
+      r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ client_name: name, api_key: addr, api_secret: priv, alloc_btc: alloc[0], alloc_eth: alloc[1], alloc_sol: alloc[2] }) });
+    } catch (_) {
+      throw new Error('The TrustAlgo server is not reachable right now. Nothing was saved. Try again in a few minutes, or write to @TrustAlgo_Terminal_Bot.');
+    }
     const j = await r.json().catch(() => ({}));
     if (!r.ok) {
       const d = Array.isArray(j.detail) ? j.detail.map(x => (x.msg || '').replace(/^Value error, /, '')).join(' ') : j.detail;
