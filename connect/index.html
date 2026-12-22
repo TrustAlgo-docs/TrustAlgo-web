@@ -133,6 +133,11 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 <noscript><div class="warn">This page needs JavaScript. You can also connect from the <a href="https://t.me/TrustAlgo_Terminal_Bot">Telegram terminal</a>.</div></noscript>
 
 <div class="wiz">
+  <div class="warn" style="margin:0 0 18px"><p style="margin:0 0 8px"><strong>Have these ready first</strong></p>
+  <p style="margin:0 0 6px"><strong>Your own wallet:</strong> a software wallet (MetaMask, Rabby) or a hardware wallet (Ledger, Trezor). Not an exchange account.</p>
+  <p style="margin:0 0 6px"><strong>At least 1,000 USDC on Arbitrum One</strong>, deposited from that wallet to Hyperliquid.</p>
+  <p style="margin:0"><strong>A few euros of ETH on Arbitrum One</strong> in the same wallet: it stays there and pays the network fee of the deposit.</p></div>
+
   <!-- 1 -->
   <section class="card" id="s1">
     <h3><span class="n">01</span>Connect your wallet<span class="ok">DONE</span></h3>
@@ -202,7 +207,7 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 <div class="warn"><p style="margin:0"><strong>Check the address bar: trustalgo.co/connect.</strong> TrustAlgo never messages you first and never asks for your recovery phrase. <a href="/official/">Official channels &rarr;</a></p></div>
 
 <h2>Before you start</h2>
-<p>You need a Hyperliquid account with at least <strong>10 USDC</strong> deposited and Telegram installed. New to crypto? <a href="/start/">Start from zero &rarr;</a></p>
+<p>You need Telegram installed and a Hyperliquid account with at least <strong>1,000 USDC</strong>, deposited from your own software or hardware wallet. On that wallet, both the USDC and the ETH for the network fee must be on <strong>Arbitrum One</strong>: funds sent on another network do not reach Hyperliquid. New to crypto? <a href="/start/">Start from zero &rarr;</a></p>
 </article>
 <footer>
 Trading perpetual futures can lose capital, including your entire deposit. Past performance, live or simulated, does not guarantee future results. Nothing on this page is financial advice.
@@ -279,7 +284,7 @@ const TAC = (() => {
   const API = 'https://api.trustalgo.co/api/onboard';
   const HL = 'https://api.hyperliquid.xyz';
   const BOT = 'https://t.me/TrustAlgo_Terminal_Bot';
-  const MIN_USDC = 10;
+  const MIN_USDC = 1000;
   const ARB = { chainId: '0xa4b1', chainName: 'Arbitrum One', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
                 rpcUrls: ['https://arb1.arbitrum.io/rpc'], blockExplorerUrls: ['https://arbiscan.io'] };
   const $ = (id) => document.getElementById(id);
