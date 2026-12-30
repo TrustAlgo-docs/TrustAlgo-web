@@ -76,7 +76,7 @@
       padding: 8px 12px; font-family: "JetBrains Mono", monospace; font-size: 11px !important;
       letter-spacing: 0.08em; text-transform: uppercase;
     }
-    .hero { padding: 72px 0 36px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: end; }
+    .hero { padding: 72px 0 36px; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 64px; align-items: end; }
     .kicker {
       font-family: "JetBrains Mono", monospace; color: var(--accent);
       letter-spacing: 0.22em; font-size: 12px; text-transform: uppercase; margin-bottom: 18px;
@@ -142,7 +142,7 @@
     .principles p { color: var(--muted); font-size: 14px; }
     
     .form-section {
-      margin: 28px 0 64px; border: 1px solid var(--line);
+      margin: 72px 0 0; border: 1px solid var(--line);
       padding: 36px 28px; background: linear-gradient(120deg, rgba(121,184,184,0.05), transparent 42%), rgba(12,14,18,0.8);
     }
     .form-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
@@ -206,11 +206,10 @@
     .note strong { color: var(--accent-2); font-weight: 500; }
 
     .spec {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
-      border: 1px solid var(--line); margin: 8px 0 36px;
+      display: grid; grid-template-columns: 1fr;
+      border-top: 1px solid var(--line); margin: 0 0 28px;
     }
-    .spec div { padding: 16px 18px; border-right: 1px solid var(--line-soft); }
-    .spec div:last-child { border-right: 0; }
+    .spec div { padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
     .spec span {
       display: block; font-family: "JetBrains Mono", monospace; font-size: 10px;
       letter-spacing: 0.16em; color: var(--accent); margin-bottom: 6px;
@@ -229,8 +228,10 @@
     
     @media (max-width: 860px) {
       nav .hide { display: none; }
-      .hero, .split, .grid-3, .form-grid, .scope, .spec, footer.site { grid-template-columns: 1fr; }
-      .spec div { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+      .hero, .split, .grid-3, .form-grid, .scope, footer.site { grid-template-columns: 1fr; }
+      .spec { grid-template-columns: 1fr 1fr; column-gap: 20px; margin-bottom: 0; }
+      .hero { gap: 28px; }
+      .card, .scope article { min-height: 0; }
       .principles div { grid-template-columns: 1fr; gap: 4px; }
       header { padding-top: 16px; }
       .hero { padding-top: 36px; }
@@ -263,7 +264,10 @@
     .faq summary:after { content: "+"; position: absolute; right: 4px; top: 16px; color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 18px; }
     .faq details[open] summary:after { content: "\2013"; }
     .faq details p { color: var(--muted); font-weight: 300; font-size: 15px; padding: 0 0 18px; max-width: 760px; }
-    .section-gap { padding-top: 56px; }
+    .section-gap { padding-top: 72px; }
+    .last { padding-bottom: 56px; }
+    .prep.one { grid-template-columns: 1fr; }
+    .grid-3 + .prep { margin-top: 14px; }
     .newbie { margin: -12px 0 24px; font-size: 14px; color: var(--muted); font-weight: 300; }
     .newbie a { color: var(--accent); text-decoration: none; font-weight: 400; }
     .newbie a:hover { text-decoration: underline; }
@@ -283,6 +287,15 @@
       header .nav-cta { display: none; }
       .btn-row-m .btn { width: 100%; text-align: center; box-sizing: border-box; }
       .hero-eyebrow { display: none; }
+      .form-section { border: 0; background: none; padding: 0; }
+      .prep { margin-bottom: 0; }
+      .section-gap { padding-top: 56px; }
+      .form-section { margin-top: 56px; }
+      table.tr { min-width: 0; font-size: 13px; }
+      table.tr th { font-size: 9px; letter-spacing: 0; padding: 12px 6px; }
+      table.tr td { padding: 14px 6px; }
+      table.tr th:first-child, table.tr td:first-child { padding-left: 14px; }
+      table.tr td.num:last-child { white-space: normal; }
     }
     @media (max-width: 760px) { .prep { grid-template-columns: 1fr; } }
     .scope { margin-top: 22px; }
@@ -300,7 +313,7 @@
         <span class="brand-name">TRUSTALGO</span>
       </a>
       <nav>
-        <a class="hide" href="#how">Cómo funciona</a> <a class="hide" href="#results">Resultados</a> <a class="hide" href="#model">Modelo</a> <a class="hide" href="#security">Seguridad</a> <a class="hide" href="#faq">FAQ</a> <!--L--><details class="lang"><summary aria-label="Idioma">ES</summary><div><a href="/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/" hreflang="it" lang="it" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/" hreflang="es" lang="es" aria-current="true" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><a class="nav-cta" href="/es/connect/?utm_source=nav">Conecta en 2 min</a>
+        <a class="hide" href="#how">Cómo funciona</a> <a class="hide" href="#results">Resultados</a> <a class="hide" href="#security">Seguridad</a> <a class="hide" href="#pricing">Precio</a> <a class="hide" href="#faq">FAQ</a> <!--L--><details class="lang"><summary aria-label="Idioma">ES</summary><div><a href="/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/" hreflang="it" lang="it" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/" hreflang="es" lang="es" aria-current="true" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><a class="nav-cta" href="/es/connect/?utm_source=nav">Conecta en 2 min</a>
       </nav>
     </header>
 
@@ -318,21 +331,6 @@
             <span class="dot"></span> <span>ESTADO: <span class="hi">MOTOR ACTIVO</span></span>
           </div>
         </div>
-        <aside class="panel" aria-label="Resultados reales">
-          <div class="panel-top">
-            <span>RESULTADOS REALES</span> <span>DESDE JUNIO DE 2026</span>
-          </div>
-          <div class="flow track">
-            <div class="node"><b>T3 2026</b><span><strong>+22,37%</strong> neto · 25 operaciones · drawdown máximo &minus;2,91%</span></div>
-            <div class="rail"></div>
-            <div class="node"><b>1 OCT &ndash; 15 NOV</b><span>15 operaciones · 4 ganadas, 11 perdidas · <strong>neto positivo</strong></span></div>
-            <div class="rail"></div>
-            <div class="node"><b>NOV 2026</b><span>22 operaciones · 6 ganadas, 16 perdidas · <strong>+0,6%</strong></span></div>
-            <div class="rail"></div>
-                      </div>
-          <p class="panel-foot"><a href="/es/notes/november-2026/">Lee el último informe &rarr;</a></p>
-        </aside>
-
         <div class="spec" aria-label="Condiciones principales">
           <div><span>EXCHANGE</span><strong>Solo Hyperliquid</strong></div>
           <div><span>CUSTODIA</span><strong>Tu propio wallet</strong></div>
@@ -369,22 +367,19 @@
         <p class="lede">Todas las cifras de abajo vienen de operaciones reales, no de un backtest. Las operaciones perdedoras están incluidas.</p>
         <div class="tr-wrap">
           <table class="tr">
-            <tr><th>PERIODO</th><th>EXCHANGE</th><th>OPERACIONES</th><th>GANADAS / PERDIDAS</th><th>RESULTADO NETO</th></tr>
+            <tr><th>PERIODO</th><th>OPERACIONES</th><th>GANADAS / PERDIDAS</th><th>RESULTADO NETO</th></tr>
             <tr>
               <td>23 jun &ndash; 29 sep 2026<small>T3 2026</small></td>
-              <td>Hyperliquid</td>
               <td class="num">25</td><td class="num">10 / 15</td>
               <td class="num pos">+22,37%<small>drawdown máximo &minus;2,91%</small></td>
             </tr>
             <tr>
               <td>1 oct &ndash; 15 nov 2026</td>
-              <td>Hyperliquid</td>
               <td class="num">15</td><td class="num">4 / 11</td>
               <td class="num pos">Positivo<small>racha de pérdidas más larga: 8</small></td>
             </tr>
             <tr>
               <td>Noviembre de 2026<small>mes completo, coincide en parte con la fila anterior</small></td>
-              <td>Hyperliquid</td>
               <td class="num">22</td><td class="num">6 / 16</td>
               <td class="num pos">+0,6%<small>drawdown máximo &minus;13,5%</small></td>
             </tr>
@@ -392,76 +387,13 @@
         </div>
         <p class="fine" style="margin-top:14px;color:var(--muted);font-size:13px;font-weight:300;">Los resultados netos incluyen las comisiones de trading y excluyen los pagos de funding. El drawdown del T3 se mide sobre operaciones cerradas; el resultado y el drawdown de noviembre, sobre el valor de la cuenta, con funding incluido. Desde el lanzamiento: 51 operaciones cerradas, 16 ganadas, 35 perdidas. El modelo está pensado para funcionar así: pérdidas pequeñas, ganancias menos frecuentes pero mayores.</p>
         <div class="results-links">
-          <a href="/es/notes/november-2026/">Informe de noviembre de 2026 &rarr;</a> <a href="/es/notes/live-results/">Informe oct &ndash; nov &rarr;</a> <a href="/es/notes/performance-q3.html">Informe T3 2026 &rarr;</a> <a href="/es/notes/by-design/">Por qué la mayoría de operaciones pierde &rarr;</a>
+          <a href="/es/notes/november-2026/">Informe de noviembre de 2026 &rarr;</a> <a href="/es/notes/">Todos los informes &rarr;</a> <a href="/es/notes/by-design/">Por qué la mayoría de operaciones pierde &rarr;</a>
         </div>
       </section>
 
-      <section class="split section-gap" id="model">
-        <div>
-          <p class="sec-label">03 — MODELOS</p>
-          <h2>Modelos sistemáticos. Congelados y auditados.</h2>
-          <p class="lede">Cada modelo pasa a real solo tras el mismo proceso: backtest con años de datos, versión congelada y comparación mensual entre real y backtest. Los modelos nuevos se añaden solo si lo superan.</p>
-        </div>
-        <div class="principles">
-          <div>
-            <strong>MODELO ACTUAL</strong>
-            <p>v1.1: trend following en perpetuos de BTC, ETH y SOL, en largo y en corto, con señales horarias, más modelos range en BTC y ETH que operan solo cuando el modelo de tendencia está sin posición. Cada posición está protegida por un stop colocado en Hyperliquid. <a href="/es/notes/by-design/">Tendencia &rarr;</a> <a href="/es/notes/range-models/">Range &rarr;</a></p>
-          </div>
-          <div>
-            <strong>RIESGO</strong>
-            <p>El drawdown se controla cada hora, cuenta por cuenta, frente a límites fijados de antemano: revisión, después exposición a la mitad, después sin nuevas entradas.</p>
-          </div>
-          <div>
-            <strong>PRECIO</strong>
-            <p>20% del beneficio por encima del máximo anterior de tu cuenta, facturado cada trimestre. Sin suscripción ni coste de alta. <a href="#pricing">Precio &rarr;</a></p>
-          </div>
-          <div>
-            <strong>TRANSPARENCIA</strong>
-            <p>Los resultados reales se publican cada mes, con todas las operaciones cerradas. Cada mes se comparan con el backtest. <a href="/es/notes/live-audit/">Última auditoría &rarr;</a></p>
-          </div>
-        </div>
-      </section>
-
-      <section class="split section-gap" id="story">
-        <div>
-          <p class="sec-label">04 — POR QUÉ TRUSTALGO</p>
-          <h2>Creado por un trader, para sustituir las alarmas nocturnas.</h2>
-        </div>
-        <div class="story">
-          <p>TrustAlgo no nació como un producto. Empezó en <strong>2020</strong>, con trading manual en exchanges centralizados.</p>
-          <p>Estudiar y probar estrategias se convirtió en una pasión. Ejecutarlas a mano no era sostenible: había que vigilar las posiciones día y noche, con <strong>alarmas en plena noche</strong> solo para cerrar una operación.</p>
-          <p>Durante el último <strong>año y medio</strong>, todo ese trabajo ha tenido un objetivo: convertir estrategias probadas en un sistema que las ejecuta exactamente como se diseñaron, día y noche, sin que nadie tenga que estar despierto.</p>
-          <p>TrustAlgo es ese sistema.</p>
-          <p class="sign">&mdash; EL FUNDADOR</p>
-        </div>
-      </section>
-
-      <section class="split section-gap" id="security">
-        <div>
-          <p class="sec-label">05 — SEGURIDAD</p>
-          <h2>Qué autorizas y qué ocurre con la clave.</h2>
-          <p class="lede">Autorizas un API wallet, no tu wallet principal. Su clave nunca se guarda en texto plano. Esto es lo que ocurre con ella, paso a paso, desde el momento de la firma.</p>
-        </div>
-        <div class="principles">
-          <div>
-            <strong>1. TRANSMISIÓN</strong>
-            <p>La clave viaja por una conexión cifrada HTTPS/TLS directamente al servicio de alta, que está aislado.</p>
-          </div>
-          <div>
-            <strong>2. CIFRADO</strong>
-            <p>En cuanto se valida, la clave se cifra en memoria con cifrado simétrico autenticado. Nunca se escribe en los registros.</p>
-          </div>
-          <div>
-            <strong>3. ALMACENAMIENTO</strong>
-            <p>La base de datos guarda solo la clave cifrada. La clave maestra necesaria para descifrarla se guarda aparte, fuera de la base de datos.</p>
-          </div>
-          <div>
-            <strong>4. EJECUCIÓN</strong>
-            <p>La clave se descifra en memoria solo por el proceso que envía órdenes a Hyperliquid, un instante antes de firmar, y se descarta justo después.</p>
-          </div>
-        </div>
-      </section>
-      <section>
+      <section id="security" class="section-gap">
+        <p class="sec-label">03 — SEGURIDAD</p>
+        <h2>Tus fondos siguen siendo tuyos.</h2>
         <div class="scope">
           <article>
             <div class="idx" style="color:var(--accent-2)">TÚ CONSERVAS</div>
@@ -491,69 +423,11 @@
             </ul>
           </article>
         </div>
-      </section>
-
-      <section id="faq" class="section-gap">
-        <p class="sec-label">06 — FAQ</p>
-        <h2>Preguntas antes de empezar.</h2>
-        <div class="faq">
-          <details>
-            <summary>Nunca he usado cripto. ¿Puedo participar?</summary>
-            <p>Sí. La <a href="/es/start/">guía para principiantes</a> te lleva desde cero: crear un wallet, comprar USDC, depositar en Hyperliquid y conectarte a TrustAlgo con una firma. Lleva unos 45 minutos, una sola vez. Si te atascas, pregunta en <a href="https://t.me/TrustAlgo_Terminal_Bot">Telegram</a>.</p>
-          </details>
-          <details>
-            <summary>¿Cuánto necesito para empezar?</summary>
-            <p>Al menos 1.000 USDC en tu cuenta de Hyperliquid. Los saldos menores chocan con los tamaños mínimos de orden de Hyperliquid en BTC, ETH y SOL. Los depositas desde tu propio wallet, de software (MetaMask, Rabby) o de hardware (Ledger, Trezor). El wallet debe tener los USDC y unos euros de ETH, ambos en Arbitrum One: el ETH paga la comisión de red de la transferencia. Después, operar en Hyperliquid no requiere ETH.</p>
-          </details>
-          <details>
-            <summary>¿Cuánto cuesta?</summary>
-            <p>El 20% de los nuevos beneficios. Cada trimestre (1 de enero, 1 de abril, 1 de julio, 1 de octubre) TrustAlgo compara el valor de tu cuenta con su máximo anterior, descontando depósitos y retiradas. Si la cuenta está por encima, recibes una factura por el 20% de ese beneficio, con 72 horas para pagar. Si no lo está, no pagas nada y las pérdidas deben recuperarse antes de cualquier nueva comisión. Sin suscripción ni coste de alta; se aplican las comisiones de trading de Hyperliquid. <a href="#pricing">Ejemplo &rarr;</a></p>
-          </details>
-          <details>
-            <summary>¿Cuándo puedo empezar?</summary>
-            <p>Ahora. <a href="/es/connect/?utm_source=faq">Conecta tu cuenta en 2 minutos</a>: una firma desde tu wallet y luego pulsa Start en el terminal de Telegram. Sin email ni formulario. Las cuentas se activan en 24 horas.</p>
-          </details>
-          <details>
-            <summary>Estoy activo, pero aún no hay operaciones. ¿Pasa algo?</summary>
-            <p>Probablemente no. Los modelos operan solo cuando se cumplen sus condiciones: en los backtests, unas 35 operaciones al mes entre BTC, ETH y SOL, repartidas de forma irregular, así que pueden pasar varios días sin ninguna. Consulta /status y /positions en el terminal de Telegram cuando quieras; un informe semanal llega solo.</p>
-          </details>
-          <details>
-            <summary>¿Puedo retirar o parar en cualquier momento?</summary>
-            <p>Sí. Tus fondos siguen en tu cuenta de Hyperliquid y solo tu wallet principal puede retirarlos. Para parar, pide en Telegram que se pausen las nuevas operaciones o revoca el API wallet en <a href="https://app.hyperliquid.xyz/API" target="_blank" rel="noopener">app.hyperliquid.xyz/API</a>. Si lo revocas, las posiciones abiertas quedan en tu cuenta y te corresponde gestionarlas. <a href="/es/guide/#stop">Cómo parar, paso a paso &rarr;</a></p>
-          </details>
-          <details>
-            <summary>¿Qué pérdidas debo esperar?</summary>
-            <p>Las pérdidas forman parte del diseño. La mayoría de operaciones se cierra con una pérdida pequeña y prevista, y las rachas largas de pérdidas son normales. En los backtests desde 2021, el drawdown más profundo del modelo actual fue de alrededor del 40%, y las pruebas de estrés muestran que puede superar el 60%. Usa solo capital que puedas permitirte ver caer. <a href="/es/notes/by-design/">Qué esperar, en cifras &rarr;</a></p>
-          </details>
-          <details>
-            <summary>¿Cuánto arriesga cada operación?</summary>
-            <p>El tamaño de las posiciones sigue reglas, no convicciones. Las posiciones de tendencia arriesgan alrededor del 1,5&ndash;2% del capital asignado a esa moneda, definido por su stop. Las posiciones de rango usan un tamaño fijo, con un stop colocado para que una sola pérdida quede como máximo en torno al 6% de la cuenta, con exposición estándar. El capital se reparte 50% BTC, 25% ETH y 25% SOL en todas las cuentas: es el reparto con el que se probaron los modelos.</p>
-          </details>
-          <details>
-            <summary>¿Caduca el API wallet?</summary>
-            <p>Sí. Hyperliquid limita los API wallets a 180 días y la página de conexión fija la duración máxima por ti. El terminal de Telegram te avisa 7 días y 24 horas antes del vencimiento: envía /renew y sigue el enlace para renovarlo en este sitio con una firma del wallet. Lo demás no cambia.</p>
-          </details>
-          <details>
-            <summary>¿Cómo me doy de baja?</summary>
-            <p>En cualquier momento, desde el terminal de Telegram: el modelo deja de abrir operaciones nuevas. Si ese día tu cuenta está por encima de su máximo anterior, un extracto final cubre la comisión acumulada hasta entonces. Tus fondos nunca han estado en TrustAlgo, así que no hay nada que retirar de nosotros. <a href="/es/guide/#stop">Cómo parar &rarr;</a></p>
-          </details>
-          <details>
-            <summary>¿Qué veré después de unirme?</summary>
-            <p>Un terminal privado de Telegram con un menú de botones (/menu): saldo, posiciones abiertas con entrada, stop y resultado, historial de operaciones y comisión acumulada, además de un informe semanal y otro mensual. Está disponible en inglés, italiano, español y francés.</p>
-          </details>
-          <details>
-            <summary>¿Se añadirán otros modelos?</summary>
-            <p>Sí, pero solo modelos que superen el mismo proceso: años de backtests, versión congelada y auditorías mensuales en real. Los resultados reales de cada modelo se publicarán por separado.</p>
-          </details>
-          <details>
-            <summary>¿Está segura mi clave API?</summary>
-            <p>El API wallet puede operar pero no puede retirar, y su clave se cifra al llegar y nunca se guarda en texto plano. <a href="#security">Cómo se trata la clave &rarr;</a></p>
-          </details>
-        </div>
+        <div class="results-links"><a href="/es/about/#key">Cómo se protege la clave &rarr;</a></div>
       </section>
 
       <section id="pricing" class="form-section">
-        <p class="sec-label">07 — PRECIO</p>
+        <p class="sec-label">04 — PRECIO</p>
         <h2>20% de los nuevos beneficios. Sin suscripción.</h2>
         <p class="lede">Sin suscripción, sin coste de alta, sin comisión sobre tu capital. Al final de cada trimestre recibes tus resultados; pagas solo si tu cuenta está por encima de su máximo anterior.</p>
 
@@ -575,7 +449,7 @@
           </article>
         </div>
 
-        <div class="prep">
+        <div class="prep one">
           <div>
             <p class="idx">EJEMPLO</p>
             <ul>
@@ -584,19 +458,47 @@
               <li>El siguiente trimestre termina en 11.500: <strong>sin comisión</strong>, y el umbral no baja</li>
             </ul>
           </div>
-          <div>
-            <p class="idx">CÓMO EMPEZAR</p>
-            <ol>
-              <li><strong>Deposita al menos 1.000 USDC en Hyperliquid</strong> desde tu propio wallet, de software o hardware. Necesitas USDC y un poco de ETH, ambos en Arbitrum One. ¿Nunca has usado cripto? <a href="/es/start/">Guía para principiantes</a>.</li>
-              <li><strong>Conecta en 2 minutos</strong> en <a href="/es/connect/?utm_source=pricing">trustalgo.co/connect</a>: una firma, sin email.</li>
-              <li><strong>Pulsa Start en Telegram:</strong> tu cuenta se activa en 24 horas.</li>
-            </ol>
-          </div>
         </div>
 
-        <div style="margin-top: 36px;">
+        <div class="actions btn-row-m" style="margin: 28px 0 0;">
           <a class="btn btn-primary" href="/es/connect/?utm_source=sito">Conecta en 2 minutos</a> <a class="btn btn-ghost" href="https://t.me/TrustAlgo_Official" target="_blank" rel="noopener">Sigue los resultados reales</a>
         </div>
+      </section>
+
+      <section id="faq" class="section-gap last">
+        <p class="sec-label">05 — FAQ</p>
+        <h2>Preguntas antes de empezar.</h2>
+        <div class="faq">
+          <details>
+            <summary>Nunca he usado cripto. ¿Puedo participar?</summary>
+            <p>Sí. La <a href="/es/start/">guía para principiantes</a> te lleva desde cero: crear un wallet, comprar USDC, depositar en Hyperliquid y conectarte a TrustAlgo con una firma. Lleva unos 45 minutos, una sola vez. Si te atascas, pregunta en <a href="https://t.me/TrustAlgo_Terminal_Bot">Telegram</a>.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto necesito para empezar?</summary>
+            <p>Al menos 1.000 USDC en tu cuenta de Hyperliquid. Los saldos menores chocan con los tamaños mínimos de orden de Hyperliquid en BTC, ETH y SOL. Los depositas desde tu propio wallet, de software (MetaMask, Rabby) o de hardware (Ledger, Trezor). El wallet debe tener los USDC y unos euros de ETH, ambos en Arbitrum One: el ETH paga la comisión de red de la transferencia. Después, operar en Hyperliquid no requiere ETH.</p>
+          </details>
+          <details>
+            <summary>¿Qué pérdidas debo esperar?</summary>
+            <p>Las pérdidas forman parte del diseño. La mayoría de operaciones se cierra con una pérdida pequeña y prevista, y las rachas largas de pérdidas son normales. En los backtests desde 2021, el drawdown más profundo del modelo actual fue de alrededor del 40%, y las pruebas de estrés muestran que puede superar el 60%. Usa solo capital que puedas permitirte ver caer. <a href="/es/notes/by-design/">Qué esperar, en cifras &rarr;</a></p>
+          </details>
+          <details>
+            <summary>¿Cuánto arriesga cada operación?</summary>
+            <p>El tamaño de las posiciones sigue reglas, no convicciones. Las posiciones de tendencia arriesgan alrededor del 1,5&ndash;2% del capital asignado a esa moneda, definido por su stop. Las posiciones de rango usan un tamaño fijo, con un stop colocado para que una sola pérdida quede como máximo en torno al 6% de la cuenta, con exposición estándar. El capital se reparte 50% BTC, 25% ETH y 25% SOL en todas las cuentas: es el reparto con el que se probaron los modelos.</p>
+          </details>
+          <details>
+            <summary>Estoy activo, pero aún no hay operaciones. ¿Pasa algo?</summary>
+            <p>Probablemente no. Los modelos operan solo cuando se cumplen sus condiciones: en los backtests, unas 35 operaciones al mes entre BTC, ETH y SOL, repartidas de forma irregular, así que pueden pasar varios días sin ninguna. Consulta /status y /positions en el terminal de Telegram cuando quieras; un informe semanal llega solo.</p>
+          </details>
+          <details>
+            <summary>¿Puedo retirar o parar en cualquier momento?</summary>
+            <p>Sí. Tus fondos siguen en tu cuenta de Hyperliquid y solo tu wallet principal puede retirarlos. Para parar, pide en Telegram que se pausen las nuevas operaciones o revoca el API wallet en <a href="https://app.hyperliquid.xyz/API" target="_blank" rel="noopener">app.hyperliquid.xyz/API</a>. Si lo revocas, las posiciones abiertas quedan en tu cuenta y te corresponde gestionarlas. <a href="/es/guide/#stop">Cómo parar, paso a paso &rarr;</a></p>
+          </details>
+          <details>
+            <summary>¿Qué veré después de unirme?</summary>
+            <p>Un terminal privado de Telegram con un menú de botones (/menu): saldo, posiciones abiertas con entrada, stop y resultado, historial de operaciones y comisión acumulada, además de un informe semanal y otro mensual. Está disponible en inglés, italiano, español y francés.</p>
+          </details>
+        </div>
+        <div class="results-links"><a href="/es/about/#more">Más preguntas &rarr;</a></div>
       </section>
 
     </main>
@@ -608,7 +510,7 @@
       </div>
       <div>
         <strong>Explorar</strong>
-        <p><a href="/es/notes/november-2026/">Resultados reales</a><br /><a href="/es/notes/">Notas</a><br /><a href="/es/start/">Guía para principiantes</a><br /><a href="/es/setup/">Guía de configuración</a><br /><a href="/es/guide/">Guía de clientes</a><br /><a href="/es/official/">Canales oficiales</a><br /><a href="/es/privacy/">Privacidad</a></p>
+        <p><a href="/es/notes/november-2026/">Resultados reales</a><br /><a href="/es/notes/">Notas</a><br /><a href="/es/about/">Cómo funciona TrustAlgo</a><br /><a href="/es/start/">Guía para principiantes</a><br /><a href="/es/setup/">Guía de configuración</a><br /><a href="/es/guide/">Guía de clientes</a><br /><a href="/es/official/">Canales oficiales</a><br /><a href="/es/privacy/">Privacidad</a></p>
       </div>
       <div>
         <strong>Revocar</strong>

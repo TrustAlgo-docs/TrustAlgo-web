@@ -11,7 +11,7 @@ import json, os, re, sys
 QUI = os.path.dirname(os.path.abspath(__file__)); SITO = os.path.dirname(os.path.dirname(QUI))
 PAGINE = {'index.html': '/', 'connect/index.html': '/connect/', 'start/index.html': '/start/', 'setup/index.html': '/setup/',
           'guide/index.html': '/guide/', 'official/index.html': '/official/', 'billing.html': '/billing.html',
-          'privacy/index.html': '/privacy/', 'notes/index.html': '/notes/', 'notes/november-2026/index.html': '/notes/november-2026/',
+          'privacy/index.html': '/privacy/', 'about/index.html': '/about/', 'notes/index.html': '/notes/', 'notes/november-2026/index.html': '/notes/november-2026/',
           'notes/live-results/index.html': '/notes/live-results/', 'notes/live-audit/index.html': '/notes/live-audit/',
           'notes/by-design/index.html': '/notes/by-design/', 'notes/range-models/index.html': '/notes/range-models/',
           'notes/api-wallet.html': '/notes/api-wallet.html', 'notes/performance-q3.html': '/notes/performance-q3.html'}

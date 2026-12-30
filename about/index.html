@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How TrustAlgo works | TrustAlgo</title>
+<meta name="description" content="The models, how risk is controlled, how your key is protected, and where TrustAlgo comes from.">
+<link rel="canonical" href="https://trustalgo.co/about/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="TrustAlgo">
+<meta property="og:title" content="How TrustAlgo works">
+<meta property="og:description" content="The models, how risk is controlled, how your key is protected, and where TrustAlgo comes from.">
+<meta property="og:url" content="https://trustalgo.co/about/">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image" content="https://trustalgo.co/og/home-v5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TrustAlgo_DEX">
+<meta name="twitter:image" content="https://trustalgo.co/og/home-v5.jpg">
+<link rel="icon" href="/logo.png">
+<link href="/assets/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#0c1114;--panel:#11181b;--line:#1d2a2d;--text:#c3cbcf;--white:#e8ecef;--teal:#9fc2c2;--badge:#1b3335;--badgetx:#8fb3b1;--muted:#5f686f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--bg)}
+.band{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 88% -10%,rgba(121,184,184,.16),transparent 60%),#0c1014;border-bottom:1px solid rgba(121,184,184,.16);padding:30px 0 52px}
+.rays{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(121,184,184,.14) 14px 15px),repeating-linear-gradient(102deg,transparent 0 22px,rgba(121,184,184,.08) 22px 23px);-webkit-mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%);mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%)}
+.band-inner{position:relative;max-width:720px;margin:0 auto;padding:0 24px}
+.band h1{margin-bottom:0;font-weight:500;font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.03em}
+.band h1 span{color:#79b8b8}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:44px 24px 64px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.brand{display:flex;align-items:center;gap:12px;color:#d9dce0;font-weight:600;letter-spacing:.06em;font-size:15px}
+.brand img{height:34px;width:auto}
+.back{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.meta{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;margin-bottom:22px}
+.badge{background:var(--badge);color:var(--badgetx);padding:5px 10px;border-radius:3px}
+.date{color:var(--muted)}
+h1{font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.2;margin:0 0 28px;color:var(--white);letter-spacing:-.01em}
+h1 span{display:block;color:var(--teal)}
+.lead{font-size:19px;color:#d3d9dc;margin:0 0 40px}
+h2{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--badgetx);margin:44px 0 12px}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:20px}li{margin:0 0 8px}
+strong{color:var(--white);font-weight:600}
+.note{font-size:14px;color:var(--muted)}
+.w{color:#9fc2c2}.l{color:#6f7a80}
+.log td{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--text)}
+th{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+td{color:var(--white);font-variant-numeric:tabular-nums}
+.cta{margin:52px 0 0;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.cta p{margin:0 0 16px;color:#d3d9dc}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;font-size:15px;font-weight:500}
+.btn.primary{background:var(--teal);color:#0c1114}
+.btn.ghost{border:1px solid #2c3d40;color:var(--teal)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+
+.steps{display:grid;gap:12px;margin:8px 0 20px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:10px;border:1px solid var(--line);background:var(--panel);padding:18px 18px 16px;border-radius:6px}
+.step .n{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;color:var(--badgetx);font-size:13px;padding-top:2px}
+.step h3{font-size:17px;font-weight:500;color:var(--white);margin:0 0 6px}
+.step p{margin:0;font-size:15px;color:var(--text)}
+.step strong{color:var(--white)}
+.box{border:1px solid #2c3d40;border-radius:6px;padding:16px 18px;font-size:15px;margin:8px 0 0}
+
+.gloss{display:grid;gap:0;margin:8px 0 18px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gloss div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.gloss div:first-child{border-top:0}
+.gloss b{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--badgetx);font-weight:500;padding-top:2px}
+.gloss span{font-size:15px}
+.step p+p{margin-top:9px}
+.time{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-left:8px;font-weight:400}
+.warn{border:1px solid #4a3a2a;background:rgba(201,138,74,.06);border-radius:6px;padding:16px 18px;font-size:15px;margin:10px 0 0}
+.warn strong{color:#e0b88a}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relative}ul.check li:before{content:"\2713";position:absolute;left:0;color:var(--teal)}
+@media (max-width:520px){.gloss div{grid-template-columns:1fr;gap:2px}}
+
+table.cmd{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+table.cmd td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;color:var(--text)}
+table.cmd td:first-child{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:13px;color:var(--badgetx);white-space:nowrap;width:120px}
+code{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:13px;color:var(--white);word-break:break-all}
+ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 8px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.06em}
+.step.one{grid-template-columns:1fr}.step.one h3{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--badgetx)}
+.faq{border-top:1px solid var(--line)}.faq details{border-bottom:1px solid var(--line)}.faq summary{list-style:none;cursor:pointer;padding:16px 30px 16px 0;color:var(--white);position:relative}.faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";position:absolute;right:4px;color:var(--teal)}.faq details[open] summary:after{content:"\2013"}.faq details p{font-size:15px;margin:0 0 18px}
+h2{scroll-margin-top:20px}
+</style>
+
+<!--L--><script>/*lingua*/(function(){var d=document.documentElement.lang,q=/[?&]lang=en(&|$)/.test(location.search),s=null;try{if(q)localStorage.setItem('ta_lang','en');s=localStorage.getItem('ta_lang')}catch(e){}if(d!=='en'||q||/[?&]renew=1/.test(location.search))return;var l=(s||(navigator.language||'en')).slice(0,2).toLowerCase();if(l==='it'||l==='es'||l==='fr')location.replace('/'+l+location.pathname.replace(/index\.html$/,'')+location.search+location.hash)})()</script><link rel="alternate" hreflang="en" href="https://trustalgo.co/about/"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/about/"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/about/"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/about/"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/about/"><style>header,.top{position:relative;z-index:20!important}.top .hdr-r{margin-left:auto}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back,.hdr-r .nav a[href$="/"]:only-child{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--/L--></head>
+<body>
+<section class="band"><div class="rays"></div><div class="band-inner">
+<header>
+  <a class="brand" href="/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a>
+  <!--L--><span class="hdr-r"><!--/L--><a class="back" href="/">&larr; TRUSTALGO.CO</a><!--L--><details class="lang"><summary aria-label="Language">EN</summary><div><a href="/about/?lang=en" hreflang="en" lang="en" aria-current="true" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/about/" hreflang="it" lang="it" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/about/" hreflang="es" lang="es" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/about/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><!--L--></span><!--/L--></header>
+<div class="meta"><span class="badge">TRUSTALGO</span><span class="date">HOW IT WORKS</span></div>
+<h1>How TrustAlgo works.<span>Models, security, story.</span></h1>
+</div></section>
+<div class="wrap">
+<article>
+<p class="lead">Every model goes live only after the same process: backtested on years of data, frozen at a version, then audited live against its backtest every month. New models are added only when they pass it.</p>
+
+<h2 id="model">Models</h2>
+<div class="steps">
+  <article class="step one"><div><h3>CURRENT MODEL</h3><p>v1.1: trend-following on BTC, ETH and SOL perpetuals, long and short, on hourly signals, plus range models on BTC and ETH that trade only while the trend model is flat. Every position is protected by a stop placed on Hyperliquid. <a href="/notes/by-design/">Trend &rarr;</a> <a href="/notes/range-models/">Range &rarr;</a></p></div></article>
+  <article class="step one"><div><h3>RISK</h3><p>Drawdown is checked every hour, per account, against limits set in advance: review, then halve exposure, then stop new entries.</p></div></article>
+  <article class="step one"><div><h3>TRANSPARENCY</h3><p>Live results are published monthly, every closed trade included. Live is audited against the backtest each month. <a href="/notes/live-audit/">Latest audit &rarr;</a></p></div></article>
+</div>
+
+<h2 id="key">How the key is protected</h2>
+<p>You authorize an API wallet, not your main wallet. Its key is never stored in plaintext. Here is what happens to it, step by step, from the moment you sign.</p>
+<div class="steps">
+  <article class="step one"><div><h3>1. TRANSMISSION</h3><p>The key travels over an encrypted HTTPS/TLS connection directly to the isolated onboarding service.</p></div></article>
+  <article class="step one"><div><h3>2. ENCRYPTION</h3><p>As soon as it is validated, the key is encrypted in memory with authenticated symmetric encryption. It is never written to logs.</p></div></article>
+  <article class="step one"><div><h3>3. STORAGE</h3><p>The database stores only the encrypted key. The master key needed to decrypt it is kept separately, outside the database.</p></div></article>
+  <article class="step one"><div><h3>4. EXECUTION</h3><p>The key is decrypted in memory only by the process that sends orders to Hyperliquid, a moment before signing, and discarded right after.</p></div></article>
+</div>
+
+<h2 id="story">Why TrustAlgo</h2>
+<p>TrustAlgo did not start as a product. It started in <strong>2020</strong>, with manual trading on centralized exchanges.</p>
+<p>Studying and testing strategies turned into a passion. Executing them by hand did not scale: positions had to be watched around the clock, with <strong>alarms set in the middle of the night</strong> just to close a trade.</p>
+<p>For the past <strong>year and a half</strong>, that work has gone into one goal: turning tested strategies into a system that executes them exactly as designed, day and night, without anyone having to be awake.</p>
+<p>TrustAlgo is that system.</p>
+<p class="note">&mdash; THE FOUNDER</p>
+
+<h2 id="more">More questions</h2>
+<div class="faq">
+  <details><summary>What does it cost?</summary><p>20% of new profits. Every quarter (January 1, April 1, July 1, October 1) TrustAlgo compares your account value with its previous high, net of deposits and withdrawals. If the account is above it, you receive an invoice for 20% of that profit, with 72 hours to pay. If it is not, you pay nothing and past losses must be recovered before any new fee. No subscription and no setup fees; Hyperliquid&rsquo;s own trading fees apply. <a href="/#pricing">Example &rarr;</a></p></details>
+  <details><summary>When can I join?</summary><p>Now. <a href="/connect/?utm_source=faq">Connect your account in 2 minutes</a>: one signature from your wallet, then press Start in the Telegram terminal. No email and no sign-up form. Accounts are activated within 24 hours.</p></details>
+  <details><summary>Does the API wallet expire?</summary><p>Yes. Hyperliquid limits API wallets to 180 days, and the connection page sets the maximum for you. The Telegram terminal reminds you 7 days and 24 hours before expiry: send /renew and follow the link to renew it on this website with one wallet signature. Nothing else changes.</p></details>
+  <details><summary>How do I cancel?</summary><p>At any time, from the Telegram terminal: the model stops opening new trades. If your account is above its previous high on that day, a final statement covers the fee accrued until then. Your funds were never with TrustAlgo, so there is nothing to withdraw from us. <a href="/guide/#stop">How to stop &rarr;</a></p></details>
+  <details><summary>Will other models be added?</summary><p>Yes, but only models that pass the same process: years of backtests, a frozen version and monthly live audits. Each model&rsquo;s live results will be published separately.</p></details>
+</div>
+
+<div class="cta">
+  <p>Your funds stay on your Hyperliquid account. The API wallet can trade, it cannot withdraw, and you can revoke it at any time.</p>
+  <div class="btns">
+    <a class="btn primary" href="/connect/?utm_source=about">Connect in 2 minutes</a>
+    <a class="btn ghost" href="/notes/">All reports &rarr;</a>
+  </div>
+</div>
+</article>
+<footer>
+Trading perpetual futures can lose capital, including your entire deposit. Past performance, live or simulated, does not guarantee future results. Nothing on this page is financial advice.
+</footer>
+</div>
+</body>
+</html>
