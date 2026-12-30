@@ -280,6 +280,13 @@
     .prep ol li:before { counter-increment: s; content: "0" counter(s); font-family: "JetBrains Mono", monospace; font-size: 11px; top: 9px; }
     .prep li strong { color: var(--text); font-weight: 500; }
     .prep a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) {
+      header .nav-cta { display: none; }
+      .btn-row-m .btn { width: 100%; text-align: center; box-sizing: border-box; }
+      .status { display: grid !important; grid-template-columns: auto 1fr; gap: 10px 12px !important; align-items: center; }
+      .status > .sep { display: none; }
+      .status > span:not(.dot) { grid-column: 2; }
+    }
     @media (max-width: 760px) { .prep { grid-template-columns: 1fr; } }
     .scope { margin-top: 22px; }
   </style>
@@ -306,12 +313,12 @@
           <p class="kicker">Hyperliquid · trading systématique</p>
           <h1>Trading automatique<br />sur <span>Hyperliquid.</span></h1>
           <p class="lede">TrustAlgo exécute des modèles de trading systématiques sur votre propre compte Hyperliquid. Notre API wallet peut ouvrir et clôturer des opérations. Il ne peut pas retirer. Vos fonds restent chez vous, vous pouvez arrêter à tout moment et chaque opération réelle est publiée.</p>
-          <div class="actions">
+          <div class="btn-row-m actions">
             <a class="btn btn-primary" href="/fr/connect/?utm_source=hero">Connectez-vous en 2 minutes</a> <a class="btn btn-ghost" href="#results">Voir les résultats réels</a>
           </div>
           <p class="newbie">Une signature de votre wallet. Pas d'e-mail, pas de formulaire. Nouveau dans la crypto ? <a href="/fr/start/">Commencez par le guide du débutant &rarr;</a></p>
           <div class="status">
-            <span class="dot"></span> <span>ÉTAT : <span class="hi">MOTEUR ACTIF</span></span> <span>|</span> <span>NOUVEAUX COMPTES : OUVERTS</span> <span>|</span> <span>MODÈLE : <span class="hi">v1.1 TREND + RANGE</span></span>
+            <span class="dot"></span> <span>ÉTAT : <span class="hi">MOTEUR ACTIF</span></span> <span class="sep">|</span> <span>NOUVEAUX COMPTES : OUVERTS</span> <span class="sep">|</span> <span>MODÈLE : <span class="hi">v1.1 TREND + RANGE</span></span>
           </div>
         </div>
         <aside class="panel" aria-label="Résultats réels">
