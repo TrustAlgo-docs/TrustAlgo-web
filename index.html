@@ -280,6 +280,13 @@
     .prep ol li:before { counter-increment: s; content: "0" counter(s); font-family: "JetBrains Mono", monospace; font-size: 11px; top: 9px; }
     .prep li strong { color: var(--text); font-weight: 500; }
     .prep a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) {
+      header .nav-cta { display: none; }
+      .btn-row-m .btn { width: 100%; text-align: center; box-sizing: border-box; }
+      .status { display: grid !important; grid-template-columns: auto 1fr; gap: 10px 12px !important; align-items: center; }
+      .status > .sep { display: none; }
+      .status > span:not(.dot) { grid-column: 2; }
+    }
     @media (max-width: 760px) { .prep { grid-template-columns: 1fr; } }
     .scope { margin-top: 22px; }
   </style>
@@ -311,7 +318,7 @@
           <p class="kicker">Hyperliquid · systematic trading</p>
           <h1>Automated trading<br />on <span>Hyperliquid.</span></h1>
           <p class="lede">TrustAlgo runs systematic trading models on your own Hyperliquid account. Our API wallet can open and close trades. It cannot withdraw. Your funds stay with you, you can stop at any time, and every live trade is published.</p>
-          <div class="actions">
+          <div class="btn-row-m actions">
             <a class="btn btn-primary" href="/connect/?utm_source=hero">Connect in 2 minutes</a>
             <a class="btn btn-ghost" href="#results">See live results</a>
           </div>
@@ -319,9 +326,9 @@
           <div class="status">
             <span class="dot"></span>
             <span>STATUS: <span class="hi">ENGINE ACTIVE</span></span>
-            <span>|</span>
+            <span class="sep">|</span>
             <span>NEW ACCOUNTS: OPEN</span>
-            <span>|</span>
+            <span class="sep">|</span>
             <span>MODEL: <span class="hi">v1.1 TREND + RANGE</span></span>
           </div>
         </div>
