@@ -160,6 +160,7 @@ SERVER = ["Invalid client name format.", "Invalid Ethereum/Hyperliquid wallet ad
           "This is the key of a main wallet, not of an API wallet. Never share it. Create an API wallet on app.hyperliquid.xyz/API and use that key.",
           "This API wallet is not authorized on that account. Authorize it on app.hyperliquid.xyz/API, then retry.",
           "Hyperliquid is not reachable right now. Nothing was saved. Try again in a few minutes.",
+          "Many requests at this moment. Nothing was saved. Try again in one minute.",
           "Invalid Hyperliquid API credentials or wallet not connected.", "This wallet is not registered. Connect the main wallet you registered with.",
           "Internal server error during node registration."]
 

@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
 <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.trustalgo.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <script>if(self!==top){document.documentElement.style.display='none';try{top.location=self.location}catch(e){}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrustAlgo | Autorización del smart contract de facturación</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
   <meta property="og:locale" content="es_ES"><meta property="og:type" content="website" />
   <meta property="og:title" content="TrustAlgo | Smart contract de facturación" />
   <meta property="og:description" content="Autoriza el pago automático de las facturas de TrustAlgo en Arbitrum One." />
   <link href="/assets/fonts/fonts.css" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <script src="/assets/ethers/ethers-5.7.2.umd.min.js"></script>
   <style>
     :root {
       --bg: #07080A;
@@ -144,11 +146,12 @@
       <div><span>RED</span><strong>Arbitrum One (42161)</strong></div>
       <div><span>TOKEN</span><strong>USDC (nativo)</strong></div>
       <div><span>CARGOS</span><strong>Solo facturas emitidas a ti</strong></div>
+      <div><span>MÁXIMO</span><strong>2.000 USDC en total</strong></div>
       <div><span>CONTRATO</span><strong>0x679a...9DbF</strong></div>
     </div>
 
     <div class="note">
-      <strong>Sin cargo inmediato:</strong> firmar la transacción <code>Approve</code> no mueve fondos hoy. Solo da permiso para cobrar el importe de una factura ya emitida a ti en el terminal de Telegram. Puedes revocarlo en cualquier momento.
+      <strong>Sin cargo inmediato:</strong> firmar la transacción <code>Approve</code> no mueve fondos hoy. Solo da permiso para cobrar el importe de una factura ya emitida a ti en el terminal de Telegram. Puedes revocarlo en cualquier momento. El permiso se detiene en 2.000 USDC en total: por encima de esa cantidad pagas manualmente o autorizas de nuevo.
     </div>
 
     <button id="approveBtn" class="btn btn-primary" onclick="executeWeb3Approval()">
@@ -249,7 +252,7 @@
         const abi = ["function approve(address spender, uint256 amount) public returns (bool)"];
 
         const usdcContract = new ethers.Contract(usdcAddress, abi, signer);
-        const maxApproval = ethers.utils.parseUnits("100000", 6);
+        const maxApproval = ethers.utils.parseUnits("2000", 6);
 
         btn.textContent = t("[ SIGN APPROVE IN YOUR WALLET... ]");
         const tx = await usdcContract.approve(trustAlgoContract, maxApproval);

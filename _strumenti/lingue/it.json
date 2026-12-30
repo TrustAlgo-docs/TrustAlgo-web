@@ -385,7 +385,6 @@
 "<1>ASSET</1><2>USDC (Native)</2>": "<1>TOKEN</1><2>USDC (nativo)</2>",
 "<1>CHARGES</1><2>Only invoices issued to you</2>": "<1>ADDEBITI</1><2>Solo fatture emesse a te</2>",
 "<1>CONTRACT</1><2>0x679a...9DbF</2>": "<1>CONTRATTO</1><2>0x679a...9DbF</2>",
-"<1>Zero immediate charge:</1> Signing the <2>Approve</2> transaction moves zero funds today. It only grants permission to collect the amount of an invoice already issued to you in the Telegram terminal. You can revoke it at any time.": "<1>Nessun addebito immediato:</1> firmare la transazione <2>Approve</2> oggi non sposta fondi. Dà solo il permesso di incassare l'importo di una fattura già emessa a te nel terminale Telegram. Puoi revocarlo in qualsiasi momento.",
 "[ CONNECT WEB3 WALLET & AUTHORIZE USDC ]": "[ COLLEGA IL WALLET WEB3 E AUTORIZZA USDC ]",
 "⚠ Standard mobile browsers (Telegram / Safari) do not inject a Web3 wallet. Open this page inside your wallet's built-in browser:": "⚠ I normali browser del telefono (Telegram / Safari) non hanno un wallet Web3. Apri questa pagina nel browser interno del tuo wallet:",
 "<1> [ OPEN IN METAMASK MOBILE ] </1> <2> [ OPEN IN TRUST WALLET MOBILE ] </2>": "<1> [ APRI IN METAMASK MOBILE ] </1> <2> [ APRI IN TRUST WALLET MOBILE ] </2>",
@@ -682,5 +681,8 @@
 "<1>2. USDC and ETH in that wallet,</1> both on Arbitrum One: at least 1,000 USDC and 5&ndash;10 &euro; of ETH for the network fee.": "<1>2. USDC ed ETH in quel wallet,</1> entrambi su Arbitrum One: almeno 1.000 USDC e 5&ndash;10 &euro; di ETH per la commissione di rete.",
 "<1>3. The USDC deposited</1> on app.hyperliquid.xyz with the same wallet.": "<1>3. Gli USDC depositati</1> su app.hyperliquid.xyz con lo stesso wallet.",
 "<1>4. Telegram</1> installed.": "<1>4. Telegram</1> installato.",
-"Something missing? <1>Follow the step-by-step guide &rarr;</1>": "Ti manca qualcosa? <1>Segui la guida passo per passo &rarr;</1>"
+"Something missing? <1>Follow the step-by-step guide &rarr;</1>": "Ti manca qualcosa? <1>Segui la guida passo per passo &rarr;</1>",
+"Many requests at this moment. Nothing was saved. Try again in one minute.": "Troppe richieste in questo momento. Non è stato salvato nulla. Riprova tra un minuto.",
+"<1>MAXIMUM</1><2>2,000 USDC in total</2>": "<1>MASSIMO</1><2>2.000 USDC in totale</2>",
+"<1>Zero immediate charge:</1> Signing the <2>Approve</2> transaction moves zero funds today. It only grants permission to collect the amount of an invoice already issued to you in the Telegram terminal. You can revoke it at any time. The permission stops at 2,000 USDC in total: beyond that amount you pay manually or authorize again.": "<1>Nessun addebito immediato:</1> firmare la transazione <2>Approve</2> oggi non sposta fondi. Dà solo il permesso di incassare l'importo di una fattura già emessa a te nel terminale Telegram. Puoi revocarlo in qualsiasi momento. Il permesso si ferma a 2.000 USDC in totale: oltre questa cifra paghi manualmente o autorizzi di nuovo."
 }
