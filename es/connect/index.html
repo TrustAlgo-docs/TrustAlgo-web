@@ -372,6 +372,10 @@ const TAC = (() => {
   if (RENEW) {
     const set = (id, t) => { if (t) $(id).textContent = t; };
     document.documentElement.lang = LANG;
+    // the language menu and the internal links follow the language shown
+    document.querySelector('.lang summary').textContent = LANG.toUpperCase();
+    document.querySelectorAll('.lang a').forEach(x => { if (x.lang === LANG) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); x.href = '/connect/?renew=1&lang=' + x.lang; x.onclick = () => { try { localStorage.setItem('ta_lang', x.lang); } catch (_) {} }; });
+    if (LANG !== 'en') document.querySelectorAll('a.brand, a.back').forEach(x => { x.href = '/' + LANG + '/'; });
     document.title = L.title.replace('.', '') + ' | TrustAlgo';
     set('h-badge', L.badge); set('h-time', L.time); $('h-title').firstChild.textContent = L.title; $('h-title').querySelector('span').textContent = L.sub;
     set('h-lead', L.lead); set('rn-safe', L.safe); set('rn-ok', L.ok); set('rn-okp', L.okp); set('rn-tg', L.tg);
