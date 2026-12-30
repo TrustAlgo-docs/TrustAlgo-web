@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conecta tu cuenta en 2 minutos | TrustAlgo</title>
+<meta name="description" content="Conecta tu cuenta de Hyperliquid a TrustAlgo con una firma: un API wallet que puede operar pero nunca retirar.">
+<link rel="canonical" href="https://trustalgo.co/es/connect/">
+<meta property="og:locale" content="es_ES"><meta property="og:type" content="website">
+<meta property="og:site_name" content="TrustAlgo">
+<meta property="og:title" content="Conecta TrustAlgo en 2 minutos">
+<meta property="og:description" content="Una firma desde tu wallet. Tus fondos siguen en Hyperliquid: la clave que recibe TrustAlgo puede operar, nunca retirar.">
+<meta property="og:url" content="https://trustalgo.co/es/connect/">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image" content="https://trustalgo.co/og/home-v5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TrustAlgo_DEX">
+<meta name="twitter:image" content="https://trustalgo.co/og/home-v5.jpg">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.trustalgo.co https://api.hyperliquid.xyz; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1114;--panel:#11181b;--line:#1d2a2d;--text:#c3cbcf;--white:#e8ecef;--teal:#9fc2c2;--badge:#1b3335;--badgetx:#8fb3b1;--muted:#5f686f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--bg)}
+.band{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 88% -10%,rgba(121,184,184,.16),transparent 60%),#0c1014;border-bottom:1px solid rgba(121,184,184,.16);padding:30px 0 52px}
+.rays{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(121,184,184,.14) 14px 15px),repeating-linear-gradient(102deg,transparent 0 22px,rgba(121,184,184,.08) 22px 23px);-webkit-mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%);mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%)}
+.band-inner{position:relative;max-width:720px;margin:0 auto;padding:0 24px}
+.band h1{margin-bottom:0;font-weight:500;font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.03em}
+.band h1 span{color:#79b8b8}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:44px 24px 64px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.brand{display:flex;align-items:center;gap:12px;color:#d9dce0;font-weight:600;letter-spacing:.06em;font-size:15px}
+.brand img{height:34px;width:auto}
+.back{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.meta{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;margin-bottom:22px}
+.badge{background:var(--badge);color:var(--badgetx);padding:5px 10px;border-radius:3px}
+.date{color:var(--muted)}
+h1{font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.2;margin:0 0 28px;color:var(--white);letter-spacing:-.01em}
+h1 span{display:block;color:var(--teal)}
+.lead{font-size:19px;color:#d3d9dc;margin:0 0 40px}
+h2{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--badgetx);margin:44px 0 12px}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:20px}li{margin:0 0 8px}
+strong{color:var(--white);font-weight:600}
+.note{font-size:14px;color:var(--muted)}
+.w{color:#9fc2c2}.l{color:#6f7a80}
+.log td{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--text)}
+th{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+td{color:var(--white);font-variant-numeric:tabular-nums}
+.cta{margin:52px 0 0;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.cta p{margin:0 0 16px;color:#d3d9dc}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;font-size:15px;font-weight:500}
+.btn.primary{background:var(--teal);color:#0c1114}
+.btn.ghost{border:1px solid #2c3d40;color:var(--teal)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+
+.steps{display:grid;gap:12px;margin:8px 0 20px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:10px;border:1px solid var(--line);background:var(--panel);padding:18px 18px 16px;border-radius:6px}
+.step .n{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;color:var(--badgetx);font-size:13px;padding-top:2px}
+.step h3{font-size:17px;font-weight:500;color:var(--white);margin:0 0 6px}
+.step p{margin:0;font-size:15px;color:var(--text)}
+.step strong{color:var(--white)}
+.box{border:1px solid #2c3d40;border-radius:6px;padding:16px 18px;font-size:15px;margin:8px 0 0}
+
+.gloss{display:grid;gap:0;margin:8px 0 18px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gloss div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.gloss div:first-child{border-top:0}
+.gloss b{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--badgetx);font-weight:500;padding-top:2px}
+.gloss span{font-size:15px}
+.step p+p{margin-top:9px}
+.time{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-left:8px;font-weight:400}
+.warn{border:1px solid #4a3a2a;background:rgba(201,138,74,.06);border-radius:6px;padding:16px 18px;font-size:15px;margin:10px 0 0}
+.warn strong{color:#e0b88a}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relative}ul.check li:before{content:"\2713";position:absolute;left:0;color:var(--teal)}
+@media (max-width:520px){.gloss div{grid-template-columns:1fr;gap:2px}}
+.wiz{display:grid;gap:12px;margin:8px 0 20px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:20px}
+.card.off{opacity:.45;pointer-events:none}
+.card.done{border-color:#2c4a4a}
+.card h3{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:500;color:var(--white);margin:0 0 10px}
+.card h3 .n{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;color:var(--badgetx);background:var(--badge);padding:3px 8px;border-radius:3px}
+.card h3 .ok{margin-left:auto;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;color:var(--teal);display:none}
+.card.done h3 .ok{display:inline}
+.card p{font-size:15px;margin:0 0 12px}
+button.btn{border:0;cursor:pointer;font-family:inherit}
+button.btn:disabled{opacity:.5;cursor:default}
+.wallets{display:flex;flex-wrap:wrap;gap:10px}
+.wallets img{width:18px;height:18px;vertical-align:-3px;margin-right:8px;border-radius:3px}
+.kv{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:13px;display:grid;grid-template-columns:120px 1fr;gap:4px 12px;margin:4px 0 12px;word-break:break-all}
+.kv b{color:var(--muted);font-weight:400}
+.kv span{color:var(--white)}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;letter-spacing:.06em}
+input[type=text],input[type=number],input[type=password]{width:100%;background:#0c1114;border:1px solid #2c3d40;color:var(--white);border-radius:4px;padding:11px 12px;font-size:15px;font-family:inherit}
+input:focus{outline:1px solid var(--teal)}
+details{margin:12px 0 0}
+summary{cursor:pointer;color:var(--teal);font-size:14px}
+.msg{font-size:14px;margin:12px 0 0;min-height:1em}
+.msg.err{color:#e0a08a}
+.msg.info{color:var(--muted)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:14px 0 4px;font-family:inherit;letter-spacing:0;color:var(--text);cursor:pointer}
+[hidden]{display:none!important}
+.chk input{margin-top:4px}
+.big{font-size:19px;color:var(--white);margin:0 0 8px}
+.mono{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:13px}
+</style>
+
+<!--L--><link rel="alternate" hreflang="en" href="https://trustalgo.co/connect/"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/connect/"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/connect/"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/connect/"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/connect/"><style>header{position:relative;z-index:20!important}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--/L--></head>
+<body>
+<section class="band"><div class="rays"></div><div class="band-inner">
+<header>
+  <a class="brand" href="/es/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a> <!--L--><span class="hdr-r"><!--/L--><a class="back" href="/es/">&larr; TRUSTALGO.CO</a><!--L--><details class="lang"><summary aria-label="Idioma">ES</summary><div><a href="/connect/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/connect/" hreflang="it" lang="it" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/connect/" hreflang="es" lang="es" aria-current="true" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/connect/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><!--L--></span><!--/L--></header>
+<div class="meta"><span class="badge" id="h-badge">CONEXIÓN</span><span class="date">UNOS 2 MINUTOS</span></div>
+<h1 id="h-title">Conecta tu cuenta.<span>Una firma.</span></h1>
+</div></section>
+<div class="wrap">
+<article>
+<p class="lead" id="h-lead">Conecta el wallet que usas en Hyperliquid y firma una vez. Esta página crea un <strong>API wallet</strong> para TrustAlgo: puede operar en tu cuenta, <strong>nunca puede retirar</strong>. Tus fondos nunca salen de Hyperliquid. Sin email ni formulario.</p>
+
+<noscript><div class="warn">Esta página necesita JavaScript. También puedes conectarte desde el <a href="https://t.me/TrustAlgo_Terminal_Bot">terminal de Telegram</a>.</div></noscript>
+
+<div class="wiz">
+  <div class="warn" id="ready" style="margin:0 0 18px"><p style="margin:0 0 8px"><strong>Ten esto preparado</strong></p>
+  <p style="margin:0 0 6px"><strong>Tu propio wallet:</strong> de software (MetaMask, Rabby) o de hardware (Ledger, Trezor). No una cuenta de exchange.</p>
+  <p style="margin:0 0 6px"><strong>Al menos 1.000 USDC en Arbitrum One</strong>, depositados desde ese wallet en Hyperliquid.</p>
+  <p style="margin:0"><strong>Unos euros de ETH en Arbitrum One</strong> en el mismo wallet: se queda ahí y paga la comisión de red del depósito.</p></div>
+
+  <!-- 1 -->
+  <section class="card" id="s1">
+    <h3><span class="n">01</span>Conecta tu wallet<span class="ok">HECHO</span></h3>
+    <p id="s1-intro">Usa el mismo wallet con el que depositaste en Hyperliquid (Rabby, MetaMask, Coinbase Wallet...). Conectar no mueve dinero.</p>
+    <div class="wallets" id="wallets"></div>
+    <div id="s1-res" hidden>
+      <div class="kv">
+        <b>WALLET</b><span id="r-addr"></span> <b>HYPERLIQUID</b><span id="r-bal"></span>
+      </div>
+    </div>
+    <p class="msg" id="s1-msg"></p>
+  </section>
+
+  <!-- 2 -->
+  <section class="card off" id="s2">
+    <h3><span class="n">02</span>Autoriza TrustAlgo<span class="ok">HECHO</span></h3>
+    <p>Tu wallet muestra una solicitud llamada <span class="mono">ApproveAgent</span>. Es una firma gratuita: sin gas, sin transferencia. Autoriza un nuevo API wallet llamado <span class="mono">trustalgo</span> durante 180 días.</p>
+    <div id="new-only">
+    <label for="f-name">NOMBRE O APODO (se muestra en tu terminal)</label>
+    <input type="text" id="f-name" maxlength="50" autocomplete="nickname" placeholder="p. ej. Marco R.">
+    </div>
+    <label class="chk"><input type="checkbox" id="f-risk"><span>Entiendo que operar con futuros perpetuos puede hacer perder capital, incluido todo mi depósito, y que TrustAlgo no es asesoramiento financiero.</span></label>
+    <div class="btns" style="margin-top:14px"><button class="btn primary" id="b-auth">Firmar y conectar</button></div>
+    <p class="msg" id="s2-msg"></p>
+  </section>
+
+  <!-- 3 -->
+  <section class="card off" id="s3">
+    <h3><span class="n">03</span>Abre tu terminal de Telegram<span class="ok">HECHO</span></h3>
+    <p id="s3-intro">Último paso: abre el terminal y pulsa <strong>Start</strong>. Vincula esta cuenta a tu Telegram; ahí tienes saldo, posiciones y extractos trimestrales.</p>
+    <div class="btns"><a class="btn primary" id="b-tg" href="https://t.me/TrustAlgo_Terminal_Bot" target="_blank" rel="noopener">Abrir el terminal de Telegram</a></div>
+    <p class="msg info" id="s3-msg">El enlace funciona una sola vez. Tu cuenta se activa en 24 horas.</p>
+  </section>
+</div>
+
+<details id="manual">
+  <summary>¿Sin wallet en el navegador, o en el móvil? Conéctate manualmente</summary>
+  <div class="card" style="margin-top:12px">
+    <p>Crea tú el API wallet en <strong>app.hyperliquid.xyz/API</strong> (nombre <span class="mono">trustalgo</span>, Days Valid <strong>MAX</strong>), copia su clave privada y pégala aquí con la dirección de tu wallet <strong>principal</strong>. <a href="/es/setup/">Guía paso a paso &rarr;</a></p>
+    <p class="note">En el móvil también puedes abrir esta página en el navegador de tu app wallet (MetaMask: <a href="https://metamask.app.link/dapp/trustalgo.co/es/connect/">abrir en MetaMask</a>).</p>
+    <label for="m-addr">DIRECCIÓN DEL WALLET PRINCIPAL (0x..., 42 caracteres)</label>
+    <input type="text" id="m-addr" autocomplete="off" spellcheck="false">
+    <label for="m-key">CLAVE PRIVADA DEL API WALLET (64 caracteres)</label>
+    <input type="password" id="m-key" autocomplete="off" spellcheck="false">
+    <label for="m-name" id="m-name-l">NOMBRE O APODO</label>
+    <input type="text" id="m-name" maxlength="50">
+    <label class="chk"><input type="checkbox" id="m-risk"><span>Entiendo que operar con futuros perpetuos puede hacer perder capital, incluido todo mi depósito.</span></label>
+    <div class="btns" style="margin-top:14px"><button class="btn ghost" id="b-manual">Conectar</button></div>
+    <p class="msg" id="m-msg"></p>
+  </div>
+</details>
+
+<h2>Qué estás firmando</h2>
+<ul class="check">
+  <li><strong>El API wallet se crea en tu navegador.</strong> Su clave va directamente a TrustAlgo por una conexión cifrada y se guarda cifrada. Nunca aparece en pantalla ni se guarda en tu navegador.</li>
+  <li><strong>Puede abrir y cerrar operaciones, nada más.</strong> Hyperliquid no permite que los API wallets retiren o transfieran fondos.</li>
+  <li><strong>Tú mantienes el control.</strong> Revócalo cuando quieras en app.hyperliquid.xyz/API: el trading se detiene de inmediato.</li>
+  <li><strong>No firmes nada más.</strong> TrustAlgo solo pide <span class="mono">ApproveAgent</span>. Una solicitud de enviar, transferir o retirar no es nuestra.</li>
+</ul>
+<div class="warn"><p style="margin:0"><strong>Comprueba la barra de direcciones: trustalgo.co.</strong> TrustAlgo nunca te escribe primero ni pide tu frase de recuperación. <a href="/es/official/">Canales oficiales &rarr;</a></p></div>
+
+<h2 id="before-h">Antes de empezar</h2>
+<p id="before-p">Necesitas Telegram instalado y una cuenta de Hyperliquid con al menos <strong>1.000 USDC</strong>, depositados desde tu propio wallet de software o hardware. En ese wallet, tanto los USDC como el ETH para la comisión de red deben estar en <strong>Arbitrum One</strong>: los fondos enviados por otra red no llegan a Hyperliquid. ¿Nunca has usado cripto? <a href="/es/start/">Empieza desde cero &rarr;</a></p>
+</article>
+<footer>
+Operar con futuros perpetuos puede hacer perder capital, incluido todo tu depósito. Los resultados pasados, reales o simulados, no garantizan resultados futuros. Nada en esta página es asesoramiento financiero.
+</footer>
+</div>
+
+<script>
+/* TrustAlgo connect: minimal secp256k1 + keccak256, no external scripts (the page handles a private key). */
+const TAC = (() => {
+  const P = 0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2fn;
+  const N = 0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141n;
+  const G = [0x79be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798n,
+             0x483ada7726a3c4655da4fbfc0e1108a8fd17b448a68554199c47d08ffb10d4b8n];
+  const mod = (a, m = P) => { const r = a % m; return r >= 0n ? r : r + m; };
+  const inv = (a) => { let [lo, hi, x0, x1] = [mod(a), P, 1n, 0n];
+    while (lo > 1n) { const q = hi / lo; [lo, hi] = [hi - q * lo, lo]; [x0, x1] = [x1 - q * x0, x0]; }
+    return mod(x0); };
+  const add = (a, b) => {
+    if (!a) return b; if (!b) return a;
+    if (a[0] === b[0]) { if (mod(a[1] + b[1]) === 0n) return null;
+      const l = mod(3n * a[0] * a[0] * inv(2n * a[1])); const x = mod(l * l - 2n * a[0]);
+      return [x, mod(l * (a[0] - x) - a[1])]; }
+    const l = mod((b[1] - a[1]) * inv(b[0] - a[0])); const x = mod(l * l - a[0] - b[0]);
+    return [x, mod(l * (a[0] - x) - a[1])];
+  };
+  const mul = (k) => { let r = null, q = G; while (k > 0n) { if (k & 1n) r = add(r, q); q = add(q, q); k >>= 1n; } return r; };
+
+  // keccak-f[1600] on 64-bit BigInt lanes
+  const RC = [0x1n,0x8082n,0x800000000000808an,0x8000000080008000n,0x808bn,0x80000001n,0x8000000080008081n,
+    0x8000000000008009n,0x8an,0x88n,0x80008009n,0x8000000an,0x8000808bn,0x800000000000008bn,0x8000000000008089n,
+    0x8000000000008003n,0x8000000000008002n,0x8000000000000080n,0x800an,0x800000008000000an,0x8000000080008081n,
+    0x8000000000008080n,0x80000001n,0x8000000080008008n];
+  const ROT = [0,1,62,28,27,36,44,6,55,20,3,10,43,25,39,41,45,15,21,8,18,2,61,56,14];
+  const M64 = (1n << 64n) - 1n;
+  const rotl = (v, n) => n === 0 ? v : ((v << BigInt(n)) | (v >> BigInt(64 - n))) & M64;
+  function keccakF(s) {
+    for (let r = 0; r < 24; r++) {
+      const C = [0,1,2,3,4].map(x => s[x] ^ s[x+5] ^ s[x+10] ^ s[x+15] ^ s[x+20]);
+      for (let x = 0; x < 5; x++) { const D = C[(x+4)%5] ^ rotl(C[(x+1)%5], 1); for (let y = 0; y < 25; y += 5) s[x+y] ^= D; }
+      const B = new Array(25);
+      for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) B[y + 5*((2*x + 3*y) % 5)] = rotl(s[x + 5*y], ROT[x + 5*y]);
+      for (let x = 0; x < 5; x++) for (let y = 0; y < 25; y += 5) s[x+y] = B[x+y] ^ (~B[(x+1)%5 + y] & M64 & B[(x+2)%5 + y]);
+      s[0] ^= RC[r];
+    }
+  }
+  function keccak256(bytes) {
+    const rate = 136, msg = new Uint8Array(Math.ceil((bytes.length + 1) / rate) * rate);
+    msg.set(bytes); msg[bytes.length] ^= 0x01; msg[msg.length - 1] ^= 0x80;
+    const s = new Array(25).fill(0n);
+    for (let o = 0; o < msg.length; o += rate) {
+      for (let i = 0; i < rate / 8; i++) { let v = 0n; for (let b = 7; b >= 0; b--) v = (v << 8n) | BigInt(msg[o + i*8 + b]); s[i] ^= v; }
+      keccakF(s);
+    }
+    const out = new Uint8Array(32);
+    for (let i = 0; i < 4; i++) for (let b = 0; b < 8; b++) out[i*8 + b] = Number((s[i] >> BigInt(8*b)) & 0xffn);
+    return out;
+  }
+  const hex = (u8) => Array.from(u8, b => b.toString(16).padStart(2, '0')).join('');
+  const be32 = (n) => { const u = new Uint8Array(32); for (let i = 31; i >= 0; i--) { u[i] = Number(n & 0xffn); n >>= 8n; } return u; };
+
+  function addressOf(privHex) {
+    const k = BigInt('0x' + privHex.replace(/^0x/, ''));
+    if (k <= 0n || k >= N) throw new Error('invalid key');
+    const [x, y] = mul(k); const pub = new Uint8Array(64); pub.set(be32(x)); pub.set(be32(y), 32);
+    return '0x' + hex(keccak256(pub)).slice(24);
+  }
+  function newKey() {
+    for (;;) { const u = new Uint8Array(32); crypto.getRandomValues(u); const k = BigInt('0x' + hex(u));
+      if (k > 0n && k < N) { const priv = '0x' + hex(u); u.fill(0); return { priv, address: addressOf(priv) }; } }
+  }
+  return { keccak256, addressOf, newKey, hex };
+})();
+(() => {
+  const API = 'https://api.trustalgo.co/api/onboard';
+  const HL = 'https://api.hyperliquid.xyz';
+  const BOT = 'https://t.me/TrustAlgo_Terminal_Bot';
+  const RENEW = new URLSearchParams(location.search).get('renew') === '1';   // active clients: replace the API key only
+  const MIN_USDC = RENEW ? 10 : 1000;
+  const ARB = { chainId: '0xa4b1', chainName: 'Arbitrum One', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+                rpcUrls: ['https://arb1.arbitrum.io/rpc'], blockExplorerUrls: ['https://arbiscan.io'] };
+  const $ = (id) => document.getElementById(id);
+  const LANG = document.documentElement.lang || 'en';
+  const L10N = {"Renew your API key | TrustAlgo": "Renueva tu clave API | TrustAlgo", "RENEW KEY": "RENOVAR CLAVE", "Renew your API key.": "Renueva tu clave API.", "Connect the main wallet you registered with and sign once. A new API wallet replaces the old one for 180 days. Your history and fee threshold stay the same.": "Conecta el wallet principal con el que te registraste y firma una vez. Un nuevo API wallet sustituye al anterior durante 180 días. Tu historial y el umbral de la comisión no cambian.", "Sign and renew": "Firmar y renovar", "Renew": "Renovar", "Back to your Telegram terminal": "Vuelve a tu terminal de Telegram", "Your key is already updated. Open the terminal and press Start to see the new expiry date.": "Tu clave ya está actualizada. Abre el terminal y pulsa Start para ver el nuevo vencimiento.", "Connect wallet": "Conectar wallet", "No browser wallet found. Install Rabby or MetaMask from their official website and reload, or use the manual method below.": "No se ha encontrado ningún wallet en el navegador. Instala Rabby o MetaMask desde su sitio oficial y recarga, o usa el método manual de abajo.", "This wallet has less than {n} USDC on Hyperliquid. Deposit on app.hyperliquid.xyz first (or connect the wallet you deposited with), then reconnect.": "Este wallet tiene menos de {n} USDC en Hyperliquid. Deposita primero en app.hyperliquid.xyz (o conecta el wallet con el que depositaste) y vuelve a conectarte.", "Hyperliquid refused the authorization: {n}": "Hyperliquid ha rechazado la autorización: {n}", "Minimum Hyperliquid balance required is {a} USDC (found {b} USDC).": "El saldo mínimo requerido en Hyperliquid es de {a} USDC (encontrados {b} USDC).", "Registration failed ({n}). Try again in a minute.": "Registro fallido ({n}). Inténtalo de nuevo en un minuto.", "Retry connection (no new signature)": "Reintentar la conexión (sin nueva firma)", "Hyperliquid is not reachable right now. Check your connection and try again.": "Hyperliquid no está disponible ahora mismo. Comprueba tu conexión e inténtalo de nuevo.", "Hyperliquid is not reachable right now. Try again in a minute.": "Hyperliquid no está disponible ahora mismo. Inténtalo de nuevo en un minuto.", "No account selected.": "Ninguna cuenta seleccionada.", "Name: 2 to 50 letters, numbers, spaces or . _ - @": "Nombre: de 2 a 50 letras sin acentos, números, espacios o . _ - @", "Switch to Arbitrum One was rejected: Hyperliquid signatures use that network (no gas is spent).": "Se rechazó el cambio a Arbitrum One: las firmas de Hyperliquid usan esa red (no se gasta gas).", "Unexpected signature from the wallet.": "Firma inesperada del wallet.", "The TrustAlgo server is not reachable right now. Nothing was saved. Try again in a few minutes, or write to @TrustAlgo_Terminal_Bot.": "El servidor de TrustAlgo no está disponible ahora mismo. No se ha guardado nada. Inténtalo en unos minutos o escribe a @TrustAlgo_Terminal_Bot.", "Registration failed. Try again in a minute.": "Registro fallido. Inténtalo de nuevo en un minuto.", "Please confirm the risk statement.": "Confirma la declaración de riesgo.", "Main wallet address: 0x followed by 40 characters.": "Dirección del wallet principal: 0x seguido de 40 caracteres.", "Private key: 64 hexadecimal characters.": "Clave privada: 64 caracteres hexadecimales.", "This private key is not valid.": "Esta clave privada no es válida.", "This is the key of your main wallet. Never share it: create an API wallet on app.hyperliquid.xyz/API and paste that key.": "Esta es la clave de tu wallet principal. Nunca la compartas: crea un API wallet en app.hyperliquid.xyz/API y pega esa clave.", "This API wallet is not authorized on that account. On app.hyperliquid.xyz/API click Authorize API Wallet and confirm, then retry.": "Este API wallet no está autorizado en esa cuenta. En app.hyperliquid.xyz/API pulsa Authorize API Wallet, confirma y reinténtalo.", "Waiting for your wallet...": "Esperando a tu wallet...", "Reading your Hyperliquid account...": "Leyendo tu cuenta de Hyperliquid...", "Your USDC is in Spot: on Hyperliquid use Transfer to move it to Perps, or the activation may be refused.": "Tus USDC están en Spot: en Hyperliquid usa Transfer para pasarlos a Perps, o la activación puede ser rechazada.", "Request rejected in your wallet.": "Solicitud rechazada en tu wallet.", "Wallet error.": "Error del wallet.", "Switching your wallet to Arbitrum One (signature only, no gas)...": "Cambiando tu wallet a Arbitrum One (solo firma, sin gas)...", "Confirm the ApproveAgent signature in your wallet...": "Confirma la firma ApproveAgent en tu wallet...", "Connecting to TrustAlgo...": "Conectando con TrustAlgo...", "Connected. API wallet authorized for 180 days.": "Conectado. API wallet autorizado durante 180 días.", "Signature rejected in your wallet. Nothing was changed.": "Firma rechazada en tu wallet. No ha cambiado nada.", "Error.": "Error.", "Checking the API wallet on Hyperliquid...": "Comprobando el API wallet en Hyperliquid...", "Connected.": "Conectado.", "Invalid client name format.": "Formato del nombre no válido.", "Invalid Ethereum/Hyperliquid wallet address.": "Dirección de wallet Ethereum/Hyperliquid no válida.", "Invalid Agent Private Key format (must be 64 hex chars).": "Formato de la clave privada no válido (deben ser 64 caracteres hexadecimales).", "Cryptographically invalid private key.": "Clave privada no válida.", "Too many attempts. Please wait 60 seconds before retrying.": "Demasiados intentos. Espera 60 segundos y vuelve a intentarlo.", "This is the key of a main wallet, not of an API wallet. Never share it. Create an API wallet on app.hyperliquid.xyz/API and use that key.": "Esta es la clave de un wallet principal, no de un API wallet. Nunca la compartas. Crea un API wallet en app.hyperliquid.xyz/API y usa esa clave.", "This API wallet is not authorized on that account. Authorize it on app.hyperliquid.xyz/API, then retry.": "Este API wallet no está autorizado en esa cuenta. Autorízalo en app.hyperliquid.xyz/API y reinténtalo.", "Hyperliquid is not reachable right now. Nothing was saved. Try again in a few minutes.": "Hyperliquid no está disponible ahora mismo. No se ha guardado nada. Inténtalo en unos minutos.", "Invalid Hyperliquid API credentials or wallet not connected.": "Credenciales API de Hyperliquid no válidas o wallet no conectado.", "This wallet is not registered. Connect the main wallet you registered with.": "Este wallet no está registrado. Conecta el wallet principal con el que te registraste.", "Internal server error during node registration.": "Error interno del servidor durante el registro."};
+  const t = (x, v) => (L10N[x] || x).replace(/\{(\w+)\}/g, (m, k) => v && k in v ? v[k] : m);
+  const num = (x, d) => Number(x.replace(/,/g, '')).toLocaleString(LANG, { minimumFractionDigits: d, maximumFractionDigits: d, useGrouping: 'always' });
+  const say = (id, x, cls = 'err') => { const e = $(id); e.textContent = x ? t(x) : ''; e.className = 'msg ' + cls; };
+  const NAME_RE = /^[a-zA-Z0-9 _\-.@]{2,50}$/;
+
+  if (RENEW) {
+    document.title = t('Renew your API key | TrustAlgo');
+    $('h-badge').textContent = t('RENEW KEY');
+    $('h-title').firstChild.textContent = t('Renew your API key.');
+    $('h-lead').textContent = t('Connect the main wallet you registered with and sign once. A new API wallet replaces the old one for 180 days. Your history and fee threshold stay the same.');
+    for (const id of ['ready', 'new-only', 'm-name', 'm-name-l', 'before-h', 'before-p']) $(id).hidden = true;
+    $('f-name').value = $('m-name').value = 'renewal';
+    $('b-auth').textContent = t('Sign and renew');
+    $('b-manual').textContent = t('Renew');
+    $('s3').querySelector('h3').childNodes[1].textContent = t('Back to your Telegram terminal');
+    $('s3-intro').textContent = t('Your key is already updated. Open the terminal and press Start to see the new expiry date.');
+    $('s3-msg').textContent = '';
+  }
+
+  let provider = null, user = null, agent = null;   // agent = {priv,address}: kept only in memory
+
+  // ---------------------------------------------------------------- wallet discovery (EIP-6963 + window.ethereum)
+  const found = new Map();
+  function addWallet(info, prov) {
+    if (found.has(info.uuid || info.name)) return;
+    found.set(info.uuid || info.name, prov);
+    const b = document.createElement('button');
+    b.className = 'btn ' + (found.size === 1 ? 'primary' : 'ghost');
+    if (info.icon && /^data:image\//.test(info.icon)) { const i = document.createElement('img'); i.src = info.icon; i.alt = ''; b.appendChild(i); }
+    b.appendChild(document.createTextNode(info.name));
+    b.onclick = () => connect(prov);
+    $('wallets').appendChild(b);
+  }
+  window.addEventListener('eip6963:announceProvider', (e) => addWallet(e.detail.info, e.detail.provider));
+  window.dispatchEvent(new Event('eip6963:requestProvider'));
+  setTimeout(() => {
+    if (!found.size && window.ethereum) addWallet({ name: t('Connect wallet') }, window.ethereum);
+    if (!found.size) {
+      $('s1-intro').textContent = t('No browser wallet found. Install Rabby or MetaMask from their official website and reload, or use the manual method below.');
+      $('manual').open = true;
+    }
+  }, 400);
+
+  async function hlInfo(body) {
+    let r;
+    try { r = await fetch(HL + '/info', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+    catch (_) { throw new Error('Hyperliquid is not reachable right now. Check your connection and try again.'); }
+    if (!r.ok) throw new Error('Hyperliquid is not reachable right now. Try again in a minute.');
+    return r.json();
+  }
+  async function balances(addr) {
+    const [perp, spot] = await Promise.all([
+      hlInfo({ type: 'clearinghouseState', user: addr }),
+      hlInfo({ type: 'spotClearinghouseState', user: addr }).catch(() => null)]);
+    const p = parseFloat(perp?.marginSummary?.accountValue || 0);
+    const u = (spot?.balances || []).find(b => b.coin === 'USDC');
+    return { perp: p, spot: parseFloat(u?.total || 0) };
+  }
+  const usd = (v) => v.toLocaleString(LANG, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' USDC';
+
+  // ---------------------------------------------------------------- step 1
+  async function connect(prov) {
+    say('s1-msg', 'Waiting for your wallet...', 'info');
+    try {
+      const accs = await prov.request({ method: 'eth_requestAccounts' });
+      if (!accs || !accs[0]) throw new Error('No account selected.');
+      provider = prov; user = accs[0].toLowerCase();
+      $('r-addr').textContent = user;
+      $('s1-res').hidden = false;
+      say('s1-msg', 'Reading your Hyperliquid account...', 'info');
+      const b = await balances(user);
+      $('r-bal').textContent = 'Perps ' + usd(b.perp) + (b.spot > 0 ? ' / Spot ' + usd(b.spot) : '');
+      if (b.perp < MIN_USDC && b.spot < MIN_USDC) {
+        say('s1-msg', t('This wallet has less than {n} USDC on Hyperliquid. Deposit on app.hyperliquid.xyz first (or connect the wallet you deposited with), then reconnect.', { n: MIN_USDC }));
+        return;
+      }
+      say('s1-msg', b.perp < MIN_USDC ? 'Your USDC is in Spot: on Hyperliquid use Transfer to move it to Perps, or the activation may be refused.' : '', 'info');
+      $('s1').classList.add('done'); $('s2').classList.remove('off'); $('wallets').hidden = true;
+      if (!RENEW) $('f-name').focus();
+    } catch (e) {
+      say('s1-msg', e?.code === 4001 ? 'Request rejected in your wallet.' : (e.message || 'Wallet error.'));
+    }
+  }
+
+  // ---------------------------------------------------------------- step 2
+  function checkName(v) {
+    v = (v || '').trim();
+    if (!NAME_RE.test(v) || /probe|select|union/i.test(v)) throw new Error('Name: 2 to 50 letters, numbers, spaces or . _ - @');
+    return v;
+  }
+  async function ensureArbitrum() {
+    let id = null;
+    try { id = await provider.request({ method: 'eth_chainId' }); } catch (_) {}
+    if (id && id.toLowerCase() === ARB.chainId) return;
+    try { await provider.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: ARB.chainId }] }); }
+    catch (e) {
+      if (e?.code === 4902 || /unrecognized|not added/i.test(e?.message || '')) {
+        await provider.request({ method: 'wallet_addEthereumChain', params: [ARB] });
+      } else if (e?.code === 4001) { throw new Error('Switch to Arbitrum One was rejected: Hyperliquid signatures use that network (no gas is spent).'); }
+    }
+  }
+  async function approveAgent() {
+    const nonce = Date.now();
+    const validUntil = nonce + 180 * 86400000 - 3600000;
+    const action = { type: 'approveAgent', signatureChainId: ARB.chainId, hyperliquidChain: 'Mainnet',
+                     agentAddress: agent.address, agentName: 'trustalgo valid_until ' + validUntil, nonce };
+    const typed = {
+      domain: { name: 'HyperliquidSignTransaction', version: '1', chainId: 42161, verifyingContract: '0x0000000000000000000000000000000000000000' },
+      types: {
+        EIP712Domain: [{ name: 'name', type: 'string' }, { name: 'version', type: 'string' }, { name: 'chainId', type: 'uint256' }, { name: 'verifyingContract', type: 'address' }],
+        'HyperliquidTransaction:ApproveAgent': [{ name: 'hyperliquidChain', type: 'string' }, { name: 'agentAddress', type: 'address' }, { name: 'agentName', type: 'string' }, { name: 'nonce', type: 'uint64' }]
+      },
+      primaryType: 'HyperliquidTransaction:ApproveAgent',
+      message: { hyperliquidChain: action.hyperliquidChain, agentAddress: action.agentAddress, agentName: action.agentName, nonce }
+    };
+    const sig = await provider.request({ method: 'eth_signTypedData_v4', params: [user, JSON.stringify(typed)] });
+    const h = sig.replace(/^0x/, '');
+    if (h.length !== 130) throw new Error('Unexpected signature from the wallet.');
+    let v = parseInt(h.slice(128, 130), 16); if (v < 27) v += 27;
+    const r = await fetch(HL + '/exchange', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, nonce, signature: { r: '0x' + h.slice(0, 64), s: '0x' + h.slice(64, 128), v } }) });
+    const j = await r.json().catch(() => ({}));
+    if (j.status !== 'ok') throw new Error(t('Hyperliquid refused the authorization: {n}', { n: typeof j.response === 'string' ? j.response : r.status }));
+    // Confirm the API wallet is now listed on the account
+    for (let i = 0; i < 6; i++) {
+      const list = await hlInfo({ type: 'extraAgents', user }).catch(() => []);
+      if (Array.isArray(list) && list.some(a => String(a.address).toLowerCase() === agent.address)) return;
+      await new Promise(res => setTimeout(res, 1000));
+    }
+  }
+  async function register(addr, priv, name) {
+    let r;
+    try {
+      r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ client_name: name, api_key: addr, api_secret: priv, alloc_btc: 50, alloc_eth: 25, alloc_sol: 25, lang: LANG, renew: RENEW }) });
+    } catch (_) {
+      throw new Error('The TrustAlgo server is not reachable right now. Nothing was saved. Try again in a few minutes, or write to @TrustAlgo_Terminal_Bot.');
+    }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const d = Array.isArray(j.detail) ? j.detail.map(x => (x.msg || '').replace(/^Value error, /, '')).join(' ') : j.detail;
+      const min = /^Minimum Hyperliquid balance required is ([\d.,]+) USDC \(found ([\d.,]+) USDC\)\.$/.exec(d || '');
+      if (min) throw new Error(t('Minimum Hyperliquid balance required is {a} USDC (found {b} USDC).', { a: num(min[1], 0), b: num(min[2], 2) }));
+      throw new Error(d || t('Registration failed ({n}). Try again in a minute.', { n: r.status }));
+    }
+    if (!j.token) throw new Error('Registration failed. Try again in a minute.');
+    return j.token;
+  }
+  function finish(token) {
+    $('b-tg').href = BOT + '?start=' + encodeURIComponent(token);
+    $('s3').classList.remove('off');
+    $('s3').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    $('b-tg').onclick = () => $('s3').classList.add('done');
+  }
+
+  $('b-auth').onclick = async () => {
+    const btn = $('b-auth');
+    try {
+      const name = checkName($('f-name').value);
+      if (!$('f-risk').checked) throw new Error('Please confirm the risk statement.');
+      btn.disabled = true;
+      if (!agent) {   // a retry after a network error reuses the API wallet already authorized
+        say('s2-msg', 'Switching your wallet to Arbitrum One (signature only, no gas)...', 'info');
+        await ensureArbitrum();
+        agent = TAC.newKey();
+        say('s2-msg', 'Confirm the ApproveAgent signature in your wallet...', 'info');
+        try { await approveAgent(); } catch (e) { agent = null; throw e; }
+      }
+      say('s2-msg', 'Connecting to TrustAlgo...', 'info');
+      const token = await register(user, agent.priv, name);
+      agent = null;
+      $('s2').classList.add('done');
+      say('s2-msg', 'Connected. API wallet authorized for 180 days.', 'info');
+      $('b-auth').hidden = true;
+      finish(token);
+    } catch (e) {
+      say('s2-msg', e?.code === 4001 ? 'Signature rejected in your wallet. Nothing was changed.' : (e.message || 'Error.'));
+      btn.disabled = false;
+      if (agent) btn.textContent = t('Retry connection (no new signature)');
+    }
+  };
+
+  // ---------------------------------------------------------------- manual method
+  $('b-manual').onclick = async () => {
+    const btn = $('b-manual');
+    try {
+      const addr = $('m-addr').value.trim();
+      let key = $('m-key').value.trim();
+      if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) throw new Error('Main wallet address: 0x followed by 40 characters.');
+      if (!/^(0x)?[a-fA-F0-9]{64}$/.test(key)) throw new Error('Private key: 64 hexadecimal characters.');
+      if (!key.startsWith('0x')) key = '0x' + key;
+      let kaddr; try { kaddr = TAC.addressOf(key); } catch (_) { throw new Error('This private key is not valid.'); }
+      if (kaddr === addr.toLowerCase()) throw new Error('This is the key of your main wallet. Never share it: create an API wallet on app.hyperliquid.xyz/API and paste that key.');
+      const name = checkName($('m-name').value);
+      if (!$('m-risk').checked) throw new Error('Please confirm the risk statement.');
+      btn.disabled = true;
+      say('m-msg', 'Checking the API wallet on Hyperliquid...', 'info');
+      const list = await hlInfo({ type: 'extraAgents', user: addr.toLowerCase() }).catch(() => null);
+      if (Array.isArray(list) && !list.some(a => String(a.address).toLowerCase() === kaddr))
+        throw new Error('This API wallet is not authorized on that account. On app.hyperliquid.xyz/API click Authorize API Wallet and confirm, then retry.');
+      const token = await register(addr, key, name);
+      $('m-key').value = '';
+      say('m-msg', 'Connected.', 'info');
+      $('s1').classList.add('done'); $('s2').classList.add('done');
+      finish(token);
+    } catch (e) {
+      say('m-msg', e.message || 'Error.');
+    } finally { btn.disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>

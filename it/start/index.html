@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guida per principianti: da zero a TrustAlgo | TrustAlgo</title>
+<meta name="description" content="Mai usato le crypto? Crea un wallet, procurati USDC, deposita su Hyperliquid e collega TrustAlgo, passo per passo, in parole semplici.">
+<link rel="canonical" href="https://trustalgo.co/it/start/">
+<meta property="og:locale" content="it_IT"><meta property="og:type" content="article">
+<meta property="og:site_name" content="TrustAlgo">
+<meta property="og:title" content="Mai usato le crypto? Parti da qui.">
+<meta property="og:description" content="Crea un wallet, procurati USDC, deposita su Hyperliquid e collega TrustAlgo, passo per passo, in parole semplici.">
+<meta property="og:url" content="https://trustalgo.co/it/start/">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image" content="https://trustalgo.co/og/home-v5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TrustAlgo_DEX">
+<meta name="twitter:image" content="https://trustalgo.co/og/home-v5.jpg">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1114;--panel:#11181b;--line:#1d2a2d;--text:#c3cbcf;--white:#e8ecef;--teal:#9fc2c2;--badge:#1b3335;--badgetx:#8fb3b1;--muted:#5f686f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--bg)}
+.band{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 88% -10%,rgba(121,184,184,.16),transparent 60%),#0c1014;border-bottom:1px solid rgba(121,184,184,.16);padding:30px 0 52px}
+.rays{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(121,184,184,.14) 14px 15px),repeating-linear-gradient(102deg,transparent 0 22px,rgba(121,184,184,.08) 22px 23px);-webkit-mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%);mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%)}
+.band-inner{position:relative;max-width:720px;margin:0 auto;padding:0 24px}
+.band h1{margin-bottom:0;font-weight:500;font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.03em}
+.band h1 span{color:#79b8b8}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:44px 24px 64px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.brand{display:flex;align-items:center;gap:12px;color:#d9dce0;font-weight:600;letter-spacing:.06em;font-size:15px}
+.brand img{height:34px;width:auto}
+.back{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.meta{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;margin-bottom:22px}
+.badge{background:var(--badge);color:var(--badgetx);padding:5px 10px;border-radius:3px}
+.date{color:var(--muted)}
+h1{font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.2;margin:0 0 28px;color:var(--white);letter-spacing:-.01em}
+h1 span{display:block;color:var(--teal)}
+.lead{font-size:19px;color:#d3d9dc;margin:0 0 40px}
+h2{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--badgetx);margin:44px 0 12px}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:20px}li{margin:0 0 8px}
+strong{color:var(--white);font-weight:600}
+.note{font-size:14px;color:var(--muted)}
+.w{color:#9fc2c2}.l{color:#6f7a80}
+.log td{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--text)}
+th{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+td{color:var(--white);font-variant-numeric:tabular-nums}
+.cta{margin:52px 0 0;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.cta p{margin:0 0 16px;color:#d3d9dc}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;font-size:15px;font-weight:500}
+.btn.primary{background:var(--teal);color:#0c1114}
+.btn.ghost{border:1px solid #2c3d40;color:var(--teal)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+
+.steps{display:grid;gap:12px;margin:8px 0 20px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:10px;border:1px solid var(--line);background:var(--panel);padding:18px 18px 16px;border-radius:6px}
+.step .n{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;color:var(--badgetx);font-size:13px;padding-top:2px}
+.step h3{font-size:17px;font-weight:500;color:var(--white);margin:0 0 6px}
+.step p{margin:0;font-size:15px;color:var(--text)}
+.step strong{color:var(--white)}
+.box{border:1px solid #2c3d40;border-radius:6px;padding:16px 18px;font-size:15px;margin:8px 0 0}
+
+.gloss{display:grid;gap:0;margin:8px 0 18px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gloss div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.gloss div:first-child{border-top:0}
+.gloss b{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--badgetx);font-weight:500;padding-top:2px}
+.gloss span{font-size:15px}
+.step p+p{margin-top:9px}
+.time{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-left:8px;font-weight:400}
+.warn{border:1px solid #4a3a2a;background:rgba(201,138,74,.06);border-radius:6px;padding:16px 18px;font-size:15px;margin:10px 0 0}
+.warn strong{color:#e0b88a}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relative}ul.check li:before{content:"\2713";position:absolute;left:0;color:var(--teal)}
+@media (max-width:520px){.gloss div{grid-template-columns:1fr;gap:2px}}
+</style>
+
+<!--L--><link rel="alternate" hreflang="en" href="https://trustalgo.co/start/"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/start/"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/start/"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/start/"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/start/"><style>header{position:relative;z-index:20!important}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--/L--></head>
+<body>
+<section class="band"><div class="rays"></div><div class="band-inner">
+<header>
+  <a class="brand" href="/it/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a> <!--L--><span class="hdr-r"><!--/L--><a class="back" href="/it/">&larr; TRUSTALGO.CO</a><!--L--><details class="lang"><summary aria-label="Lingua">IT</summary><div><a href="/start/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/start/" hreflang="it" lang="it" aria-current="true" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/start/" hreflang="es" lang="es" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/start/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><!--L--></span><!--/L--></header>
+<div class="meta"><span class="badge">GUIDA PER PRINCIPIANTI</span><span class="date">CIRCA 45 MINUTI, UNA VOLTA SOLA</span></div>
+<h1>Mai usato le crypto?<span>Parti da qui.</span></h1>
+</div></section>
+<div class="wrap">
+<article>
+<p class="lead">Non serve esperienza. Questa guida ti porta da zero a un conto Hyperliquid con fondi, collegato a TrustAlgo. Si fa una volta sola; gran parte del tempo è attesa dei trasferimenti.</p>
+
+<h2>Cosa serve</h2>
+<ul class="check">
+  <li>Un computer (più comodo) o uno smartphone</li>
+  <li>Circa <strong>1.000 USDC</strong>, un dollaro digitale che si compra con euro o dollari</li>
+  <li><strong>Qualche euro di ETH</strong> per pagare la commissione di rete del deposito</li>
+  <li>Un account <strong>Telegram</strong> (passo 05)</li>
+  <li>Carta e penna</li>
+</ul>
+
+<h2>Sei parole da conoscere</h2>
+<div class="gloss">
+  <div><b>WALLET</b><span>Un'app che contiene le tue crypto. È tua e nessun altro può aprirla, TrustAlgo compreso.</span></div>
+  <div><b>FRASE DI RECUPERO</b><span>12 o 24 parole che ripristinano il wallet. Chi le ha possiede i tuoi soldi. Solo su carta, mai condivise.</span></div>
+  <div><b>USDC</b><span>Un dollaro digitale: 1 USDC vale circa 1 dollaro USA. È quello che depositi su Hyperliquid.</span></div>
+  <div><b>ARBITRUM</b><span>La rete su cui viaggiano i tuoi USDC per arrivare a Hyperliquid. Quando un exchange chiede la rete, scegli Arbitrum One.</span></div>
+  <div><b>GAS</b><span>La piccola commissione di rete per spostare fondi, pagata in ETH su Arbitrum: pochi centesimi a trasferimento. Tieni qualche euro di ETH nel wallet. Il trading su Hyperliquid non ha gas.</span></div>
+  <div><b>API WALLET</b><span>Una seconda chiave che può fare trading sul tuo conto Hyperliquid ma non può mai prelevare. L'unica chiave che dai a TrustAlgo.</span></div>
+</div>
+
+<h2>Passo per passo</h2>
+<div class="steps">
+  <article class="step">
+    <div class="n">01</div>
+    <div>
+      <h3>Crea il tuo wallet<span class="time">10 MIN</span></h3>
+      <p>Installa <strong>Rabby</strong> (rabby.io) o <strong>MetaMask</strong> (metamask.io) nel browser, solo dal sito ufficiale. Scegli <strong>Create new wallet</strong> e imposta una password. Per importi più alti puoi usare un wallet hardware (Ledger o Trezor) collegato a uno dei due.</p>
+      <p>L'app mostra la tua <strong>frase di recupero</strong>: scrivi le parole su carta, in ordine, e conserva il foglio in un posto sicuro. Non fotografarla mai, non scriverla mai su un sito.</p>
+      <p>Ora il tuo wallet ha un <strong>indirizzo</strong> che inizia con <code>0x</code>, lungo 42 caratteri. È l'indirizzo del tuo wallet principale: si può condividere senza rischi e lo incollerai nel modulo di TrustAlgo.</p>
+    </div>
+  </article>
+  <article class="step">
+    <div class="n">02</div>
+    <div>
+      <h3>Procurati USDC su Arbitrum<span class="time">15&ndash;30 MIN</span></h3>
+      <p>Su un exchange utilizzabile nel tuo Paese (per esempio Coinbase, Kraken o Binance), compra gli USDC che vuoi usare, almeno <strong>1.000 USDC</strong>, più <strong>qualche euro di ETH</strong> (5&ndash;10 &euro; bastano). L'ETH è necessario: paga la commissione di rete (il &ldquo;gas&rdquo;) del deposito su Hyperliquid, di solito pochi centesimi. Senza ETH su Arbitrum il deposito non può partire.</p>
+      <p>Preleva <strong>entrambi</strong> verso l'indirizzo del tuo wallet. Per tutti e due, quando l'exchange chiede la rete, scegli <strong>Arbitrum One</strong>. Se vedi sia USDC sia USDC.e, scegli <strong>USDC</strong>.</p>
+      <p>Manda prima un piccolo importo di prova, controlla che arrivi nel wallet, poi manda il resto.</p>
+    </div>
+  </article>
+  <article class="step">
+    <div class="n">03</div>
+    <div>
+      <h3>Deposita su Hyperliquid<span class="time">5 MIN</span></h3>
+      <p>Scrivi <strong>app.hyperliquid.xyz</strong> nel browser e salvalo tra i preferiti. Clicca <strong>Connect</strong>, scegli il tuo wallet e approva. Il collegamento è gratuito e non sposta denaro.</p>
+      <p>Clicca <strong>Deposit</strong>, scegli USDC da Arbitrum, inserisci l'importo e conferma nel wallet; può chiederti due conferme, e ognuna costa pochi centesimi di ETH. Il saldo compare su Hyperliquid in circa un minuto. Da lì in poi il trading su Hyperliquid non richiede ETH.</p>
+      <p><strong>Non depositare mai meno di 5 USDC</strong>: i depositi più piccoli non vengono accreditati e sono persi.</p>
+    </div>
+  </article>
+  <article class="step">
+    <div class="n">04</div>
+    <div>
+      <h3>Crea l'API wallet<span class="time">5 MIN</span></h3>
+      <p><strong>Scorciatoia:</strong> salta questo passo. Su <a href="/it/connect/">trustalgo.co/connect</a> (passo 06) una firma del wallet crea l'API wallet al posto tuo. Il metodo manuale è qui sotto.</p>
+      <p>Su Hyperliquid apri <strong>More &rarr; API</strong> (app.hyperliquid.xyz/API). Scrivi un nome, per esempio <em>trustalgo</em>, e clicca <strong>Generate</strong>.</p>
+      <p>Compare una <strong>chiave privata</strong>: 64 caratteri, di solito inizia con <code>0x</code>. Copiala subito, viene mostrata una volta sola. Poi clicca <strong>Authorize API Wallet</strong>, imposta <strong>Days Valid</strong> su <strong>MAX</strong> (180 giorni), clicca Authorize e conferma nel wallet.</p>
+      <p>Questa chiave può fare trading sul tuo conto ma non può mai prelevare. È l'unica chiave che dai a TrustAlgo. <a href="/it/setup/">Più dettagli nella guida alla configurazione &rarr;</a></p>
+    </div>
+  </article>
+  <article class="step">
+    <div class="n">05</div>
+    <div>
+      <h3>Installa Telegram<span class="time">5 MIN</span></h3>
+      <p>Il terminale clienti di TrustAlgo funziona su Telegram. Installalo da App Store, Google Play o telegram.org e crea un account con il tuo numero di telefono. Il terminale è disponibile in inglese, italiano, spagnolo e francese.</p>
+    </div>
+  </article>
+  <article class="step">
+    <div class="n">06</div>
+    <div>
+      <h3>Collegati e attiva<span class="time">5 MIN</span></h3>
+      <p>Apri <a href="/it/connect/">trustalgo.co/connect</a>, collega il wallet e firma una volta: l'API wallet viene creato e autorizzato per te. Senza un wallet nel browser, incolla lì l'<strong>indirizzo del wallet principale</strong> (passo 01) e la <strong>chiave privata dell'API wallet</strong> (passo 04).</p>
+      <p>Il conto è attivato <strong>entro 24 ore</strong>. Il terminale Telegram mostra saldo, posizioni e fee maturata finora. La prima operazione arriva quando il modello dà il segnale; possono volerci giorni.</p>
+    </div>
+  </article>
+</div>
+
+<h2>Regole di sicurezza</h2>
+<div class="warn">
+  <p><strong>La frase di recupero non lascia mai la carta.</strong> TrustAlgo non la chiederà mai, e nemmeno Hyperliquid.</p>
+  <p><strong>L'unica chiave che dai a TrustAlgo è quella dell'API wallet.</strong> Può fare trading, non può prelevare e puoi revocarla quando vuoi su app.hyperliquid.xyz/API.</p>
+  <p><strong>TrustAlgo non ti scrive mai per primo</strong> per chiedere fondi o chiavi. L'assistenza risponde solo dentro il terminale Telegram.</p>
+  <p style="margin:0"><strong>Scrivi tu trustalgo.co e app.hyperliquid.xyz nel browser.</strong> Attento ai siti imitazione e ai risultati sponsorizzati. <a href="/it/official/">Canali ufficiali &rarr;</a></p>
+</div>
+
+<h2>Quanto costa iniziare</h2>
+<p>Le commissioni dell'exchange per comprare USDC (le decide l'exchange), qualche euro di ETH per le commissioni di rete di Arbitrum (la maggior parte resta nel wallet per la volta dopo) e nulla da parte di Hyperliquid per il deposito. Prelevare da Hyperliquid costa 1 USDC. TrustAlgo non chiede nulla per l'attivazione e nessun abbonamento: ogni trimestre paghi il 20% del profitto sopra il massimo precedente del conto, e nulla se non c'è. <a href="/it/#pricing">Prezzo</a></p>
+
+<div class="cta">
+  <p>Finiti i passi? Collega il conto in 2 minuti: nessuna email, nessun modulo. Bloccato da qualche parte? Chiedi su Telegram.</p>
+  <div class="btns">
+    <a class="btn primary" href="/it/connect/?utm_source=guide">Collegati in 2 minuti</a> <a class="btn ghost" href="https://t.me/TrustAlgo_Terminal_Bot">Chiedi su Telegram</a>
+  </div>
+</div>
+</article>
+<footer>
+Il trading di futures perpetui può far perdere capitale, anche l'intero deposito. I risultati passati, live o simulati, non garantiscono risultati futuri. Gli exchange e i wallet citati in questa pagina sono esempi, non raccomandazioni; TrustAlgo non è affiliato a nessuno di loro. Nulla in questa pagina è consulenza finanziaria.
+</footer>
+</div>
+</body>
+</html>

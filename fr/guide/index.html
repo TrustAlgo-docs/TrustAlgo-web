@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utiliser TrustAlgo | TrustAlgo</title>
+<meta name="description" content="Frais trimestriels, règles, renouvellement de la clé API, commandes Telegram et comment arrêter : tout pour les clients actifs de TrustAlgo.">
+<link rel="canonical" href="https://trustalgo.co/fr/guide/">
+<meta property="og:locale" content="fr_FR"><meta property="og:type" content="article">
+<meta property="og:site_name" content="TrustAlgo">
+<meta property="og:title" content="Utiliser TrustAlgo : frais, règles et commandes">
+<meta property="og:description" content="Frais trimestriels, règles, renouvellement de la clé API, commandes Telegram et comment arrêter : tout pour les clients actifs de TrustAlgo.">
+<meta property="og:url" content="https://trustalgo.co/fr/guide/">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image" content="https://trustalgo.co/og/home-v5.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TrustAlgo_DEX">
+<meta name="twitter:image" content="https://trustalgo.co/og/home-v5.jpg">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1114;--panel:#11181b;--line:#1d2a2d;--text:#c3cbcf;--white:#e8ecef;--teal:#9fc2c2;--badge:#1b3335;--badgetx:#8fb3b1;--muted:#5f686f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--bg)}
+.band{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 88% -10%,rgba(121,184,184,.16),transparent 60%),#0c1014;border-bottom:1px solid rgba(121,184,184,.16);padding:30px 0 52px}
+.rays{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(121,184,184,.14) 14px 15px),repeating-linear-gradient(102deg,transparent 0 22px,rgba(121,184,184,.08) 22px 23px);-webkit-mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%);mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%)}
+.band-inner{position:relative;max-width:720px;margin:0 auto;padding:0 24px}
+.band h1{margin-bottom:0;font-weight:500;font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.03em}
+.band h1 span{color:#79b8b8}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:44px 24px 64px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.brand{display:flex;align-items:center;gap:12px;color:#d9dce0;font-weight:600;letter-spacing:.06em;font-size:15px}
+.brand img{height:34px;width:auto}
+.back{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.meta{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;margin-bottom:22px}
+.badge{background:var(--badge);color:var(--badgetx);padding:5px 10px;border-radius:3px}
+.date{color:var(--muted)}
+h1{font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.2;margin:0 0 28px;color:var(--white);letter-spacing:-.01em}
+h1 span{display:block;color:var(--teal)}
+.lead{font-size:19px;color:#d3d9dc;margin:0 0 40px}
+h2{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--badgetx);margin:44px 0 12px}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:20px}li{margin:0 0 8px}
+strong{color:var(--white);font-weight:600}
+.note{font-size:14px;color:var(--muted)}
+.w{color:#9fc2c2}.l{color:#6f7a80}
+.log td{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--text)}
+th{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+td{color:var(--white);font-variant-numeric:tabular-nums}
+.cta{margin:52px 0 0;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.cta p{margin:0 0 16px;color:#d3d9dc}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;font-size:15px;font-weight:500}
+.btn.primary{background:var(--teal);color:#0c1114}
+.btn.ghost{border:1px solid #2c3d40;color:var(--teal)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+
+.steps{display:grid;gap:12px;margin:8px 0 20px}
+.step{display:grid;grid-template-columns:44px 1fr;gap:10px;border:1px solid var(--line);background:var(--panel);padding:18px 18px 16px;border-radius:6px}
+.step .n{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;color:var(--badgetx);font-size:13px;padding-top:2px}
+.step h3{font-size:17px;font-weight:500;color:var(--white);margin:0 0 6px}
+.step p{margin:0;font-size:15px;color:var(--text)}
+.step strong{color:var(--white)}
+.box{border:1px solid #2c3d40;border-radius:6px;padding:16px 18px;font-size:15px;margin:8px 0 0}
+
+.gloss{display:grid;gap:0;margin:8px 0 18px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.gloss div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:12px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.gloss div:first-child{border-top:0}
+.gloss b{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--badgetx);font-weight:500;padding-top:2px}
+.gloss span{font-size:15px}
+.step p+p{margin-top:9px}
+.time{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-left:8px;font-weight:400}
+.warn{border:1px solid #4a3a2a;background:rgba(201,138,74,.06);border-radius:6px;padding:16px 18px;font-size:15px;margin:10px 0 0}
+.warn strong{color:#e0b88a}
+ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relative}ul.check li:before{content:"\2713";position:absolute;left:0;color:var(--teal)}
+@media (max-width:520px){.gloss div{grid-template-columns:1fr;gap:2px}}
+
+table.cmd{width:100%;border-collapse:collapse;margin:6px 0 16px;font-size:15px}
+table.cmd td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;color:var(--text)}
+table.cmd td:first-child{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:13px;color:var(--badgetx);white-space:nowrap;width:120px}
+code{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:13px;color:var(--white);word-break:break-all}
+ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 8px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.06em}
+</style>
+
+<!--L--><link rel="alternate" hreflang="en" href="https://trustalgo.co/guide/"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/guide/"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/guide/"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/guide/"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/guide/"><style>header{position:relative;z-index:20!important}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--/L--></head>
+<body>
+<section class="band"><div class="rays"></div><div class="band-inner">
+<header>
+  <a class="brand" href="/fr/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a> <!--L--><span class="hdr-r"><!--/L--><a class="back" href="/fr/">&larr; TRUSTALGO.CO</a><!--L--><details class="lang"><summary aria-label="Langue">FR</summary><div><a href="/guide/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/guide/" hreflang="it" lang="it" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/guide/" hreflang="es" lang="es" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/guide/" hreflang="fr" lang="fr" aria-current="true" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><!--L--></span><!--/L--></header>
+<div class="meta"><span class="badge">GUIDE CLIENT</span><span class="date">POUR LES COMPTES ACTIFS</span></div>
+<h1>Utiliser TrustAlgo.<span>Frais, règles, commandes.</span></h1>
+</div></section>
+<div class="wrap">
+<article>
+<p class="lead">Tout ce qu'il vous faut une fois votre compte actif : le fonctionnement des frais trimestriels, les quelques règles pour que le modèle travaille bien, les commandes Telegram et comment arrêter.</p>
+<div class="toc"><a href="#fees">FRAIS TRIMESTRIELS</a><a href="#terms">TERMES</a><a href="#rules">RÈGLES</a><a href="#key">CLÉ API</a><a href="#commands">COMMANDES</a><a href="#stop">COMMENT ARRÊTER</a><a href="#taxes">IMPÔTS</a></div>
+
+<h2 id="fees">Vos frais trimestriels</h2>
+<p>TrustAlgo facture <strong>20 % des nouveaux profits</strong>, une fois par trimestre. Pas d'abonnement, pas de frais d'activation et pas de frais sur votre capital.</p>
+<table class="cmd">
+  <tr><td>Seuil</td><td>Le précédent plus haut de votre compte, plus les dépôts et moins les retraits effectués depuis. Pour un nouveau compte, c'est le solde du jour d'activation.</td></tr>
+  <tr><td>Profit</td><td>Valeur du compte sur Hyperliquid le jour du relevé, moins le seuil.</td></tr>
+  <tr><td>Frais</td><td>20 % de ce profit. Pas de profit au-dessus du seuil : pas de frais, et le seuil reste où il est.</td></tr>
+  <tr><td>Ensuite</td><td>En cas de frais, le seuil monte à la valeur du compte : le même profit n'est jamais facturé deux fois.</td></tr>
+</table>
+<p>Les 1er janvier, 1er avril, 1er juillet et 1er octobre, le terminal Telegram vous envoie le relevé : résultats, taux, montant dû et adresse de paiement, avec un bouton par mode de paiement. Vous avez <strong>72 heures</strong> pour payer. Les paiements depuis votre wallet enregistré sont <strong>détectés automatiquement</strong> : aucun hash à coller, aucune commande à saisir.</p>
+<div class="steps">
+  <article class="step"><div class="n">A</div><div>
+    <h3>Depuis Hyperliquid (recommandé)</h3>
+    <p>Sur Hyperliquid, ouvrez <strong>Portfolio &rarr; Send</strong>, choisissez USDC et envoyez le montant indiqué sur la facture à l'adresse indiquée sur la facture. Pas de gas, pas de retrait vers votre wallet : les USDC partent directement de votre compte Hyperliquid.</p>
+    <p>En quelques minutes, le terminal confirme le paiement et les nouvelles positions reprennent.</p>
+  </div></article>
+  <article class="step"><div class="n">B</div><div>
+    <h3>Automatique (smart contract)</h3>
+    <p>Vous signez, une seule fois, une approbation pour le contrat de facturation TrustAlgo sur Arbitrum One. La signature ne déplace aucun fonds. À 10h00, heure italienne, le jour de la facture, le contrat prélève le montant dû, s'il y en a un : zéro clic.</p>
+    <p>Pour que cela fonctionne, <strong>gardez au moins le montant de la facture en USDC dans votre wallet sur Arbitrum</strong> avant la fin de chaque trimestre. Sept jours avant, le terminal indique le montant estimé et si votre wallet Arbitrum est prêt. S'il ne l'est pas, aucune transaction n'est envoyée et vous pouvez simplement payer avec la méthode A.</p>
+  </div></article>
+  <article class="step"><div class="n">C</div><div>
+    <h3>Transfert sur Arbitrum One</h3>
+    <p>Envoyez le montant en USDC sur Arbitrum One à l'adresse de la facture (la facture contient un bouton MetaMask avec montant et adresse déjà remplis). Depuis votre wallet enregistré, il est détecté automatiquement. Uniquement si vous payez depuis un autre wallet, confirmez-le avec <code>/settle &lt;hash de la transaction&gt;</code>.</p>
+  </div></article>
+</div>
+<table class="cmd">
+  <tr><td>Premier jour du trimestre, dès 08h00 (heure italienne)</td><td>Relevé dans le terminal Telegram. Si des frais sont dus, les nouvelles positions sont suspendues jusqu'au paiement ; celles déjà ouvertes restent gérées.</td></tr>
+  <tr><td>Le même jour, 10h00</td><td>Prélèvement automatique pour les comptes dont le smart contract est approuvé et avec assez d'USDC sur Arbitrum.</td></tr>
+  <tr><td>Après 48 heures</td><td>Rappel : il reste 24 heures, avec montant et boutons de paiement.</td></tr>
+  <tr><td>Après 72 heures</td><td>Si la facture reste impayée, le compte est désactivé.</td></tr>
+</table>
+<div class="warn">
+  <p><strong>Tant que la facture n'est pas payée</strong>, aucune nouvelle position n'est ouverte ; celles déjà ouvertes restent gérées.</p>
+  <p><strong>Si elle n'est pas payée sous 72 heures, le compte est désactivé</strong> et TrustAlgo cesse d'y trader. Les positions encore ouvertes restent sur votre compte Hyperliquid avec leur stop, et c'est à vous de les gérer.</p>
+  <p style="margin:0"><strong>Payer plus tard le réactive automatiquement</strong> : dès que le paiement est détecté, le compte redevient actif. Les paiements partiels sont comptés et réduisent le montant dû.</p>
+</div>
+<p>Payez uniquement à l'adresse affichée sur votre facture dans le terminal Telegram. TrustAlgo ne vous demande jamais d'envoyer des fonds ailleurs, ni la clé privée ou la phrase de récupération de votre wallet principal.</p>
+
+<h2 id="terms">Termes utilisés sur ce site</h2>
+<table class="cmd">
+  <tr><td>High-water mark</td><td>La valeur la plus haute déjà atteinte par le compte lors d'un relevé. Les frais ne s'appliquent qu'au-dessus : une perte est donc toujours récupérée avant de nouveaux frais.</td></tr>
+  <tr><td>Wallet principal</td><td>Votre propre wallet (MetaMask, Rabby, un wallet matériel...). Il possède le compte Hyperliquid et c'est le seul à pouvoir retirer.</td></tr>
+  <tr><td>API wallet</td><td>Une clé créée sur Hyperliquid qui peut passer et annuler des ordres sur votre compte mais jamais retirer ni transférer de fonds. C'est elle que vous donnez à TrustAlgo.</td></tr>
+  <tr><td>Approbation</td><td>Une signature qui permet au contrat de facturation de prélever jusqu'au montant d'USDC autorisé depuis votre wallet Arbitrum. Seule, elle ne déplace aucun fonds et peut être révoquée à tout moment.</td></tr>
+  <tr><td>Gas</td><td>Les petits frais de réseau, payés en ETH, pour les transactions sur Arbitrum (quelques centimes). Les transferts à l'intérieur de Hyperliquid ne coûtent pas de gas.</td></tr>
+  <tr><td>Hash de la transaction</td><td>L'identifiant unique d'une transaction blockchain (0x suivi de 64 caractères), affiché par votre wallet ou sur arbiscan.io.</td></tr>
+</table>
+
+<h2 id="rules">Règles pendant que le modèle tourne</h2>
+<ul class="check">
+  <li><strong>Utilisez un wallet dédié à TrustAlgo.</strong> Les résultats et les positions restent clairs.</li>
+  <li><strong>Ne tradez pas BTC, ETH ou SOL à la main sur le même compte.</strong> Le modèle traiterait vos positions comme les siennes.</li>
+  <li><strong>Ne changez pas le levier ni le mode de marge</strong> sur BTC, ETH ou SOL. Le modèle les règle avant chaque opération.</li>
+  <li><strong>Les dépôts et retraits ne posent pas de problème.</strong> Ils déplacent le seuil du même montant : un dépôt n'est donc jamais facturé comme un profit. Évitez de retirer l'essentiel du solde avec des positions ouvertes : elles ont besoin de marge.</li>
+  <li><strong>Gardez au moins 1 000 USDC</strong> sur le compte, sinon les ordres peuvent passer sous les minimums de Hyperliquid.</li>
+  <li><strong>La répartition entre les cryptos est fixe</strong> : 50 % BTC, 25 % ETH, 25 % SOL, celle avec laquelle les modèles ont été testés. Elle est identique pour tous les comptes.</li>
+</ul>
+
+<h2 id="key">Renouveler la clé API</h2>
+<p>Les API wallets de Hyperliquid durent au maximum 180 jours. Le terminal vous prévient <strong>7 jours et 24 heures</strong> avant l'expiration. Pour renouveler :</p>
+<ol class="plain">
+  <li>Dans le terminal Telegram, envoyez <code>/renew</code> et ouvrez le lien : il mène à <a href="/fr/connect/?renew=1">trustalgo.co/connect</a>.</li>
+  <li>Connectez votre wallet principal enregistré et signez une fois. La signature est gratuite et ne déplace aucun fonds.</li>
+  <li>Revenez au terminal pour voir la nouvelle date d'expiration.</li>
+</ol>
+<p>Rien d'autre ne change : solde, seuil et répartition restent les mêmes. TrustAlgo ne demande jamais de clé privée dans le chat.</p>
+
+<h2 id="commands">Commandes Telegram</h2>
+<table class="cmd">
+  <tr><td>/menu</td><td>Menu principal à boutons : compte, positions, opérations clôturées, frais et paiements, réglages, aide</td></tr>
+  <tr><td>/status</td><td>État du compte (actif, en pause, paiement dû), solde, précédent plus haut, frais accumulés, prochain relevé et répartition</td></tr>
+  <tr><td>/balance</td><td>Solde actuel de votre compte Hyperliquid</td></tr>
+  <tr><td>/positions</td><td>Positions ouvertes par le modèle, avec prix d'entrée</td></tr>
+  <tr><td>/history</td><td>Dernières opérations clôturées</td></tr>
+  <tr><td>/renew</td><td>Remplace la clé API avant son expiration</td></tr>
+  <tr><td>/billing</td><td>Facture due avec boutons de paiement, ou mode de paiement et paiements effectués jusqu'ici</td></tr>
+  <tr><td>/settle</td><td>Uniquement pour un paiement Arbitrum envoyé depuis un wallet autre que celui enregistré : confirmez-le avec son hash de transaction</td></tr>
+  <tr><td>/lang</td><td>English, Italiano, Español, Fran&ccedil;ais</td></tr>
+  <tr><td>/guide</td><td>Toutes les commandes expliquées, dans votre langue</td></tr>
+  <tr><td>/help</td><td>Écrivez au support ; la réponse arrive dans le même chat</td></tr>
+</table>
+<p>Messages automatiques : rapport hebdomadaire, rappels d'expiration de la clé API, rappel de fin de trimestre, relevé trimestriel, confirmation de paiement, rappel de paiement à 24 heures.</p>
+
+<h2 id="stop">Comment arrêter</h2>
+<ol class="plain">
+  <li><strong>Dites-nous que vous voulez arrêter</strong> depuis le terminal Telegram (/help). Dès ce moment, aucune nouvelle position n'est ouverte.</li>
+  <li><strong>Laissez les positions ouvertes se clôturer</strong> d'elles-mêmes, ou clôturez-les vous-même sur Hyperliquid.</li>
+  <li><strong>Révoquez l'API wallet</strong> sur app.hyperliquid.xyz/API.</li>
+  <li><strong>Retirez</strong> quand vous voulez : seul votre wallet principal le peut, et Hyperliquid facture 1 USDC par retrait.</li>
+</ol>
+<p>Si le compte est au-dessus de son précédent plus haut le jour où vous arrêtez, un relevé final couvre les frais accumulés jusque-là. Ensuite, plus rien n'est facturé.</p>
+
+<h2 id="taxes">Impôts</h2>
+<p>Vous êtes responsable de la déclaration et du paiement des impôts sur vos résultats de trading selon les règles de votre pays. TrustAlgo ne fournit pas de conseil fiscal.</p>
+
+<div class="cta">
+  <p>Des questions sur votre compte ? Posez-les dans le terminal Telegram avec /help.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://t.me/TrustAlgo_Terminal_Bot">Ouvrir le terminal Telegram</a> <a class="btn ghost" href="/fr/#faq">FAQ</a>
+  </div>
+</div>
+</article>
+<footer>
+Le trading de futures perpétuels peut entraîner une perte en capital, y compris la totalité de votre dépôt. Les performances passées, réelles ou simulées, ne garantissent pas les résultats futurs. Rien sur cette page ne constitue un conseil financier.
+</footer>
+</div>
+</body>
+</html>

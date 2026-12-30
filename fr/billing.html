@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustAlgo | Autorisation du smart contract de facturation</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <meta property="og:locale" content="fr_FR"><meta property="og:type" content="website" />
+  <meta property="og:title" content="TrustAlgo | Smart contract de facturation" />
+  <meta property="og:description" content="Autorisez le paiement automatique des factures TrustAlgo sur Arbitrum One." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #07080A;
+      --bg-2: #0C0E12;
+      --panel: rgba(14, 17, 22, 0.85);
+      --line: rgba(121, 184, 184, 0.22);
+      --line-soft: rgba(226, 232, 240, 0.08);
+      --accent: #79B8B8;
+      --accent-2: #C8E6E4;
+      --text: #E8EEF4;
+      --muted: #8B98A8;
+      --warn: #D19A66;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      line-height: 1.6;
+    }
+    .grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(121,184,184,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(121,184,184,0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
+    }
+    .glow {
+      position: fixed; width: 640px; height: 380px; left: 50%; top: -60px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(121,184,184,0.14), transparent 68%);
+      pointer-events: none; z-index: 0;
+    }
+    .card-box {
+      position: relative; z-index: 1;
+      max-width: 560px; width: 100%;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      backdrop-filter: blur(8px);
+      padding: 38px 32px;
+      box-shadow: 0 0 32px rgba(121, 184, 184, 0.08);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 28px; text-decoration: none; color: inherit;
+    }
+    .mark {
+      width: 44px; height: 44px; object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(121, 184, 184, 0.22));
+    }
+    .brand-name { letter-spacing: 0.28em; font-size: 12px; font-weight: 500; }
+    .kicker {
+      font-family: "JetBrains Mono", monospace; color: var(--accent);
+      letter-spacing: 0.18em; font-size: 11px; text-transform: uppercase; margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 25px; font-weight: 500; color: var(--accent-2);
+      margin-bottom: 14px; letter-spacing: -0.02em;
+    }
+    p { color: var(--muted); font-size: 14px; font-weight: 300; margin-bottom: 16px; }
+    .spec-box {
+      border: 1px solid var(--line-soft); background: rgba(0,0,0,0.35);
+      padding: 14px 16px; margin: 20px 0;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+    }
+    .spec-box div {
+      display: flex; justify-content: space-between;
+      padding: 5px 0; border-bottom: 1px solid rgba(226, 232, 240, 0.04);
+    }
+    .spec-box div:last-child { border-bottom: 0; }
+    .spec-box span { color: var(--muted); }
+    .spec-box strong { color: var(--text); font-weight: 500; }
+    .note {
+      border: 1px solid var(--line); padding: 12px 14px;
+      font-size: 12px; color: var(--muted);
+      background: rgba(121,184,184,0.05); margin-bottom: 22px;
+    }
+    .note strong { color: var(--accent-2); font-weight: 500; }
+    .btn {
+      width: 100%; text-align: center; text-decoration: none;
+      font-family: "JetBrains Mono", monospace; font-size: 12px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 15px 18px; border: 1px solid transparent;
+      cursor: pointer; display: block; margin-bottom: 10px;
+      transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--accent); color: #071011; font-weight: 500; }
+    .btn-primary:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+    .btn-ghost { background: transparent; color: var(--text); border-color: var(--line-soft); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    #mobileHelper {
+      display: none; margin-top: 18px; padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+    }
+    .manual-box {
+      margin-top: 18px; padding-top: 16px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 12px; color: var(--muted);
+    }
+    @media (max-width: 520px) {
+      .card-box { padding: 28px 20px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+
+<!--L--><link rel="canonical" href="https://trustalgo.co/fr/billing.html"><link rel="alternate" hreflang="en" href="https://trustalgo.co/billing.html"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/billing.html"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/billing.html"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/billing.html"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/billing.html"><style>header{position:relative;z-index:20!important}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--/L--></head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+
+  <div class="card-box" id="mainContainer"><!--L--><div style="position:absolute;top:14px;right:14px"><!--/L--><!--L--><details class="lang"><summary aria-label="Langue">FR</summary><div><a href="/billing.html?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/billing.html" hreflang="it" lang="it" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/billing.html" hreflang="es" lang="es" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/billing.html" hreflang="fr" lang="fr" aria-current="true" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><!--L--></div><!--/L-->    <a class="brand" href="/fr/">
+      <img class="mark" src="/logo.png" alt="TrustAlgo Logo" />
+      <span class="brand-name">TRUSTALGO</span>
+    </a>
+
+    <p class="kicker">ARBITRUM ONE · PAIEMENTS L2</p>
+    <h1>Autorisation du smart contract de facturation</h1>
+    <p>
+      Autorisez le smart contract de facturation TrustAlgo sur <strong>Arbitrum One</strong> avec votre wallet Web3 (<strong>Rabby, MetaMask, Trust Wallet, Brave, Coinbase, Phantom</strong>).
+    </p>
+
+    <div class="spec-box">
+      <div><span>RÉSEAU</span><strong>Arbitrum One (42161)</strong></div>
+      <div><span>TOKEN</span><strong>USDC (natif)</strong></div>
+      <div><span>PRÉLÈVEMENTS</span><strong>Uniquement les factures émises pour vous</strong></div>
+      <div><span>CONTRAT</span><strong>0x679a...9DbF</strong></div>
+    </div>
+
+    <div class="note">
+      <strong>Aucun prélèvement immédiat :</strong> signer la transaction <code>Approve</code> ne déplace aucun fonds aujourd'hui. Elle donne seulement la permission de prélever le montant d'une facture déjà émise pour vous dans le terminal Telegram. Vous pouvez la révoquer à tout moment.
+    </div>
+
+    <button id="approveBtn" class="btn btn-primary" onclick="executeWeb3Approval()">
+      [ CONNECTER LE WALLET WEB3 ET AUTORISER USDC ]
+    </button>
+
+    <div id="mobileHelper">
+      <p style="font-size: 12px; color: var(--warn); margin-bottom: 12px;">
+        ⚠ Les navigateurs mobiles standards (Telegram / Safari) n'intègrent pas de wallet Web3. Ouvrez cette page dans le navigateur intégré de votre wallet :
+      </p>
+      <a href="https://metamask.app.link/dapp/trustalgo.co/fr/billing.html" class="btn btn-ghost"> [ OUVRIR DANS METAMASK MOBILE ] </a> <a href="https://link.trustwallet.com/open_url?coin_id=60&url=https%3A%2F%2Ftrustalgo.co%2Ffr%2Fbilling.html" class="btn btn-ghost"> [ OUVRIR DANS TRUST WALLET MOBILE ] </a>
+      <button type="button" class="btn btn-ghost" onclick="copyBillingUrl(this)">
+        [ COPIER LE LIEN POUR RABBY / AUTRES WALLETS ]
+      </button>
+    </div>
+
+    <div class="manual-box">
+      <strong>Vous préférez payer manuellement ?</strong> Vous n'êtes pas obligé de signer ce smart contract. Vous pouvez fermer cette page et payer chaque facture depuis votre compte Hyperliquid (Portfolio &rarr; Send, sans gas) ou sur Arbitrum. Les paiements depuis votre wallet enregistré sont détectés automatiquement par le terminal Telegram.
+      <div style="margin-top: 12px;">
+        <a href="https://t.me/TrustAlgo_Terminal_Bot" class="btn btn-ghost" style="margin-bottom: 0;">
+          [ RETOUR AU TERMINAL TELEGRAM ]
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const L10N = {"[ ✅ LINK COPIED — PASTE IN YOUR WALLET BROWSER ]": "[ ✅ LIEN COPIÉ — COLLEZ-LE DANS LE NAVIGATEUR DE VOTRE WALLET ]", "No Web3 wallet detected in this browser. Use one of the mobile options below or open trustalgo.co/billing.html on a browser with Rabby, MetaMask, or another Web3 wallet installed.": "Aucun wallet Web3 détecté dans ce navigateur. Utilisez l'une des options mobiles ci-dessous ou ouvrez trustalgo.co/billing.html dans un navigateur avec Rabby, MetaMask ou un autre wallet Web3 installé.", "[ AWAITING WALLET CONNECTION... ]": "[ EN ATTENTE DU WALLET... ]", "Please switch your wallet network to Arbitrum One manually and try again.": "Passez manuellement votre wallet sur le réseau Arbitrum One et réessayez.", "[ CONNECT WEB3 WALLET & AUTHORIZE USDC ]": "[ CONNECTER LE WALLET WEB3 ET AUTORISER USDC ]", "Please switch your wallet network to Arbitrum One and try again.": "Passez votre wallet sur le réseau Arbitrum One et réessayez.", "[ SIGN APPROVE IN YOUR WALLET... ]": "[ SIGNEZ APPROVE DANS VOTRE WALLET... ]", "[ CONFIRMING ON ARBITRUM L2... ]": "[ CONFIRMATION SUR ARBITRUM L2... ]", "Billing Contract Authorized": "Contrat de facturation autorisé", "Your Arbitrum One USDC allowance has been confirmed on-chain.": "Votre autorisation USDC sur Arbitrum One est confirmée on-chain.", "Transaction Hash:": "Hash de la transaction :", "[ RETURN TO TELEGRAM TERMINAL ]": "[ RETOUR AU TERMINAL TELEGRAM ]", "❌ Transaction rejected in wallet.": "❌ Transaction refusée dans le wallet.", "❌ Error during transaction. Ensure you have a small amount of ETH on Arbitrum One for gas fees.": "❌ Erreur pendant la transaction. Vérifiez que vous avez un peu d'ETH sur Arbitrum One pour le gas."};
+    const t = (x) => L10N[x] || x;
+    window.addEventListener('load', () => {
+      if (typeof window.ethereum === 'undefined') {
+        document.getElementById('mobileHelper').style.display = 'block';
+      }
+    });
+
+    function copyBillingUrl(btn) {
+      navigator.clipboard.writeText("https://trustalgo.co/fr/billing.html");
+      btn.textContent = t("[ ✅ LINK COPIED — PASTE IN YOUR WALLET BROWSER ]");
+    }
+
+    async function executeWeb3Approval() {
+      const btn = document.getElementById('approveBtn');
+
+      if (typeof window.ethereum === 'undefined') {
+        document.getElementById('mobileHelper').style.display = 'block';
+        alert(t("No Web3 wallet detected in this browser. Use one of the mobile options below or open trustalgo.co/billing.html on a browser with Rabby, MetaMask, or another Web3 wallet installed."));
+        return;
+      }
+
+      try {
+        btn.textContent = t("[ AWAITING WALLET CONNECTION... ]");
+        btn.disabled = true;
+
+        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+        const userWallet = accounts[0];
+
+        // Verifica e switch automatico su rete Arbitrum One (ChainID 42161 / 0xa4b1)
+        const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+        if (chainId !== '0xa4b1' && chainId !== '42161' && chainId !== '0xA4B1') {
+          try {
+            await window.ethereum.request({
+              method: 'wallet_switchEthereumChain',
+              params: [{ chainId: '0xa4b1' }],
+            });
+          } catch (switchError) {
+            if (switchError.code === 4902) {
+              try {
+                await window.ethereum.request({
+                  method: 'wallet_addEthereumChain',
+                  params: [{
+                    chainId: '0xa4b1',
+                    chainName: 'Arbitrum One',
+                    nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
+                    rpcUrls: ['https://arb1.arbitrum.io/rpc'],
+                    blockExplorerUrls: ['https://arbiscan.io']
+                  }]
+                });
+              } catch (addError) {
+                alert(t("Please switch your wallet network to Arbitrum One manually and try again."));
+                btn.textContent = t("[ CONNECT WEB3 WALLET & AUTHORIZE USDC ]");
+                btn.disabled = false;
+                return;
+              }
+            } else {
+              alert(t("Please switch your wallet network to Arbitrum One and try again."));
+              btn.textContent = t("[ CONNECT WEB3 WALLET & AUTHORIZE USDC ]");
+              btn.disabled = false;
+              return;
+            }
+          }
+        }
+
+        const provider = new ethers.providers.Web3Provider(window.ethereum);
+        const signer = provider.getSigner();
+
+        const usdcAddress = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831";
+        const trustAlgoContract = "0x679a63184230209583DC08E8CE35411089679DbF";
+        const abi = ["function approve(address spender, uint256 amount) public returns (bool)"];
+
+        const usdcContract = new ethers.Contract(usdcAddress, abi, signer);
+        const maxApproval = ethers.utils.parseUnits("100000", 6);
+
+        btn.textContent = t("[ SIGN APPROVE IN YOUR WALLET... ]");
+        const tx = await usdcContract.approve(trustAlgoContract, maxApproval);
+
+        btn.textContent = t("[ CONFIRMING ON ARBITRUM L2... ]");
+        await tx.wait();
+
+        try {
+          await fetch('https://api.trustalgo.co/api/billing_ack', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ wallet_address: userWallet, tx_hash: tx.hash })
+          });
+        } catch (e) {
+          console.warn("Backend notification skipped:", e);
+        }
+
+        document.getElementById('mainContainer').innerHTML = `
+          <div style="text-align: center; padding: 20px 0;">
+            <h1 style="color: var(--accent-2); margin-bottom: 14px;">✅ ${t("Billing Contract Authorized")}</h1>
+            <p style="margin-bottom: 24px;">
+              ${t("Your Arbitrum One USDC allowance has been confirmed on-chain.")}<br>
+              ${t("Transaction Hash:")}<br>
+              <code style="color: var(--accent); font-size: 11px; word-break: break-all;">${tx.hash}</code>
+            </p>
+            <a href="https://t.me/TrustAlgo_Terminal_Bot" class="btn btn-primary">${t("[ RETURN TO TELEGRAM TERMINAL ]")}</a>
+          </div>
+        `;
+      } catch (error) {
+        console.error(error);
+        if (error.code === 4001) {
+          alert(t("❌ Transaction rejected in wallet."));
+        } else {
+          alert(t("❌ Error during transaction. Ensure you have a small amount of ETH on Arbitrum One for gas fees."));
+        }
+        btn.textContent = t("[ CONNECT WEB3 WALLET & AUTHORIZE USDC ]");
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
