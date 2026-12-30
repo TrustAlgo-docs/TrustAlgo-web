@@ -149,9 +149,11 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 
 <div class="wiz">
   <div class="warn" id="ready" style="margin:0 0 18px"><p style="margin:0 0 8px"><strong>À préparer d'abord</strong></p>
-  <p style="margin:0 0 6px"><strong>Votre propre wallet :</strong> logiciel (MetaMask, Rabby) ou matériel (Ledger, Trezor). Pas un compte d'exchange.</p>
-  <p style="margin:0 0 6px"><strong>Au moins 1 000 USDC sur Arbitrum One</strong>, déposés depuis ce wallet sur Hyperliquid.</p>
-  <p style="margin:0"><strong>Quelques euros d'ETH sur Arbitrum One</strong> dans le même wallet : ils y restent et paient les frais de réseau du dépôt.</p></div>
+  <p style="margin:0 0 6px"><strong>1. Votre propre wallet,</strong> comme MetaMask, Rabby, Ledger ou Trezor. Pas un compte d'exchange.</p>
+  <p style="margin:0 0 6px"><strong>2. USDC et ETH dans ce wallet,</strong> tous deux sur Arbitrum One : au moins 1 000 USDC et 5&ndash;10 &euro; d'ETH pour les frais de réseau.</p>
+  <p style="margin:0 0 6px"><strong>3. Les USDC déposés</strong> sur app.hyperliquid.xyz avec le même wallet.</p>
+  <p style="margin:0 0 6px"><strong>4. Telegram</strong> installé.</p>
+  <p style="margin:0">Il vous manque quelque chose ? <a href="/fr/start/">Suivez le guide pas à pas &rarr;</a></p></div>
 
   <!-- 1 -->
   <section class="card" id="s1">
@@ -216,8 +218,6 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 </ul>
 <div class="warn" id="wh-w"><p style="margin:0"><strong>Vérifiez la barre d'adresse : trustalgo.co.</strong> TrustAlgo ne vous écrit jamais en premier et ne demande jamais votre phrase de récupération. <a href="/fr/official/">Canaux officiels &rarr;</a></p></div>
 
-<h2 id="before-h">Avant de commencer</h2>
-<p id="before-p">Il vous faut Telegram installé et un compte Hyperliquid avec au moins <strong>1 000 USDC</strong>, déposés depuis votre propre wallet logiciel ou matériel. Sur ce wallet, les USDC et l'ETH pour les frais de réseau doivent être sur <strong>Arbitrum One</strong> : les fonds envoyés sur un autre réseau n'arrivent pas sur Hyperliquid. Nouveau dans la crypto ? <a href="/fr/start/">Partez de zéro &rarr;</a></p>
 </article>
 <footer id="foot">
 Le trading de futures perpétuels peut entraîner une perte en capital, y compris la totalité de votre dépôt. Les performances passées, réelles ou simulées, ne garantissent pas les résultats futurs. Rien sur cette page ne constitue un conseil financier.
@@ -384,7 +384,7 @@ const TAC = (() => {
     set('h-lead', L.lead); set('rn-safe', L.safe); set('rn-ok', L.ok); set('rn-okp', L.okp); set('rn-tg', L.tg);
     set('mn-s', L.ms); set('mn-p', L.mp); set('mn-a', L.ma); set('mn-k', L.mk); set('mn-r', L.mr); set('b-manual', L.mb); set('foot', L.foot);
     document.querySelector('.wiz').hidden = true;
-    for (const id of ['mn-n', 'm-name', 'm-name-l', 'wh-h', 'wh-l', 'wh-w', 'before-h', 'before-p']) $(id).hidden = true;
+    for (const id of ['mn-n', 'm-name', 'm-name-l', 'wh-h', 'wh-l', 'wh-w']) $(id).hidden = true;
     $('m-name').value = 'renewal';
     $('rn').hidden = $('rn-safe').hidden = false;
   }

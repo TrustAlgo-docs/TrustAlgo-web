@@ -149,9 +149,11 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 
 <div class="wiz">
   <div class="warn" id="ready" style="margin:0 0 18px"><p style="margin:0 0 8px"><strong>Have these ready first</strong></p>
-  <p style="margin:0 0 6px"><strong>Your own wallet:</strong> a software wallet (MetaMask, Rabby) or a hardware wallet (Ledger, Trezor). Not an exchange account.</p>
-  <p style="margin:0 0 6px"><strong>At least 1,000 USDC on Arbitrum One</strong>, deposited from that wallet to Hyperliquid.</p>
-  <p style="margin:0"><strong>A few euros of ETH on Arbitrum One</strong> in the same wallet: it stays there and pays the network fee of the deposit.</p></div>
+  <p style="margin:0 0 6px"><strong>1. A wallet of your own,</strong> such as MetaMask, Rabby, Ledger or Trezor. Not an exchange account.</p>
+  <p style="margin:0 0 6px"><strong>2. USDC and ETH in that wallet,</strong> both on Arbitrum One: at least 1,000 USDC and 5&ndash;10 &euro; of ETH for the network fee.</p>
+  <p style="margin:0 0 6px"><strong>3. The USDC deposited</strong> on app.hyperliquid.xyz with the same wallet.</p>
+  <p style="margin:0 0 6px"><strong>4. Telegram</strong> installed.</p>
+  <p style="margin:0">Something missing? <a href="/start/">Follow the step-by-step guide &rarr;</a></p></div>
 
   <!-- 1 -->
   <section class="card" id="s1">
@@ -216,8 +218,6 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 </ul>
 <div class="warn" id="wh-w"><p style="margin:0"><strong>Check the address bar: trustalgo.co/connect.</strong> TrustAlgo never messages you first and never asks for your recovery phrase. <a href="/official/">Official channels &rarr;</a></p></div>
 
-<h2 id="before-h">Before you start</h2>
-<p id="before-p">You need Telegram installed and a Hyperliquid account with at least <strong>1,000 USDC</strong>, deposited from your own software or hardware wallet. On that wallet, both the USDC and the ETH for the network fee must be on <strong>Arbitrum One</strong>: funds sent on another network do not reach Hyperliquid. New to crypto? <a href="/start/">Start from zero &rarr;</a></p>
 </article>
 <footer id="foot">
 Trading perpetual futures can lose capital, including your entire deposit. Past performance, live or simulated, does not guarantee future results. Nothing on this page is financial advice.
@@ -384,7 +384,7 @@ const TAC = (() => {
     set('h-lead', L.lead); set('rn-safe', L.safe); set('rn-ok', L.ok); set('rn-okp', L.okp); set('rn-tg', L.tg);
     set('mn-s', L.ms); set('mn-p', L.mp); set('mn-a', L.ma); set('mn-k', L.mk); set('mn-r', L.mr); set('b-manual', L.mb); set('foot', L.foot);
     document.querySelector('.wiz').hidden = true;
-    for (const id of ['mn-n', 'm-name', 'm-name-l', 'wh-h', 'wh-l', 'wh-w', 'before-h', 'before-p']) $(id).hidden = true;
+    for (const id of ['mn-n', 'm-name', 'm-name-l', 'wh-h', 'wh-l', 'wh-w']) $(id).hidden = true;
     $('m-name').value = 'renewal';
     $('rn').hidden = $('rn-safe').hidden = false;
   }

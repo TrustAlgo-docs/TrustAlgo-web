@@ -121,9 +121,6 @@
 "Connect the wallet you use on Hyperliquid and sign once. This page creates an <1>API wallet</1> for TrustAlgo: it can trade on your account, it can <2>never withdraw</2>. Your funds never leave Hyperliquid. No email, no sign-up form.": "Connectez le wallet que vous utilisez sur Hyperliquid et signez une fois. Cette page crée un <1>API wallet</1> pour TrustAlgo : il peut trader sur votre compte, il ne peut <2>jamais retirer</2>. Vos fonds ne quittent jamais Hyperliquid. Pas d'e-mail, pas de formulaire.",
 "This page needs JavaScript. You can also connect from the <1>Telegram terminal</1>.": "Cette page nécessite JavaScript. Vous pouvez aussi vous connecter depuis le <1>terminal Telegram</1>.",
 "Have these ready first": "À préparer d'abord",
-"<1>Your own wallet:</1> a software wallet (MetaMask, Rabby) or a hardware wallet (Ledger, Trezor). Not an exchange account.": "<1>Votre propre wallet :</1> logiciel (MetaMask, Rabby) ou matériel (Ledger, Trezor). Pas un compte d'exchange.",
-"<1>At least 1,000 USDC on Arbitrum One</1>, deposited from that wallet to Hyperliquid.": "<1>Au moins 1 000 USDC sur Arbitrum One</1>, déposés depuis ce wallet sur Hyperliquid.",
-"<1>A few euros of ETH on Arbitrum One</1> in the same wallet: it stays there and pays the network fee of the deposit.": "<1>Quelques euros d'ETH sur Arbitrum One</1> dans le même wallet : ils y restent et paient les frais de réseau du dépôt.",
 "<1>01</1>Connect your wallet<2>DONE</2>": "<1>01</1>Connectez votre wallet<2>FAIT</2>",
 "Use the same wallet you deposited to Hyperliquid with (Rabby, MetaMask, Coinbase Wallet...). Connecting moves no money.": "Utilisez le wallet avec lequel vous avez déposé sur Hyperliquid (Rabby, MetaMask, Coinbase Wallet...). La connexion ne déplace pas d'argent.",
 "<1>WALLET</1><2></2> <3>HYPERLIQUID</3><4></4>": "<1>WALLET</1><2></2> <3>HYPERLIQUID</3><4></4>",
@@ -151,8 +148,6 @@
 "<1>You stay in control.</1> Revoke it at any time on app.hyperliquid.xyz/API: trading stops immediately.": "<1>Vous gardez le contrôle.</1> Révoquez-le à tout moment sur app.hyperliquid.xyz/API : le trading s'arrête immédiatement.",
 "<1>Never sign anything else.</1> TrustAlgo only asks for <2>ApproveAgent</2>. A request to send, transfer or withdraw is not from us.": "<1>Ne signez rien d'autre.</1> TrustAlgo ne demande que <2>ApproveAgent</2>. Une demande d'envoi, de transfert ou de retrait ne vient pas de nous.",
 "<1>Check the address bar: trustalgo.co/connect.</1> TrustAlgo never messages you first and never asks for your recovery phrase. <2>Official channels &rarr;</2>": "<1>Vérifiez la barre d'adresse : trustalgo.co.</1> TrustAlgo ne vous écrit jamais en premier et ne demande jamais votre phrase de récupération. <2>Canaux officiels &rarr;</2>",
-"Before you start": "Avant de commencer",
-"You need Telegram installed and a Hyperliquid account with at least <1>1,000 USDC</1>, deposited from your own software or hardware wallet. On that wallet, both the USDC and the ETH for the network fee must be on <2>Arbitrum One</2>: funds sent on another network do not reach Hyperliquid. New to crypto? <3>Start from zero &rarr;</3>": "Il vous faut Telegram installé et un compte Hyperliquid avec au moins <1>1 000 USDC</1>, déposés depuis votre propre wallet logiciel ou matériel. Sur ce wallet, les USDC et l'ETH pour les frais de réseau doivent être sur <2>Arbitrum One</2> : les fonds envoyés sur un autre réseau n'arrivent pas sur Hyperliquid. Nouveau dans la crypto ? <3>Partez de zéro &rarr;</3>",
 "Trading perpetual futures can lose capital, including your entire deposit. Past performance, live or simulated, does not guarantee future results. Nothing on this page is financial advice.": "Le trading de futures perpétuels peut entraîner une perte en capital, y compris la totalité de votre dépôt. Les performances passées, réelles ou simulées, ne garantissent pas les résultats futurs. Rien sur cette page ne constitue un conseil financier.",
 "Connect wallet": "Connecter le wallet",
 "No browser wallet found. Install Rabby or MetaMask from their official website and reload, or use the manual method below.": "Aucun wallet trouvé dans le navigateur. Installez Rabby ou MetaMask depuis leur site officiel et rechargez la page, ou utilisez la méthode manuelle ci-dessous.",
@@ -682,5 +677,10 @@
 "Why TrustAlgo": "Pourquoi TrustAlgo",
 "More questions": "Autres questions",
 "<1>Connect in 2 minutes</1> <2>All reports &rarr;</2>": "<1>Connectez-vous en 2 minutes</1> <2>Tous les rapports &rarr;</2>",
-"On a phone, choose your wallet from the list: its app opens and you confirm there. If you cannot connect your wallet, follow the <1>manual method &rarr;</1>": "Sur téléphone, choisissez votre wallet dans la liste : son app s'ouvre et vous confirmez dedans. Si vous ne pouvez pas connecter le wallet, suivez la <1>méthode manuelle &rarr;</1>"
+"On a phone, choose your wallet from the list: its app opens and you confirm there. If you cannot connect your wallet, follow the <1>manual method &rarr;</1>": "Sur téléphone, choisissez votre wallet dans la liste : son app s'ouvre et vous confirmez dedans. Si vous ne pouvez pas connecter le wallet, suivez la <1>méthode manuelle &rarr;</1>",
+"<1>1. A wallet of your own,</1> such as MetaMask, Rabby, Ledger or Trezor. Not an exchange account.": "<1>1. Votre propre wallet,</1> comme MetaMask, Rabby, Ledger ou Trezor. Pas un compte d'exchange.",
+"<1>2. USDC and ETH in that wallet,</1> both on Arbitrum One: at least 1,000 USDC and 5&ndash;10 &euro; of ETH for the network fee.": "<1>2. USDC et ETH dans ce wallet,</1> tous deux sur Arbitrum One : au moins 1 000 USDC et 5&ndash;10 &euro; d'ETH pour les frais de réseau.",
+"<1>3. The USDC deposited</1> on app.hyperliquid.xyz with the same wallet.": "<1>3. Les USDC déposés</1> sur app.hyperliquid.xyz avec le même wallet.",
+"<1>4. Telegram</1> installed.": "<1>4. Telegram</1> installé.",
+"Something missing? <1>Follow the step-by-step guide &rarr;</1>": "Il vous manque quelque chose ? <1>Suivez le guide pas à pas &rarr;</1>"
 }
