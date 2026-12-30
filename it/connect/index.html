@@ -297,7 +297,7 @@ const TAC = (() => {
   const RENEW = new URLSearchParams(location.search).get('renew') === '1';   // active clients: replace the API key only
   const MIN_USDC = 1000;
   const WC_ID = '892daa17cb0c048a9c141deeeaceaf89';   // WalletConnect project (public, limited to this domain)
-  const WC_ON = false || new URLSearchParams(location.search).get('wc') === '1';
+  const WC_ON = true;   // false: hides the WalletConnect button and brings back "copy the link"
   const ARB = { chainId: '0xa4b1', chainName: 'Arbitrum One', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
                 rpcUrls: ['https://arb1.arbitrum.io/rpc'], blockExplorerUrls: ['https://arbiscan.io'] };
   const $ = (id) => document.getElementById(id);
@@ -309,11 +309,11 @@ const TAC = (() => {
 
   // ---------------------------------------------------------------- renewal texts (client language, English as fallback)
   const RT = {
-    it: { phone2: 'Apri questa pagina nell\'app del wallet con cui hai depositato su Hyperliquid e collegati da lì.', pick2: 'Usa lo stesso wallet con cui hai depositato su Hyperliquid. Premi il pulsante e sceglilo dall\'elenco: software o hardware, dal telefono o dal computer.', other: 'Altri wallet (Ledger, Trezor, SafePal...)', sign: 'Firma nel wallet', pick: 'Scegli il wallet con cui ti sei registrato. Dal computer puoi usare un codice QR, oppure l\'app di Ledger o Trezor.', wopen: 'Apertura dell\'elenco dei wallet...', tap: 'Wallet collegato. Premi il pulsante e conferma la firma ApproveAgent nel wallet.', wno: 'Questo wallet non supporta la firma richiesta da Hyperliquid. Usane un altro collegato allo stesso indirizzo, oppure il metodo manuale.', warb: 'Il wallet non ha condiviso un indirizzo su Arbitrum One. Riprova e scegli la rete Arbitrum One.', wload: 'Elenco dei wallet non disponibile. Controlla la connessione e riprova.',
+    it: { phone2: 'Scegli il wallet con cui hai depositato su Hyperliquid. Si apre la sua app e confermi da lì.', pick2: 'Usa lo stesso wallet con cui hai depositato su Hyperliquid. Premi il pulsante e sceglilo dall\'elenco: software o hardware, dal telefono o dal computer.', other: 'Altri wallet', choose: 'Scegli il wallet', others: 'Ledger, Trezor, SafePal e oltre 300 app compatibili.', sign: 'Firma nel wallet', pick: 'Scegli il wallet con cui ti sei registrato. Dal computer puoi usare un codice QR, oppure l\'app di Ledger o Trezor.', wopen: 'Apertura dell\'elenco dei wallet...', tap: 'Wallet collegato. Premi il pulsante e conferma la firma ApproveAgent nel wallet.', wno: 'Questo wallet non supporta la firma richiesta da Hyperliquid. Usane un altro collegato allo stesso indirizzo, oppure il metodo manuale.', warb: 'Il wallet non ha condiviso un indirizzo su Arbitrum One. Riprova e scegli la rete Arbitrum One.', wload: 'Elenco dei wallet non disponibile. Controlla la connessione e riprova.',
       badge: 'RINNOVO CHIAVE', time: 'CIRCA 1 MINUTO', title: 'Rinnova la chiave.', sub: 'Una firma.', back: 'TRUSTALGO.CO',
       lead: 'Una firma nel tuo wallet e il bot continua a operare per altri 180 giorni. Ripartizione, storico e soglia della fee non cambiano.',
       go: 'Premi il pulsante e conferma le richieste nel wallet. La firma è gratuita e non sposta fondi.',
-      phone: 'Apri questa pagina nel tuo wallet: scegli quello con cui ti sei registrato.', desk: 'Su questo computer non trovo un wallet. Installa l\'estensione del tuo wallet dal sito ufficiale e ricarica la pagina, oppure apri questa pagina dal telefono.',
+      phone: 'Scegli il wallet con cui ti sei registrato. Si apre la sua app e confermi da lì.', desk: 'Su questo computer non trovo un wallet. Installa l\'estensione del tuo wallet dal sito ufficiale e ricarica la pagina, oppure apri questa pagina dal telefono.',
       renew: 'Rinnova con', openin: 'Apri in', copy: 'Altro wallet: copia il link', copied: 'Link copiato', hint: 'Con un altro wallet: copia il link, apri l\'app del wallet e incollalo nel suo browser interno.',
       safe: 'Nel wallet devi vedere solo la richiesta ApproveAgent. Se compare un invio o un prelievo, rifiuta. TrustAlgo non chiede mai la frase di recupero.',
       w1: 'Conferma il collegamento nel wallet...', w2: 'Controllo del server...', w3: 'Passa ad Arbitrum One nel wallet (nessun costo)...', w4: 'Conferma la firma ApproveAgent nel wallet...', w5: 'Salvataggio della nuova chiave...',
@@ -323,11 +323,11 @@ const TAC = (() => {
       save: 'La firma è valida ma il salvataggio non è riuscito. Non chiudere questa pagina: premi Riprova.', retry: 'Riprova il salvataggio', err: 'Operazione non riuscita: ',
       ms: 'Metodo manuale (senza collegare il wallet)', mp: 'Crea un API wallet su app.hyperliquid.xyz/API con nome api-1 e durata MAX, autorizzalo, poi incolla qui la sua chiave privata. Mai quella del wallet principale.', ma: 'INDIRIZZO DEL WALLET PRINCIPALE (0x...)', mk: 'CHIAVE PRIVATA DELL\'API WALLET', mr: 'Ho capito che il trading di futures perpetui può far perdere capitale, fino all\'intero deposito.', mb: 'Rinnova',
       foot: 'Il trading di futures perpetui può far perdere capitale, fino all\'intero deposito. I risultati passati, reali o simulati, non garantiscono quelli futuri. Nulla in questa pagina è consulenza finanziaria.' },
-    en: { phone2: 'Open this page in the wallet app you deposited to Hyperliquid with and connect from there.', pick2: 'Use the same wallet you deposited to Hyperliquid with. Press the button and choose it from the list: software or hardware, on phone or computer.', other: 'Other wallets (Ledger, Trezor, SafePal...)', sign: 'Sign in your wallet', pick: 'Choose the wallet you registered with. On a computer you can use a QR code, or the Ledger or Trezor app.', wopen: 'Opening the wallet list...', tap: 'Wallet connected. Press the button and confirm the ApproveAgent signature in your wallet.', wno: 'This wallet does not support the signature required by Hyperliquid. Use another one with the same address, or the manual method.', warb: 'The wallet did not share an address on Arbitrum One. Try again and choose the Arbitrum One network.', wload: 'Wallet list not available. Check your connection and try again.',
+    en: { phone2: 'Choose the wallet you deposited to Hyperliquid with. Its app opens and you confirm there.', pick2: 'Use the same wallet you deposited to Hyperliquid with. Press the button and choose it from the list: software or hardware, on phone or computer.', other: 'Other wallets', choose: 'Choose your wallet', others: 'Ledger, Trezor, SafePal and over 300 compatible apps.', sign: 'Sign in your wallet', pick: 'Choose the wallet you registered with. On a computer you can use a QR code, or the Ledger or Trezor app.', wopen: 'Opening the wallet list...', tap: 'Wallet connected. Press the button and confirm the ApproveAgent signature in your wallet.', wno: 'This wallet does not support the signature required by Hyperliquid. Use another one with the same address, or the manual method.', warb: 'The wallet did not share an address on Arbitrum One. Try again and choose the Arbitrum One network.', wload: 'Wallet list not available. Check your connection and try again.',
       badge: 'KEY RENEWAL', time: 'ABOUT 1 MINUTE', title: 'Renew your key.', sub: 'One signature.', back: 'TRUSTALGO.CO',
       lead: 'One signature in your wallet and the bot keeps operating for another 180 days. Allocation, history and fee threshold do not change.',
       go: 'Press the button and confirm the requests in your wallet. The signature is free and moves no funds.',
-      phone: 'Open this page in your wallet: choose the one you registered with.', desk: 'No wallet found on this computer. Install your wallet\'s extension from its official website and reload, or open this page on your phone.',
+      phone: 'Choose the wallet you registered with. Its app opens and you confirm there.', desk: 'No wallet found on this computer. Install your wallet\'s extension from its official website and reload, or open this page on your phone.',
       renew: 'Renew with', openin: 'Open in', copy: 'Other wallet: copy the link', copied: 'Link copied', hint: 'With another wallet: copy the link, open the wallet app and paste it in its built-in browser.',
       safe: 'Your wallet must show only the ApproveAgent request. If you see a transfer or a withdrawal, reject it. TrustAlgo never asks for your recovery phrase.',
       w1: 'Confirm the connection in your wallet...', w2: 'Checking the server...', w3: 'Switch to Arbitrum One in your wallet (no cost)...', w4: 'Confirm the ApproveAgent signature in your wallet...', w5: 'Saving the new key...',
@@ -336,11 +336,11 @@ const TAC = (() => {
       reg: 'This wallet is not registered. Connect the main wallet you signed up with.', net: 'Switch to Arbitrum One rejected: it is needed only for the signature, at no cost. Nothing was changed.',
       save: 'The signature is valid but saving failed. Do not close this page: press Retry.', retry: 'Retry saving', err: 'Operation failed: ',
       ms: 'Manual method (without connecting the wallet)', mp: 'Create an API wallet on app.hyperliquid.xyz/API named api-1 with Days Valid MAX, authorize it, then paste its private key here. Never the key of your main wallet.', ma: 'MAIN WALLET ADDRESS (0x...)', mk: 'API WALLET PRIVATE KEY', mr: 'I understand that trading perpetual futures can lose capital, including my entire deposit.', mb: 'Renew', foot: '' },
-    es: { phone2: 'Abre esta página en la app del wallet con el que depositaste en Hyperliquid y conéctate desde ahí.', pick2: 'Usa el mismo wallet con el que depositaste en Hyperliquid. Pulsa el botón y elígelo de la lista: software o hardware, en el teléfono o en el ordenador.', other: 'Otros wallets (Ledger, Trezor, SafePal...)', sign: 'Firmar en el wallet', pick: 'Elige el wallet con el que te registraste. En el ordenador puedes usar un código QR, o la app de Ledger o Trezor.', wopen: 'Abriendo la lista de wallets...', tap: 'Wallet conectado. Pulsa el botón y confirma la firma ApproveAgent en tu wallet.', wno: 'Este wallet no admite la firma que requiere Hyperliquid. Usa otro con la misma dirección, o el método manual.', warb: 'El wallet no ha compartido una dirección en Arbitrum One. Inténtalo de nuevo y elige la red Arbitrum One.', wload: 'Lista de wallets no disponible. Comprueba la conexión e inténtalo de nuevo.',
+    es: { phone2: 'Elige el wallet con el que depositaste en Hyperliquid. Se abre su app y confirmas allí.', pick2: 'Usa el mismo wallet con el que depositaste en Hyperliquid. Pulsa el botón y elígelo de la lista: software o hardware, en el teléfono o en el ordenador.', other: 'Otros wallets', choose: 'Elige el wallet', others: 'Ledger, Trezor, SafePal y más de 300 apps compatibles.', sign: 'Firmar en el wallet', pick: 'Elige el wallet con el que te registraste. En el ordenador puedes usar un código QR, o la app de Ledger o Trezor.', wopen: 'Abriendo la lista de wallets...', tap: 'Wallet conectado. Pulsa el botón y confirma la firma ApproveAgent en tu wallet.', wno: 'Este wallet no admite la firma que requiere Hyperliquid. Usa otro con la misma dirección, o el método manual.', warb: 'El wallet no ha compartido una dirección en Arbitrum One. Inténtalo de nuevo y elige la red Arbitrum One.', wload: 'Lista de wallets no disponible. Comprueba la conexión e inténtalo de nuevo.',
       badge: 'RENOVAR CLAVE', time: 'APROX. 1 MINUTO', title: 'Renueva tu clave.', sub: 'Una firma.', back: 'TRUSTALGO.CO',
       lead: 'Una firma en tu wallet y el bot sigue operando otros 180 días. La asignación, el historial y el umbral de la comisión no cambian.',
       go: 'Pulsa el botón y confirma las solicitudes en tu wallet. La firma es gratuita y no mueve fondos.',
-      phone: 'Abre esta página en tu wallet: elige el que usaste al registrarte.', desk: 'No encuentro un wallet en este ordenador. Instala la extensión de tu wallet desde su sitio oficial y recarga, o abre esta página en el teléfono.',
+      phone: 'Elige el wallet que usaste al registrarte. Se abre su app y confirmas allí.', desk: 'No encuentro un wallet en este ordenador. Instala la extensión de tu wallet desde su sitio oficial y recarga, o abre esta página en el teléfono.',
       renew: 'Renovar con', openin: 'Abrir en', copy: 'Otro wallet: copiar el enlace', copied: 'Enlace copiado', hint: 'Con otro wallet: copia el enlace, abre la app del wallet y pégalo en su navegador interno.',
       safe: 'Tu wallet debe mostrar solo la solicitud ApproveAgent. Si aparece un envío o un retiro, recházalo. TrustAlgo nunca pide la frase de recuperación.',
       w1: 'Confirma la conexión en tu wallet...', w2: 'Comprobando el servidor...', w3: 'Cambia a Arbitrum One en tu wallet (sin coste)...', w4: 'Confirma la firma ApproveAgent en tu wallet...', w5: 'Guardando la nueva clave...',
@@ -350,11 +350,11 @@ const TAC = (() => {
       save: 'La firma es válida pero no se ha podido guardar. No cierres esta página: pulsa Reintentar.', retry: 'Reintentar', err: 'No se ha podido completar: ',
       ms: 'Método manual (sin conectar el wallet)', mp: 'Crea un API wallet en app.hyperliquid.xyz/API con nombre api-1 y duración MAX, autorízalo y pega aquí su clave privada. Nunca la del wallet principal.', ma: 'DIRECCIÓN DEL WALLET PRINCIPAL (0x...)', mk: 'CLAVE PRIVADA DEL API WALLET', mr: 'Entiendo que operar con futuros perpetuos puede hacer perder capital, hasta todo el depósito.', mb: 'Renovar',
       foot: 'Operar con futuros perpetuos puede hacer perder capital, hasta todo el depósito. Los resultados pasados, reales o simulados, no garantizan los futuros. Nada en esta página es asesoramiento financiero.' },
-    fr: { phone2: 'Ouvrez cette page dans l\'app du wallet de votre dépôt sur Hyperliquid et connectez-vous depuis celle-ci.', pick2: 'Utilisez le même wallet que pour votre dépôt sur Hyperliquid. Appuyez sur le bouton et choisissez-le dans la liste : logiciel ou matériel, sur téléphone ou ordinateur.', other: 'Autres wallets (Ledger, Trezor, SafePal...)', sign: 'Signer dans le wallet', pick: 'Choisissez le wallet de votre inscription. Sur ordinateur, vous pouvez utiliser un code QR, ou l\'app Ledger ou Trezor.', wopen: 'Ouverture de la liste des wallets...', tap: 'Wallet connecté. Appuyez sur le bouton et confirmez la signature ApproveAgent dans votre wallet.', wno: 'Ce wallet ne prend pas en charge la signature requise par Hyperliquid. Utilisez-en un autre avec la même adresse, ou la méthode manuelle.', warb: 'Le wallet n\'a pas partagé d\'adresse sur Arbitrum One. Réessayez et choisissez le réseau Arbitrum One.', wload: 'Liste des wallets indisponible. Vérifiez votre connexion et réessayez.',
+    fr: { phone2: 'Choisissez le wallet de votre dépôt sur Hyperliquid. Son app s\'ouvre et vous confirmez dedans.', pick2: 'Utilisez le même wallet que pour votre dépôt sur Hyperliquid. Appuyez sur le bouton et choisissez-le dans la liste : logiciel ou matériel, sur téléphone ou ordinateur.', other: 'Autres wallets', choose: 'Choisir le wallet', others: 'Ledger, Trezor, SafePal et plus de 300 apps compatibles.', sign: 'Signer dans le wallet', pick: 'Choisissez le wallet de votre inscription. Sur ordinateur, vous pouvez utiliser un code QR, ou l\'app Ledger ou Trezor.', wopen: 'Ouverture de la liste des wallets...', tap: 'Wallet connecté. Appuyez sur le bouton et confirmez la signature ApproveAgent dans votre wallet.', wno: 'Ce wallet ne prend pas en charge la signature requise par Hyperliquid. Utilisez-en un autre avec la même adresse, ou la méthode manuelle.', warb: 'Le wallet n\'a pas partagé d\'adresse sur Arbitrum One. Réessayez et choisissez le réseau Arbitrum One.', wload: 'Liste des wallets indisponible. Vérifiez votre connexion et réessayez.',
       badge: 'RENOUVELER LA CLÉ', time: 'ENVIRON 1 MINUTE', title: 'Renouvelez la clé.', sub: 'Une signature.', back: 'TRUSTALGO.CO',
       lead: 'Une signature dans votre wallet et le bot continue d\'opérer pendant 180 jours. L\'allocation, l\'historique et le seuil des frais ne changent pas.',
       go: 'Appuyez sur le bouton et confirmez les demandes dans votre wallet. La signature est gratuite et ne déplace aucun fonds.',
-      phone: 'Ouvrez cette page dans votre wallet : choisissez celui de votre inscription.', desk: 'Aucun wallet trouvé sur cet ordinateur. Installez l\'extension de votre wallet depuis son site officiel et rechargez, ou ouvrez cette page sur votre téléphone.',
+      phone: 'Choisissez le wallet de votre inscription. Son app s\'ouvre et vous confirmez dedans.', desk: 'Aucun wallet trouvé sur cet ordinateur. Installez l\'extension de votre wallet depuis son site officiel et rechargez, ou ouvrez cette page sur votre téléphone.',
       renew: 'Renouveler avec', openin: 'Ouvrir dans', copy: 'Autre wallet : copier le lien', copied: 'Lien copié', hint: 'Avec un autre wallet : copiez le lien, ouvrez l\'app du wallet et collez-le dans son navigateur intégré.',
       safe: 'Votre wallet doit afficher uniquement la demande ApproveAgent. Si vous voyez un envoi ou un retrait, refusez. TrustAlgo ne demande jamais la phrase de récupération.',
       w1: 'Confirmez la connexion dans votre wallet...', w2: 'Vérification du serveur...', w3: 'Passez sur Arbitrum One dans votre wallet (sans frais)...', w4: 'Confirmez la signature ApproveAgent dans votre wallet...', w5: 'Enregistrement de la nouvelle clé...',
@@ -410,7 +410,7 @@ const TAC = (() => {
   }
   function addOther(first) {
     const b = document.createElement('button');
-    b.className = 'btn ' + (first ? 'primary' : 'ghost'); b.textContent = L.other;
+    b.className = 'btn ' + (first ? 'primary' : 'ghost'); b.textContent = first ? L.choose : L.other;
     b.onclick = async () => {
       const id = RENEW ? 'rn-msg' : 's1-msg', all = [...b.parentNode.querySelectorAll('button')];
       all.forEach(x => x.disabled = true); say(id, L.wopen, 'info');
@@ -418,6 +418,7 @@ const TAC = (() => {
       catch (e) { say(id, e.message); all.forEach(x => x.disabled = false); }
     };
     $(RENEW ? 'rn-btns' : 'wallets').appendChild(b);
+    const h = $(RENEW ? 'rn-hint' : 'wl-hint'); h.textContent = L.others; h.hidden = false;
     return b;
   }
   // A wallet app opens only from a tap: after the connection the signature waits for one more button.
@@ -462,7 +463,7 @@ const TAC = (() => {
   function noWallet() {
     $('rn-p').textContent = PHONE ? L.phone : WC_ON ? L.pick : L.desk;
     if (PHONE) addApps();
-    if (WC_ON) { addOther(!PHONE); $('rn-hint').textContent = ''; return; }
+    if (WC_ON) return addOther(!PHONE);
     addCopy();
     $('rn-hint').textContent = PHONE ? L.hint : '';
   }
@@ -556,7 +557,7 @@ const TAC = (() => {
       }
       if (prov.isWC) await prepare();
       say('s1-msg', b.perp < MIN_USDC ? 'Your USDC is in Spot: on Hyperliquid use Transfer to move it to Perps, or the activation may be refused.' : '', 'info');
-      $('s1').classList.add('done'); $('s2').classList.remove('off'); $('wallets').hidden = true;
+      $('s1').classList.add('done'); $('s2').classList.remove('off'); $('wallets').hidden = $('wl-hint').hidden = true;
       $('f-name').focus();
     } catch (e) {
       say('s1-msg', e?.code === 4001 ? 'Request rejected in your wallet.' : (e.message || 'Wallet error.'));
