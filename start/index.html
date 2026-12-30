@@ -103,7 +103,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
   <li>A computer (easiest) or a smartphone</li>
   <li>About <strong>1,000 USDC</strong>, a digital dollar you can buy with euros or dollars</li>
   <li><strong>A few euros of ETH</strong> to pay the network fee of the deposit</li>
-  <li>A <strong>Telegram</strong> account (step 05)</li>
+  <li>A <strong>Telegram</strong> account (step 04)</li>
   <li>Pen and paper</li>
 </ul>
 
@@ -114,7 +114,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
   <div><b>USDC</b><span>A digital dollar: 1 USDC is worth about 1 US dollar. It is what you deposit on Hyperliquid.</span></div>
   <div><b>ARBITRUM</b><span>The network your USDC travels on to reach Hyperliquid. When an exchange asks for a network, choose Arbitrum One.</span></div>
   <div><b>GAS</b><span>The small network fee for moving funds, paid in ETH on Arbitrum: a few cents per transfer. Keep a few euros of ETH in your wallet. Trading on Hyperliquid itself has no gas.</span></div>
-  <div><b>API WALLET</b><span>A second key that can trade on your Hyperliquid account but can never withdraw. The only key you give TrustAlgo.</span></div>
+  <div><b>API WALLET</b><span>A second key that can trade on your Hyperliquid account but can never withdraw. The TrustAlgo page creates it for you.</span></div>
 </div>
 
 <h2>Step by step</h2>
@@ -125,7 +125,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
       <h3>Create your wallet<span class="time">10 MIN</span></h3>
       <p>Install <strong>Rabby</strong> (rabby.io) or <strong>MetaMask</strong> (metamask.io) in your browser, only from its official website. Choose <strong>Create new wallet</strong> and set a password. For larger amounts you can use a hardware wallet (Ledger or Trezor) connected to either of them.</p>
       <p>The app shows your <strong>recovery phrase</strong>: write the words on paper, in order, and keep the paper somewhere safe. Never photograph it, never type it into a website.</p>
-      <p>Your wallet now has an <strong>address</strong> starting with <code>0x</code>, 42 characters long. This is your main wallet address: it is safe to share, and you will paste it in the TrustAlgo form.</p>
+      <p>Your wallet now has an <strong>address</strong> starting with <code>0x</code>, 42 characters long. This is your main wallet address: it is safe to share, and you will use it in the next step.</p>
     </div>
   </article>
   <article class="step">
@@ -149,25 +149,16 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
   <article class="step">
     <div class="n">04</div>
     <div>
-      <h3>Create the API wallet<span class="time">5 MIN</span></h3>
-      <p><strong>Shortcut:</strong> skip this step. On <a href="/connect/">trustalgo.co/connect</a> (step 06) one signature from your wallet creates the API wallet for you. The manual method is below.</p>
-      <p>On Hyperliquid open <strong>More &rarr; API</strong> (app.hyperliquid.xyz/API). Type a name, for example <em>api-1</em>, and click <strong>Generate</strong>.</p>
-      <p>A <strong>private key</strong> appears: 64 characters, usually starting with <code>0x</code>. Copy it now, it is shown only once. Then click <strong>Authorize API Wallet</strong>, set <strong>Days Valid</strong> to <strong>MAX</strong> (180 days), click Authorize and confirm in your wallet.</p>
-      <p>This key can trade on your account but can never withdraw. It is the only key you give TrustAlgo. <a href="/setup/">More detail in the setup guide &rarr;</a></p>
-    </div>
-  </article>
-  <article class="step">
-    <div class="n">05</div>
-    <div>
       <h3>Install Telegram<span class="time">5 MIN</span></h3>
       <p>TrustAlgo&rsquo;s client terminal runs on Telegram. Install it from the App Store, Google Play or telegram.org and create an account with your phone number. The terminal is available in English, Italian, Spanish and French.</p>
     </div>
   </article>
   <article class="step">
-    <div class="n">06</div>
+    <div class="n">05</div>
     <div>
       <h3>Connect and activate<span class="time">5 MIN</span></h3>
-      <p>Open <a href="/connect/">trustalgo.co/connect</a>, connect your wallet and sign once: the API wallet is created and authorized for you. Without a browser wallet, paste your <strong>main wallet address</strong> (step 01) and the <strong>API wallet private key</strong> (step 04) there instead.</p>
+      <p>Open <a href="/connect/">trustalgo.co/connect</a>, connect your wallet and sign once. The page does the rest: there is no key to create, copy or paste. The signature is free and moves no money.</p>
+      <p>On a phone, the page opens inside your wallet app. If you cannot connect your wallet, follow the <a href="/setup/">manual method &rarr;</a></p>
       <p>Your account is activated <strong>within 24 hours</strong>. Your Telegram terminal shows balance, positions and the fee accrued so far. The first trade arrives when the model signals; it can take days.</p>
     </div>
   </article>
@@ -176,7 +167,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
 <h2>Safety rules</h2>
 <div class="warn">
   <p><strong>Your recovery phrase never leaves the paper.</strong> TrustAlgo will never ask for it, and neither will Hyperliquid.</p>
-  <p><strong>The only key you give TrustAlgo is the API wallet key.</strong> It can trade, it cannot withdraw, and you can revoke it at any time on app.hyperliquid.xyz/API.</p>
+  <p><strong>TrustAlgo gets only a trading key.</strong> It can open and close trades, it cannot withdraw, and you can revoke it at any time on app.hyperliquid.xyz/API.</p>
   <p><strong>TrustAlgo never messages you first</strong> to ask for funds or keys. Support answers only inside the Telegram terminal.</p>
   <p style="margin:0"><strong>Type trustalgo.co and app.hyperliquid.xyz yourself.</strong> Beware of look-alike sites and sponsored search results. <a href="/official/">Official channels &rarr;</a></p>
 </div>

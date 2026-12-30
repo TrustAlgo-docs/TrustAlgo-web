@@ -102,7 +102,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
   <li>Un ordenador (lo más fácil) o un smartphone</li>
   <li>Unos <strong>1.000 USDC</strong>, un dólar digital que puedes comprar con euros o dólares</li>
   <li><strong>Unos euros de ETH</strong> para pagar la comisión de red del depósito</li>
-  <li>Una cuenta de <strong>Telegram</strong> (paso 05)</li>
+  <li>Una cuenta de <strong>Telegram</strong> (paso 04)</li>
   <li>Papel y bolígrafo</li>
 </ul>
 
@@ -113,7 +113,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
   <div><b>USDC</b><span>Un dólar digital: 1 USDC vale aproximadamente 1 dólar estadounidense. Es lo que depositas en Hyperliquid.</span></div>
   <div><b>ARBITRUM</b><span>La red por la que viajan tus USDC hasta Hyperliquid. Cuando un exchange pida la red, elige Arbitrum One.</span></div>
   <div><b>GAS</b><span>La pequeña comisión de red por mover fondos, pagada en ETH en Arbitrum: unos céntimos por transferencia. Guarda unos euros de ETH en tu wallet. Operar en Hyperliquid no tiene gas.</span></div>
-  <div><b>API WALLET</b><span>Una segunda clave que puede operar en tu cuenta de Hyperliquid pero nunca retirar. La única clave que das a TrustAlgo.</span></div>
+  <div><b>API WALLET</b><span>Una segunda clave que puede operar en tu cuenta de Hyperliquid pero nunca puede retirar. La página de TrustAlgo la crea por ti.</span></div>
 </div>
 
 <h2>Paso a paso</h2>
@@ -124,7 +124,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
       <h3>Crea tu wallet<span class="time">10 MIN</span></h3>
       <p>Instala <strong>Rabby</strong> (rabby.io) o <strong>MetaMask</strong> (metamask.io) en tu navegador, solo desde su sitio oficial. Elige <strong>Create new wallet</strong> y pon una contraseña. Para importes mayores puedes usar un wallet de hardware (Ledger o Trezor) conectado a cualquiera de los dos.</p>
       <p>La app muestra tu <strong>frase de recuperación</strong>: escribe las palabras en papel, en orden, y guarda el papel en un lugar seguro. Nunca la fotografíes ni la escribas en un sitio web.</p>
-      <p>Tu wallet ya tiene una <strong>dirección</strong> que empieza por <code>0x</code>, de 42 caracteres. Es la dirección de tu wallet principal: se puede compartir sin riesgo y la pegarás en el formulario de TrustAlgo.</p>
+      <p>Tu wallet ya tiene una <strong>dirección</strong> que empieza por <code>0x</code>, de 42 caracteres. Es la dirección de tu wallet principal: se puede compartir sin riesgo y la usarás en el siguiente paso.</p>
     </div>
   </article>
   <article class="step">
@@ -148,25 +148,16 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
   <article class="step">
     <div class="n">04</div>
     <div>
-      <h3>Crea el API wallet<span class="time">5 MIN</span></h3>
-      <p><strong>Atajo:</strong> sáltate este paso. En <a href="/es/connect/">trustalgo.co/connect</a> (paso 06) una firma de tu wallet crea el API wallet por ti. El método manual está abajo.</p>
-      <p>En Hyperliquid abre <strong>More &rarr; API</strong> (app.hyperliquid.xyz/API). Escribe un nombre, por ejemplo <em>api-1</em>, y pulsa <strong>Generate</strong>.</p>
-      <p>Aparece una <strong>clave privada</strong>: 64 caracteres, normalmente empieza por <code>0x</code>. Cópiala ahora, solo se muestra una vez. Después pulsa <strong>Authorize API Wallet</strong>, pon <strong>Days Valid</strong> en <strong>MAX</strong> (180 días), pulsa Authorize y confirma en tu wallet.</p>
-      <p>Esta clave puede operar en tu cuenta pero nunca retirar. Es la única clave que das a TrustAlgo. <a href="/es/setup/">Más detalles en la guía de configuración &rarr;</a></p>
-    </div>
-  </article>
-  <article class="step">
-    <div class="n">05</div>
-    <div>
       <h3>Instala Telegram<span class="time">5 MIN</span></h3>
       <p>El terminal de clientes de TrustAlgo funciona en Telegram. Instálalo desde App Store, Google Play o telegram.org y crea una cuenta con tu número de teléfono. El terminal está disponible en inglés, italiano, español y francés.</p>
     </div>
   </article>
   <article class="step">
-    <div class="n">06</div>
+    <div class="n">05</div>
     <div>
       <h3>Conecta y activa<span class="time">5 MIN</span></h3>
-      <p>Abre <a href="/es/connect/">trustalgo.co/connect</a>, conecta tu wallet y firma una vez: el API wallet se crea y autoriza por ti. Sin wallet en el navegador, pega ahí la <strong>dirección de tu wallet principal</strong> (paso 01) y la <strong>clave privada del API wallet</strong> (paso 04).</p>
+      <p>Abre <a href="/es/connect/">trustalgo.co/connect</a>, conecta tu wallet y firma una vez. La página hace el resto: no hay ninguna clave que crear, copiar ni pegar. La firma es gratuita y no mueve dinero.</p>
+      <p>En el teléfono, la página se abre dentro de la app de tu wallet. Si no puedes conectar el wallet, sigue el <a href="/es/setup/">método manual &rarr;</a></p>
       <p>Tu cuenta se activa <strong>en 24 horas</strong>. Tu terminal de Telegram muestra saldo, posiciones y la comisión acumulada. La primera operación llega cuando el modelo da la señal; puede tardar días.</p>
     </div>
   </article>
@@ -175,7 +166,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
 <h2>Reglas de seguridad</h2>
 <div class="warn">
   <p><strong>Tu frase de recuperación nunca sale del papel.</strong> TrustAlgo nunca la pedirá, y Hyperliquid tampoco.</p>
-  <p><strong>La única clave que das a TrustAlgo es la del API wallet.</strong> Puede operar, no puede retirar y puedes revocarla cuando quieras en app.hyperliquid.xyz/API.</p>
+  <p><strong>TrustAlgo recibe solo una clave de trading.</strong> Puede abrir y cerrar operaciones, no puede retirar y puedes revocarla cuando quieras en app.hyperliquid.xyz/API.</p>
   <p><strong>TrustAlgo nunca te escribe primero</strong> para pedir fondos o claves. El soporte responde solo dentro del terminal de Telegram.</p>
   <p style="margin:0"><strong>Escribe tú mismo trustalgo.co y app.hyperliquid.xyz.</strong> Cuidado con los sitios de imitación y los resultados patrocinados. <a href="/es/official/">Canales oficiales &rarr;</a></p>
 </div>
