@@ -149,9 +149,11 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 
 <div class="wiz">
   <div class="warn" id="ready" style="margin:0 0 18px"><p style="margin:0 0 8px"><strong>Ten esto preparado</strong></p>
-  <p style="margin:0 0 6px"><strong>Tu propio wallet:</strong> de software (MetaMask, Rabby) o de hardware (Ledger, Trezor). No una cuenta de exchange.</p>
-  <p style="margin:0 0 6px"><strong>Al menos 1.000 USDC en Arbitrum One</strong>, depositados desde ese wallet en Hyperliquid.</p>
-  <p style="margin:0"><strong>Unos euros de ETH en Arbitrum One</strong> en el mismo wallet: se queda ahí y paga la comisión de red del depósito.</p></div>
+  <p style="margin:0 0 6px"><strong>1. Un wallet tuyo,</strong> como MetaMask, Rabby, Ledger o Trezor. No la cuenta de un exchange.</p>
+  <p style="margin:0 0 6px"><strong>2. USDC y ETH en ese wallet,</strong> ambos en Arbitrum One: al menos 1.000 USDC y 5&ndash;10 &euro; de ETH para la comisión de red.</p>
+  <p style="margin:0 0 6px"><strong>3. Los USDC depositados</strong> en app.hyperliquid.xyz con el mismo wallet.</p>
+  <p style="margin:0 0 6px"><strong>4. Telegram</strong> instalado.</p>
+  <p style="margin:0">¿Te falta algo? <a href="/es/start/">Sigue la guía paso a paso &rarr;</a></p></div>
 
   <!-- 1 -->
   <section class="card" id="s1">
@@ -216,8 +218,6 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 </ul>
 <div class="warn" id="wh-w"><p style="margin:0"><strong>Comprueba la barra de direcciones: trustalgo.co.</strong> TrustAlgo nunca te escribe primero ni pide tu frase de recuperación. <a href="/es/official/">Canales oficiales &rarr;</a></p></div>
 
-<h2 id="before-h">Antes de empezar</h2>
-<p id="before-p">Necesitas Telegram instalado y una cuenta de Hyperliquid con al menos <strong>1.000 USDC</strong>, depositados desde tu propio wallet de software o hardware. En ese wallet, tanto los USDC como el ETH para la comisión de red deben estar en <strong>Arbitrum One</strong>: los fondos enviados por otra red no llegan a Hyperliquid. ¿Nunca has usado cripto? <a href="/es/start/">Empieza desde cero &rarr;</a></p>
 </article>
 <footer id="foot">
 Operar con futuros perpetuos puede hacer perder capital, incluido todo tu depósito. Los resultados pasados, reales o simulados, no garantizan resultados futuros. Nada en esta página es asesoramiento financiero.
@@ -384,7 +384,7 @@ const TAC = (() => {
     set('h-lead', L.lead); set('rn-safe', L.safe); set('rn-ok', L.ok); set('rn-okp', L.okp); set('rn-tg', L.tg);
     set('mn-s', L.ms); set('mn-p', L.mp); set('mn-a', L.ma); set('mn-k', L.mk); set('mn-r', L.mr); set('b-manual', L.mb); set('foot', L.foot);
     document.querySelector('.wiz').hidden = true;
-    for (const id of ['mn-n', 'm-name', 'm-name-l', 'wh-h', 'wh-l', 'wh-w', 'before-h', 'before-p']) $(id).hidden = true;
+    for (const id of ['mn-n', 'm-name', 'm-name-l', 'wh-h', 'wh-l', 'wh-w']) $(id).hidden = true;
     $('m-name').value = 'renewal';
     $('rn').hidden = $('rn-safe').hidden = false;
   }

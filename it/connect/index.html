@@ -149,9 +149,11 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 
 <div class="wiz">
   <div class="warn" id="ready" style="margin:0 0 18px"><p style="margin:0 0 8px"><strong>Prepara prima queste cose</strong></p>
-  <p style="margin:0 0 6px"><strong>Un wallet tuo:</strong> software (MetaMask, Rabby) o hardware (Ledger, Trezor). Non il conto di un exchange.</p>
-  <p style="margin:0 0 6px"><strong>Almeno 1.000 USDC su Arbitrum One</strong>, depositati da quel wallet su Hyperliquid.</p>
-  <p style="margin:0"><strong>Qualche euro di ETH su Arbitrum One</strong> nello stesso wallet: resta lì e paga la commissione di rete del deposito.</p></div>
+  <p style="margin:0 0 6px"><strong>1. Un wallet tuo,</strong> come MetaMask, Rabby, Ledger o Trezor. Non il conto di un exchange.</p>
+  <p style="margin:0 0 6px"><strong>2. USDC ed ETH in quel wallet,</strong> entrambi su Arbitrum One: almeno 1.000 USDC e 5&ndash;10 &euro; di ETH per la commissione di rete.</p>
+  <p style="margin:0 0 6px"><strong>3. Gli USDC depositati</strong> su app.hyperliquid.xyz con lo stesso wallet.</p>
+  <p style="margin:0 0 6px"><strong>4. Telegram</strong> installato.</p>
+  <p style="margin:0">Ti manca qualcosa? <a href="/it/start/">Segui la guida passo per passo &rarr;</a></p></div>
 
   <!-- 1 -->
   <section class="card" id="s1">
@@ -216,8 +218,6 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 </ul>
 <div class="warn" id="wh-w"><p style="margin:0"><strong>Controlla la barra degli indirizzi: trustalgo.co.</strong> TrustAlgo non ti scrive mai per primo e non chiede mai la tua frase di recupero. <a href="/it/official/">Canali ufficiali &rarr;</a></p></div>
 
-<h2 id="before-h">Prima di iniziare</h2>
-<p id="before-p">Servono Telegram installato e un conto Hyperliquid con almeno <strong>1.000 USDC</strong>, depositati dal tuo wallet software o hardware. In quel wallet sia gli USDC sia l'ETH per la commissione di rete devono essere su <strong>Arbitrum One</strong>: i fondi inviati su un'altra rete non arrivano a Hyperliquid. Mai usato le crypto? <a href="/it/start/">Parti da zero &rarr;</a></p>
 </article>
 <footer id="foot">
 Il trading di futures perpetui può far perdere capitale, anche l'intero deposito. I risultati passati, live o simulati, non garantiscono risultati futuri. Nulla in questa pagina è consulenza finanziaria.
@@ -384,7 +384,7 @@ const TAC = (() => {
     set('h-lead', L.lead); set('rn-safe', L.safe); set('rn-ok', L.ok); set('rn-okp', L.okp); set('rn-tg', L.tg);
     set('mn-s', L.ms); set('mn-p', L.mp); set('mn-a', L.ma); set('mn-k', L.mk); set('mn-r', L.mr); set('b-manual', L.mb); set('foot', L.foot);
     document.querySelector('.wiz').hidden = true;
-    for (const id of ['mn-n', 'm-name', 'm-name-l', 'wh-h', 'wh-l', 'wh-w', 'before-h', 'before-p']) $(id).hidden = true;
+    for (const id of ['mn-n', 'm-name', 'm-name-l', 'wh-h', 'wh-l', 'wh-w']) $(id).hidden = true;
     $('m-name').value = 'renewal';
     $('rn').hidden = $('rn-safe').hidden = false;
   }
