@@ -11,8 +11,8 @@ GitHub Pages non pubblica le cartelle che iniziano con "_": questi file restano 
 
 Le pagine inglesi sono gli originali. Quelle in `/it`, `/es`, `/fr` si creano da sole: non modificarle a mano.
 
-1. Modifica la pagina inglese (home, connect, start, setup, guide, official, billing).
+1. Modifica la pagina inglese (home, connect, start, setup, guide, official, billing, privacy, note e report; elenco in `PAGINE` di traduci.py). Una nota nuova va aggiunta li'.
 2. Aggiorna le frasi cambiate in `_strumenti/lingue/it.json`, `es.json`, `fr.json` (`python3 _strumenti/lingue/traduci.py --testi` elenca quelle mancanti).
 3. Lancia `python3 _strumenti/lingue/traduci.py`: riscrive tutte le lingue. Se manca una traduzione si ferma e la elenca.
 
-Il visitatore vede la lingua del browser finche' non ne sceglie una dal menu. Note e report (`/notes`) sono solo in inglese, la privacy in italiano e inglese.
+Il visitatore vede la lingua del browser finche' non ne sceglie una dal menu. Tutte le pagine sono in quattro lingue. I caratteri stanno in `assets/fonts`: non rimettere Google Fonts (vedrebbe l'IP dei visitatori).

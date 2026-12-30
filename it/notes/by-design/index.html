@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perché 3 operazioni su 4 perdono | TrustAlgo</title>
+<meta name="description" content="TrustAlgo è un sistema trend following. Molte operazioni si chiudono con una perdita piccola e fissa; pochi trend fanno l'anno. Ecco com'è in pratica e perché la strategia è congelata.">
+<link rel="canonical" href="https://trustalgo.co/it/notes/by-design/">
+<meta property="og:locale" content="it_IT"><meta property="og:type" content="article">
+<meta property="og:site_name" content="TrustAlgo">
+<meta property="og:title" content="Perché 3 operazioni su 4 perdono">
+<meta property="og:description" content="TrustAlgo è un sistema trend following. Molte operazioni si chiudono con una perdita piccola e fissa; pochi trend fanno l'anno. Ecco com'è in pratica e perché la strategia è congelata.">
+<meta property="og:url" content="https://trustalgo.co/it/notes/by-design/">
+<meta property="og:image" content="https://trustalgo.co/og/by-design-v3.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="3 out of 4 trades lose. That&#x27;s the strategy, not a bug.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@TrustAlgo_DEX">
+<meta name="twitter:title" content="Perché 3 operazioni su 4 perdono">
+<meta name="twitter:description" content="TrustAlgo è un sistema trend following. Molte operazioni si chiudono con una perdita piccola e fissa; pochi trend fanno l'anno. Ecco com'è in pratica e perché la strategia è congelata.">
+<meta name="twitter:image" content="https://trustalgo.co/og/by-design-v3.jpg">
+<link rel="icon" href="/logo.png">
+<link href="/assets/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#0c1114;--panel:#11181b;--line:#1d2a2d;--text:#c3cbcf;--white:#e8ecef;--teal:#9fc2c2;--badge:#1b3335;--badgetx:#8fb3b1;--muted:#5f686f}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--bg)}
+.band{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 88% -10%,rgba(121,184,184,.16),transparent 60%),#0c1014;border-bottom:1px solid rgba(121,184,184,.16);padding:30px 0 52px}
+.rays{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(115deg,transparent 0 14px,rgba(121,184,184,.14) 14px 15px),repeating-linear-gradient(102deg,transparent 0 22px,rgba(121,184,184,.08) 22px 23px);-webkit-mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%);mask-image:radial-gradient(520px 320px at 86% 0%,#000 0%,transparent 72%)}
+.band-inner{position:relative;max-width:720px;margin:0 auto;padding:0 24px}
+.band h1{margin-bottom:0;font-weight:500;font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-.03em}
+.band h1 span{color:#79b8b8}
+a{color:var(--teal);text-decoration:none}
+.wrap{max-width:720px;margin:0 auto;padding:44px 24px 64px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:56px}
+.brand{display:flex;align-items:center;gap:12px;color:#d9dce0;font-weight:600;letter-spacing:.06em;font-size:15px}
+.brand img{height:34px;width:auto}
+.back{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.meta{display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;margin-bottom:22px}
+.badge{background:var(--badge);color:var(--badgetx);padding:5px 10px;border-radius:3px}
+.date{color:var(--muted)}
+h1{font-weight:400;font-size:clamp(30px,6vw,44px);line-height:1.2;margin:0 0 28px;color:var(--white);letter-spacing:-.01em}
+h1 span{display:block;color:var(--teal)}
+.lead{font-size:19px;color:#d3d9dc;margin:0 0 40px}
+h2{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--badgetx);margin:44px 0 12px}
+p{margin:0 0 16px}
+ul{margin:0 0 16px;padding-left:20px}li{margin:0 0 8px}
+strong{color:var(--white);font-weight:600}
+.note{font-size:14px;color:var(--muted)}
+.w{color:#9fc2c2}.l{color:#6f7a80}
+.log td{font-size:14px}
+table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:15px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left;color:var(--text)}
+th{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12px;letter-spacing:.08em;color:var(--muted);font-weight:500}
+td{color:var(--white);font-variant-numeric:tabular-nums}
+.cta{margin:52px 0 0;padding:24px;border:1px solid var(--line);background:var(--panel);border-radius:6px}
+.cta p{margin:0 0 16px;color:#d3d9dc}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:11px 18px;border-radius:4px;font-size:15px;font-weight:500}
+.btn.primary{background:var(--teal);color:#0c1114}
+.btn.ghost{border:1px solid #2c3d40;color:var(--teal)}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.6}
+</style>
+<!--L--><link rel="alternate" hreflang="en" href="https://trustalgo.co/notes/by-design/"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/notes/by-design/"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/notes/by-design/"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/notes/by-design/"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/notes/by-design/"><style>header,.top{position:relative;z-index:20!important}.top .hdr-r{margin-left:auto}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back,.hdr-r .nav a[href$="/"]:only-child{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--/L--></head>
+<body>
+<section class="band"><div class="rays"></div><div class="band-inner">
+<header>
+  <a class="brand" href="/it/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a> <!--L--><span class="hdr-r"><!--/L--><a class="back" href="/it/notes/">TUTTE LE NOTE &rarr;</a><!--L--><details class="lang"><summary aria-label="Lingua">IT</summary><div><a href="/notes/by-design/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/notes/by-design/" hreflang="it" lang="it" aria-current="true" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/notes/by-design/" hreflang="es" lang="es" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/notes/by-design/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><!--L--></span><!--/L-->
+</header>
+<div class="meta"><span class="badge">NOTA</span><span class="date">18 NOVEMBRE 2026</span></div>
+<h1>3 operazioni su 4 perdono.<span>È la strategia, non un errore.</span></h1>
+</div></section>
+<div class="wrap">
+<article>
+
+<p class="lead">TrustAlgo è un sistema trend following. La maggior parte delle sue operazioni si chiude in perdita, di proposito. Questa nota spiega perché, com'è in numeri e perché abbiamo congelato la strategia invece di ritoccarla.</p>
+
+<h2>Da dove viene il vantaggio</h2>
+<p>Il sistema entra quando parte un movimento su BTC, ETH o SOL. La maggior parte dei movimenti si esaurisce in fretta. Quando succede, uno stop chiude la posizione con una perdita già fissata prima dell'ingresso.</p>
+<p>Quando un movimento diventa un trend, la posizione resta aperta e il guadagno è molte volte la perdita. Pochi trend all'anno ripagano tutti gli stop.</p>
+
+<h2>Cosa aspettarsi, in numeri</h2>
+<table>
+  <tr><th></th><th>BTC</th><th>ETH</th><th>SOL</th></tr>
+  <tr><td>Operazioni vincenti</td><td>24%</td><td>25%</td><td>22%</td></tr>
+  <tr><td>Serie di perdite più lunga</td><td>20</td><td>12</td><td>20</td></tr>
+  <tr><td>Mesi negativi</td><td>48%</td><td>49%</td><td>47%</td></tr>
+  <tr><td>Mese peggiore</td><td>&minus;16%</td><td>&minus;23%</td><td>&minus;27%</td></tr>
+</table>
+<p class="note">Backtest 2020&ndash;2026 (SOL dal 2021), commissioni Hyperliquid, slippage 0,05%. Simulazione, non risultati live.</p>
+<p>Circa metà dei mesi è negativa. Una serie di 15&ndash;20 stop di fila è un comportamento normale, non un guasto.</p>
+
+<h2>Perché l'abbiamo congelata</h2>
+<p>Una strategia così si rovina facilmente intervenendo a mano. Dopo dieci stop di fila l'istinto è cambiare qualcosa, e la modifica di solito elimina proprio le operazioni che avrebbero ripagato le perdite. Perciò la versione 1.0.9 è congelata:</p>
+<ul>
+  <li><strong>Nessuna modifica ai parametri</strong> fino alla revisione annuale di novembre 2027.</li>
+  <li><strong>Ogni modifica deve reggere</strong> su un anno di dati mai usati per costruirla.</li>
+  <li><strong>I limiti di drawdown sono fissati in anticipo:</strong> verifica, poi esposizione dimezzata, poi stop ai nuovi ingressi.</li>
+</ul>
+
+<h2>Cosa significa per te</h2>
+<p>Con TrustAlgo vedrai lunghi periodi di piccole perdite tra guadagni più grandi. È il sistema che funziona come previsto.</p>
+
+<div class="cta">
+  <p>I tuoi fondi restano sul tuo conto Hyperliquid. L'API wallet può fare trading, non può prelevare e puoi revocarlo in qualsiasi momento.</p>
+  <div class="btns">
+    <a class="btn primary" href="/it/connect/?utm_source=note">Collegati in 2 minuti</a> <a class="btn ghost" href="/it/#architecture">Come funziona TrustAlgo</a>
+  </div>
+</div>
+</article>
+<footer>
+I dati del backtest sono simulazioni e non possono riprodurre tutte le condizioni reali. I risultati passati, simulati o live, non garantiscono risultati futuri. Il trading di futures perpetui comporta un rischio elevato di perdita, compresa la perdita dell'intero deposito. Nulla in questa pagina è consulenza finanziaria.
+</footer>
+</div>
+</body>
+</html>

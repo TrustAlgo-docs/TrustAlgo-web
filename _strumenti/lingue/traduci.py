@@ -10,20 +10,25 @@ Non modificare a mano i file in /it /es /fr: verrebbero riscritti."""
 import json, os, re, sys
 QUI = os.path.dirname(os.path.abspath(__file__)); SITO = os.path.dirname(os.path.dirname(QUI))
 PAGINE = {'index.html': '/', 'connect/index.html': '/connect/', 'start/index.html': '/start/', 'setup/index.html': '/setup/',
-          'guide/index.html': '/guide/', 'official/index.html': '/official/', 'billing.html': '/billing.html'}
+          'guide/index.html': '/guide/', 'official/index.html': '/official/', 'billing.html': '/billing.html',
+          'privacy/index.html': '/privacy/', 'notes/index.html': '/notes/', 'notes/november-2026/index.html': '/notes/november-2026/',
+          'notes/live-results/index.html': '/notes/live-results/', 'notes/live-audit/index.html': '/notes/live-audit/',
+          'notes/by-design/index.html': '/notes/by-design/', 'notes/range-models/index.html': '/notes/range-models/',
+          'notes/api-wallet.html': '/notes/api-wallet.html', 'notes/performance-q3.html': '/notes/performance-q3.html'}
 LINGUE = {'en': ('EN', 'English'), 'it': ('IT', 'Italiano'), 'es': ('ES', 'Español'), 'fr': ('FR', 'Français')}
 LOC = {'en': 'en_US', 'it': 'it_IT', 'es': 'es_ES', 'fr': 'fr_FR'}
 ETICHETTA = {'en': 'Language', 'it': 'Lingua', 'es': 'Idioma', 'fr': 'Langue'}
 INLINE = {'a', 'strong', 'em', 'b', 'code', 'br', 'small', 'span'}
-UGUALI = re.compile(r'^(?:[^A-Za-z]*|TRUSTALGO|TrustAlgo|WALLET|HYPERLIQUID|USDC|ARBITRUM|GAS|FAQ|X|TELEGRAM|/\w+|v1\.1.*)$')
-CSS = ('header{position:relative;z-index:20!important}'
+UGUALI = re.compile(r'^(?:[^A-Za-z]*|TRUSTALGO|TrustAlgo|WALLET|HYPERLIQUID|USDC|ARBITRUM|GAS|FAQ|X|TELEGRAM|/\w+|v1\.1 TREND \+ RANGE|\[RISK PROTOCOL\].*)$', re.S)
+NUMERO = re.compile(r'^[^A-Za-z]*\d\.\d+[^A-Za-z]*$')   # +0.6% diventa +0,6%
+CSS = ('header,.top{position:relative;z-index:20!important}.top .hdr-r{margin-left:auto}'
        '.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}'
        '.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}'
        '.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \\25BE"}'
        '.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}'
        '.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}'
        '.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}'
-       '.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}')
+       '.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back,.hdr-r .nav a[href$="/"]:only-child{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}')
 # Scelta della lingua: vale quella scelta dal visitatore, altrimenti quella del browser. Solo dalle pagine inglesi.
 VAI = ("<script>/*lingua*/(function(){var d=document.documentElement.lang,q=/[?&]lang=en(&|$)/.test(location.search),s=null;"
        "try{if(q)localStorage.setItem('ta_lang','en');s=localStorage.getItem('ta_lang')}catch(e){}"
@@ -61,6 +66,8 @@ def decora(s, p, l):
         s = s.replace('<a class="nav-cta"', sel + '<a class="nav-cta"', 1)
     elif p == 'billing.html':
         s = s.replace('id="mainContainer">', 'id="mainContainer"><!--L--><div style="position:absolute;top:14px;right:14px"><!--/L-->' + sel + '<!--L--></div><!--/L-->', 1)
+    elif '<nav class="nav">' in s:
+        s = re.sub(r'(<nav class="nav">.*?</nav>)', lambda m: '<!--L--><span class="hdr-r"><!--/L-->' + m.group(1) + sel + '<!--L--></span><!--/L-->', s, count=1, flags=re.S)
     else:
         s = re.sub(r'(<a class="back".*?</a>)', lambda m: '<!--L--><span class="hdr-r"><!--/L-->' + m.group(1) + sel + '<!--L--></span><!--/L-->', s, count=1)
     assert sel in s, p
@@ -134,7 +141,7 @@ def unita(corr):
     return ''.join(corr[:a]) + pre, re.sub(r'\s+', ' ', k.strip()), tag, post + ''.join(corr[b:])
 
 
-ATTR = re.compile(r'(<meta (?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)") content="|aria-label="|placeholder=")([^"]*)(")')
+ATTR = re.compile(r'(<meta (?:name="(?:description|twitter:title|twitter:description)"|property="og:(?:title|description)") content="|aria-label="|placeholder="|alt="(?=Equity))([^"]*)(")')
 
 
 def js_testi(s):
@@ -172,6 +179,7 @@ def traduci(s, p, l, D):
     manca = []
     def tr(x):
         if x in D: return D[x]
+        if NUMERO.match(x): return re.sub(r'(?<=\d)\.(?=\d)', ',', x)
         if not UGUALI.match(x): manca.append(x)
         return x
     out = []
@@ -179,6 +187,7 @@ def traduci(s, p, l, D):
         if k == 'X':
             out.append(ATTR.sub(lambda m: m.group(1) + tr(m.group(2)) + m.group(3), ''.join(c))); continue
         pre, u, tag, post = unita(c); v = tr(u)
+        if v == u: out.append(''.join(c)); continue   # invariato: anche spazi e a capo
         segni = lambda z: sorted(re.findall(r'</?\d+/?>', z))
         assert segni(u) == segni(v), (l, u, v)
         for a, b in tag.items(): v = v.replace(a, b)

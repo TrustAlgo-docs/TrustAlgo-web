@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Guida per principianti: da zero a TrustAlgo | TrustAlgo</title>
 <meta name="description" content="Mai usato le crypto? Crea un wallet, procurati USDC, deposita su Hyperliquid e collega TrustAlgo, passo per passo, in parole semplici.">
@@ -18,9 +19,7 @@
 <meta name="twitter:site" content="@TrustAlgo_DEX">
 <meta name="twitter:image" content="https://trustalgo.co/og/home-v5.jpg">
 <link rel="icon" href="/logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="/assets/fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--bg:#0c1114;--panel:#11181b;--line:#1d2a2d;--text:#c3cbcf;--white:#e8ecef;--teal:#9fc2c2;--badge:#1b3335;--badgetx:#8fb3b1;--muted:#5f686f}
 *{box-sizing:border-box}
@@ -85,12 +84,13 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
 @media (max-width:520px){.gloss div{grid-template-columns:1fr;gap:2px}}
 </style>
 
-<!--L--><link rel="alternate" hreflang="en" href="https://trustalgo.co/start/"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/start/"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/start/"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/start/"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/start/"><style>header{position:relative;z-index:20!important}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--L--><link rel="alternate" hreflang="en" href="https://trustalgo.co/start/"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/start/"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/start/"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/start/"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/start/"><style>header,.top{position:relative;z-index:20!important}.top .hdr-r{margin-left:auto}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back,.hdr-r .nav a[href$="/"]:only-child{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
 <!--/L--></head>
 <body>
 <section class="band"><div class="rays"></div><div class="band-inner">
 <header>
-  <a class="brand" href="/it/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a> <!--L--><span class="hdr-r"><!--/L--><a class="back" href="/it/">&larr; TRUSTALGO.CO</a><!--L--><details class="lang"><summary aria-label="Lingua">IT</summary><div><a href="/start/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/start/" hreflang="it" lang="it" aria-current="true" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/start/" hreflang="es" lang="es" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/start/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><!--L--></span><!--/L--></header>
+  <a class="brand" href="/it/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a>
+  <!--L--><span class="hdr-r"><!--/L--><a class="back" href="/it/">&larr; TRUSTALGO.CO</a><!--L--><details class="lang"><summary aria-label="Lingua">IT</summary><div><a href="/start/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/start/" hreflang="it" lang="it" aria-current="true" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/start/" hreflang="es" lang="es" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/start/" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><!--L--></span><!--/L--></header>
 <div class="meta"><span class="badge">GUIDA PER PRINCIPIANTI</span><span class="date">CIRCA 45 MINUTI, UNA VOLTA SOLA</span></div>
 <h1>Mai usato le crypto?<span>Parti da qui.</span></h1>
 </div></section>
@@ -102,17 +102,19 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
 <ul class="check">
   <li>Un computer (più comodo) o uno smartphone</li>
   <li>Circa <strong>1.000 USDC</strong>, un dollaro digitale che si compra con euro o dollari</li>
-  <li><strong>Qualche euro di ETH</strong> per pagare la commissione di rete del deposito</li>
+  <li><strong>Qualche euro di ETH</strong> (Ethereum) per pagare la commissione di rete del deposito</li>
+  <li>Entrambi sulla rete <strong>Arbitrum One</strong>, nello stesso wallet</li>
   <li>Un account <strong>Telegram</strong> (passo 04)</li>
   <li>Carta e penna</li>
 </ul>
 
-<h2>Sei parole da conoscere</h2>
+<h2>Sette parole da conoscere</h2>
 <div class="gloss">
   <div><b>WALLET</b><span>Un'app che contiene le tue crypto. È tua e nessun altro può aprirla, TrustAlgo compreso.</span></div>
   <div><b>FRASE DI RECUPERO</b><span>12 o 24 parole che ripristinano il wallet. Chi le ha possiede i tuoi soldi. Solo su carta, mai condivise.</span></div>
   <div><b>USDC</b><span>Un dollaro digitale: 1 USDC vale circa 1 dollaro USA. È quello che depositi su Hyperliquid.</span></div>
   <div><b>ARBITRUM</b><span>La rete su cui viaggiano i tuoi USDC per arrivare a Hyperliquid. Quando un exchange chiede la rete, scegli Arbitrum One.</span></div>
+  <div><b>ETH</b><span>Ethereum, la moneta che paga le commissioni di rete. Te ne serve un po' su Arbitrum One, insieme agli USDC.</span></div>
   <div><b>GAS</b><span>La piccola commissione di rete per spostare fondi, pagata in ETH su Arbitrum: pochi centesimi a trasferimento. Tieni qualche euro di ETH nel wallet. Il trading su Hyperliquid non ha gas.</span></div>
   <div><b>API WALLET</b><span>Una seconda chiave che può fare trading sul tuo conto Hyperliquid ma non può mai prelevare. La crea per te la pagina di TrustAlgo.</span></div>
 </div>
@@ -136,6 +138,7 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
       <h3>Procurati USDC su Arbitrum<span class="time">15&ndash;30 MIN</span></h3>
       <p>Su un exchange utilizzabile nel tuo Paese (per esempio Coinbase, Kraken o Binance), compra gli USDC che vuoi usare, almeno <strong>1.000 USDC</strong>, più <strong>qualche euro di ETH</strong> (5&ndash;10 &euro; bastano). L'ETH è necessario: paga la commissione di rete (il &ldquo;gas&rdquo;) del deposito su Hyperliquid, di solito pochi centesimi. Senza ETH su Arbitrum il deposito non può partire.</p>
       <p>Preleva <strong>entrambi</strong> verso l'indirizzo del tuo wallet. Per tutti e due, quando l'exchange chiede la rete, scegli <strong>Arbitrum One</strong>. Se vedi sia USDC sia USDC.e, scegli <strong>USDC</strong>.</p>
+      <p><strong>Importante:</strong> USDC ed ETH devono essere entrambi su Arbitrum One. L'ETH sulla rete Ethereum (ERC-20) non paga questa commissione.</p>
       <p>Manda prima un piccolo importo di prova, controlla che arrivi nel wallet, poi manda il resto.</p>
       <p class="done"><strong>Fatto quando:</strong> il wallet mostra i tuoi USDC e un po' di ETH su Arbitrum One.</p>
     </div>

@@ -2,15 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+<meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrustAlgo | Smart Contract Billing Authorization</title>
   <link rel="icon" type="image/png" href="logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TrustAlgo | Smart Contract Billing" />
   <meta property="og:description" content="Authorize automatic payment of TrustAlgo invoices on Arbitrum One." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="/assets/fonts/fonts.css" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
   <style>
     :root {
@@ -124,7 +123,7 @@
     }
   </style>
 
-<!--L--><script>/*lingua*/(function(){var d=document.documentElement.lang,q=/[?&]lang=en(&|$)/.test(location.search),s=null;try{if(q)localStorage.setItem('ta_lang','en');s=localStorage.getItem('ta_lang')}catch(e){}if(d!=='en'||q||/[?&]renew=1/.test(location.search))return;var l=(s||(navigator.language||'en')).slice(0,2).toLowerCase();if(l==='it'||l==='es'||l==='fr')location.replace('/'+l+location.pathname.replace(/index\.html$/,'')+location.search+location.hash)})()</script><link rel="canonical" href="https://trustalgo.co/billing.html"><link rel="alternate" hreflang="en" href="https://trustalgo.co/billing.html"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/billing.html"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/billing.html"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/billing.html"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/billing.html"><style>header{position:relative;z-index:20!important}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--L--><script>/*lingua*/(function(){var d=document.documentElement.lang,q=/[?&]lang=en(&|$)/.test(location.search),s=null;try{if(q)localStorage.setItem('ta_lang','en');s=localStorage.getItem('ta_lang')}catch(e){}if(d!=='en'||q||/[?&]renew=1/.test(location.search))return;var l=(s||(navigator.language||'en')).slice(0,2).toLowerCase();if(l==='it'||l==='es'||l==='fr')location.replace('/'+l+location.pathname.replace(/index\.html$/,'')+location.search+location.hash)})()</script><link rel="canonical" href="https://trustalgo.co/billing.html"><link rel="alternate" hreflang="en" href="https://trustalgo.co/billing.html"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/billing.html"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/billing.html"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/billing.html"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/billing.html"><style>header,.top{position:relative;z-index:20!important}.top .hdr-r{margin-left:auto}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back,.hdr-r .nav a[href$="/"]:only-child{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
 <!--/L--></head>
 <body>
   <div class="grid"></div>
