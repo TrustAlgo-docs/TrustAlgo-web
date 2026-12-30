@@ -417,7 +417,6 @@
 "A <1>Telegram</1> account (step 04)": "Un account <1>Telegram</1> (passo 04)",
 "<1>API WALLET</1><2>A second key that can trade on your Hyperliquid account but can never withdraw. The TrustAlgo page creates it for you.</2>": "<1>API WALLET</1><2>Una seconda chiave che può fare trading sul tuo conto Hyperliquid ma non può mai prelevare. La crea per te la pagina di TrustAlgo.</2>",
 "Open <1>trustalgo.co/connect</1>, connect your wallet and sign once. The page does the rest: there is no key to create, copy or paste. The signature is free and moves no money.": "Apri <1>trustalgo.co/connect</1>, collega il wallet e firma una volta. Al resto pensa la pagina: non c'è nessuna chiave da creare, copiare o incollare. La firma è gratuita e non sposta denaro.",
-"On a phone, the page opens inside your wallet app. If you cannot connect your wallet, follow the <1>manual method &rarr;</1>": "Da telefono, la pagina si apre dentro l'app del tuo wallet. Se non riesci a collegare il wallet, segui il <1>metodo manuale &rarr;</1>",
 "<1>TrustAlgo gets only a trading key.</1> It can open and close trades, it cannot withdraw, and you can revoke it at any time on app.hyperliquid.xyz/API.": "<1>TrustAlgo riceve solo una chiave di trading.</1> Può aprire e chiudere operazioni, non può prelevare e puoi revocarla quando vuoi su app.hyperliquid.xyz/API.",
 "<1>On a computer:</1> install the <2>MetaMask</2> (metamask.io) or <3>Rabby</3> (rabby.io) extension. <4>On a phone:</4> install the MetaMask app from metamask.io.": "<1>Da computer:</1> installa l'estensione <2>MetaMask</2> (metamask.io) o <3>Rabby</3> (rabby.io). <4>Da telefono:</4> installa l'app MetaMask partendo da metamask.io.",
 "Create a new wallet and set a password. If the app offers Google or Apple sign-in, choose the <1>recovery phrase</1> instead. Use this wallet only for Hyperliquid, so it stays separate from anything else you own. For larger amounts you can connect a hardware wallet (Ledger or Trezor).": "Crea un nuovo wallet e imposta una password. Se l'app propone l'accesso con Google o Apple, scegli invece la <1>frase di recupero</1>. Usa questo wallet solo per Hyperliquid, così resta separato da tutto il resto. Per importi più alti puoi collegare un wallet hardware (Ledger o Trezor).",
@@ -682,5 +681,6 @@
 "How the key is protected": "Come è protetta la chiave",
 "Why TrustAlgo": "Perché TrustAlgo",
 "More questions": "Altre domande",
-"<1>Connect in 2 minutes</1> <2>All reports &rarr;</2>": "<1>Collegati in 2 minuti</1> <2>Tutti i report &rarr;</2>"
+"<1>Connect in 2 minutes</1> <2>All reports &rarr;</2>": "<1>Collegati in 2 minuti</1> <2>Tutti i report &rarr;</2>",
+"On a phone, choose your wallet from the list: its app opens and you confirm there. If you cannot connect your wallet, follow the <1>manual method &rarr;</1>": "Da telefono, scegli il tuo wallet dall'elenco: si apre la sua app e confermi da lì. Se non riesci a collegare il wallet, segui il <1>metodo manuale &rarr;</1>"
 }
