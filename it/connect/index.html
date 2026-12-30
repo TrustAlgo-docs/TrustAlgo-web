@@ -18,7 +18,7 @@
 <meta name="twitter:site" content="@TrustAlgo_DEX">
 <meta name="twitter:image" content="https://trustalgo.co/og/home-v5.jpg">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.trustalgo.co https://api.hyperliquid.xyz; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://api.web3modal.org; connect-src 'self' https://api.trustalgo.co https://api.hyperliquid.xyz wss://relay.walletconnect.org wss://relay.walletconnect.com https://rpc.walletconnect.org https://pulse.walletconnect.org https://api.web3modal.org https://verify.walletconnect.org; frame-src https://verify.walletconnect.org; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -292,6 +292,8 @@ const TAC = (() => {
   const BOT = 'https://t.me/TrustAlgo_Terminal_Bot';
   const RENEW = new URLSearchParams(location.search).get('renew') === '1';   // active clients: replace the API key only
   const MIN_USDC = 1000;
+  const WC_ID = '892daa17cb0c048a9c141deeeaceaf89';   // WalletConnect project (public, limited to this domain)
+  const WC_ON = false || new URLSearchParams(location.search).get('wc') === '1';
   const ARB = { chainId: '0xa4b1', chainName: 'Arbitrum One', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
                 rpcUrls: ['https://arb1.arbitrum.io/rpc'], blockExplorerUrls: ['https://arbiscan.io'] };
   const $ = (id) => document.getElementById(id);
@@ -303,7 +305,8 @@ const TAC = (() => {
 
   // ---------------------------------------------------------------- renewal texts (client language, English as fallback)
   const RT = {
-    it: { badge: 'RINNOVO CHIAVE', time: 'CIRCA 1 MINUTO', title: 'Rinnova la chiave.', sub: 'Una firma.', back: 'TRUSTALGO.CO',
+    it: { pick2: 'Usa lo stesso wallet con cui hai depositato su Hyperliquid. Premi il pulsante e sceglilo dall\'elenco: software o hardware, dal telefono o dal computer.', other: 'Altri wallet (Ledger, Trezor, SafePal...)', sign: 'Firma nel wallet', pick: 'Scegli il wallet con cui ti sei registrato. Dal computer puoi usare un codice QR, oppure l\'app di Ledger o Trezor.', wopen: 'Apertura dell\'elenco dei wallet...', tap: 'Wallet collegato. Premi il pulsante e conferma la firma ApproveAgent nel wallet.', wno: 'Questo wallet non supporta la firma richiesta da Hyperliquid. Usane un altro collegato allo stesso indirizzo, oppure il metodo manuale.', warb: 'Il wallet non ha condiviso un indirizzo su Arbitrum One. Riprova e scegli la rete Arbitrum One.', wload: 'Elenco dei wallet non disponibile. Controlla la connessione e riprova.',
+      badge: 'RINNOVO CHIAVE', time: 'CIRCA 1 MINUTO', title: 'Rinnova la chiave.', sub: 'Una firma.', back: 'TRUSTALGO.CO',
       lead: 'Una firma nel tuo wallet e il bot continua a operare per altri 180 giorni. Ripartizione, storico e soglia della fee non cambiano.',
       go: 'Premi il pulsante e conferma le richieste nel wallet. La firma è gratuita e non sposta fondi.',
       phone: 'Apri questa pagina nel tuo wallet: scegli quello con cui ti sei registrato.', desk: 'Su questo computer non trovo un wallet. Installa l\'estensione del tuo wallet dal sito ufficiale e ricarica la pagina, oppure apri questa pagina dal telefono.',
@@ -316,7 +319,8 @@ const TAC = (() => {
       save: 'La firma è valida ma il salvataggio non è riuscito. Non chiudere questa pagina: premi Riprova.', retry: 'Riprova il salvataggio', err: 'Operazione non riuscita: ',
       ms: 'Metodo manuale (senza collegare il wallet)', mp: 'Crea un API wallet su app.hyperliquid.xyz/API con nome trustalgo e durata MAX, autorizzalo, poi incolla qui la sua chiave privata. Mai quella del wallet principale.', ma: 'INDIRIZZO DEL WALLET PRINCIPALE (0x...)', mk: 'CHIAVE PRIVATA DELL\'API WALLET', mr: 'Ho capito che il trading di futures perpetui può far perdere capitale, fino all\'intero deposito.', mb: 'Rinnova',
       foot: 'Il trading di futures perpetui può far perdere capitale, fino all\'intero deposito. I risultati passati, reali o simulati, non garantiscono quelli futuri. Nulla in questa pagina è consulenza finanziaria.' },
-    en: { badge: 'KEY RENEWAL', time: 'ABOUT 1 MINUTE', title: 'Renew your key.', sub: 'One signature.', back: 'TRUSTALGO.CO',
+    en: { pick2: 'Use the same wallet you deposited to Hyperliquid with. Press the button and choose it from the list: software or hardware, on phone or computer.', other: 'Other wallets (Ledger, Trezor, SafePal...)', sign: 'Sign in your wallet', pick: 'Choose the wallet you registered with. On a computer you can use a QR code, or the Ledger or Trezor app.', wopen: 'Opening the wallet list...', tap: 'Wallet connected. Press the button and confirm the ApproveAgent signature in your wallet.', wno: 'This wallet does not support the signature required by Hyperliquid. Use another one with the same address, or the manual method.', warb: 'The wallet did not share an address on Arbitrum One. Try again and choose the Arbitrum One network.', wload: 'Wallet list not available. Check your connection and try again.',
+      badge: 'KEY RENEWAL', time: 'ABOUT 1 MINUTE', title: 'Renew your key.', sub: 'One signature.', back: 'TRUSTALGO.CO',
       lead: 'One signature in your wallet and the bot keeps operating for another 180 days. Allocation, history and fee threshold do not change.',
       go: 'Press the button and confirm the requests in your wallet. The signature is free and moves no funds.',
       phone: 'Open this page in your wallet: choose the one you registered with.', desk: 'No wallet found on this computer. Install your wallet\'s extension from its official website and reload, or open this page on your phone.',
@@ -328,7 +332,8 @@ const TAC = (() => {
       reg: 'This wallet is not registered. Connect the main wallet you signed up with.', net: 'Switch to Arbitrum One rejected: it is needed only for the signature, at no cost. Nothing was changed.',
       save: 'The signature is valid but saving failed. Do not close this page: press Retry.', retry: 'Retry saving', err: 'Operation failed: ',
       ms: 'Manual method (without connecting the wallet)', mp: 'Create an API wallet on app.hyperliquid.xyz/API named trustalgo with Days Valid MAX, authorize it, then paste its private key here. Never the key of your main wallet.', ma: 'MAIN WALLET ADDRESS (0x...)', mk: 'API WALLET PRIVATE KEY', mr: 'I understand that trading perpetual futures can lose capital, including my entire deposit.', mb: 'Renew', foot: '' },
-    es: { badge: 'RENOVAR CLAVE', time: 'APROX. 1 MINUTO', title: 'Renueva tu clave.', sub: 'Una firma.', back: 'TRUSTALGO.CO',
+    es: { pick2: 'Usa el mismo wallet con el que depositaste en Hyperliquid. Pulsa el botón y elígelo de la lista: software o hardware, en el teléfono o en el ordenador.', other: 'Otros wallets (Ledger, Trezor, SafePal...)', sign: 'Firmar en el wallet', pick: 'Elige el wallet con el que te registraste. En el ordenador puedes usar un código QR, o la app de Ledger o Trezor.', wopen: 'Abriendo la lista de wallets...', tap: 'Wallet conectado. Pulsa el botón y confirma la firma ApproveAgent en tu wallet.', wno: 'Este wallet no admite la firma que requiere Hyperliquid. Usa otro con la misma dirección, o el método manual.', warb: 'El wallet no ha compartido una dirección en Arbitrum One. Inténtalo de nuevo y elige la red Arbitrum One.', wload: 'Lista de wallets no disponible. Comprueba la conexión e inténtalo de nuevo.',
+      badge: 'RENOVAR CLAVE', time: 'APROX. 1 MINUTO', title: 'Renueva tu clave.', sub: 'Una firma.', back: 'TRUSTALGO.CO',
       lead: 'Una firma en tu wallet y el bot sigue operando otros 180 días. La asignación, el historial y el umbral de la comisión no cambian.',
       go: 'Pulsa el botón y confirma las solicitudes en tu wallet. La firma es gratuita y no mueve fondos.',
       phone: 'Abre esta página en tu wallet: elige el que usaste al registrarte.', desk: 'No encuentro un wallet en este ordenador. Instala la extensión de tu wallet desde su sitio oficial y recarga, o abre esta página en el teléfono.',
@@ -341,7 +346,8 @@ const TAC = (() => {
       save: 'La firma es válida pero no se ha podido guardar. No cierres esta página: pulsa Reintentar.', retry: 'Reintentar', err: 'No se ha podido completar: ',
       ms: 'Método manual (sin conectar el wallet)', mp: 'Crea un API wallet en app.hyperliquid.xyz/API con nombre trustalgo y duración MAX, autorízalo y pega aquí su clave privada. Nunca la del wallet principal.', ma: 'DIRECCIÓN DEL WALLET PRINCIPAL (0x...)', mk: 'CLAVE PRIVADA DEL API WALLET', mr: 'Entiendo que operar con futuros perpetuos puede hacer perder capital, hasta todo el depósito.', mb: 'Renovar',
       foot: 'Operar con futuros perpetuos puede hacer perder capital, hasta todo el depósito. Los resultados pasados, reales o simulados, no garantizan los futuros. Nada en esta página es asesoramiento financiero.' },
-    fr: { badge: 'RENOUVELER LA CLÉ', time: 'ENVIRON 1 MINUTE', title: 'Renouvelez la clé.', sub: 'Une signature.', back: 'TRUSTALGO.CO',
+    fr: { pick2: 'Utilisez le même wallet que pour votre dépôt sur Hyperliquid. Appuyez sur le bouton et choisissez-le dans la liste : logiciel ou matériel, sur téléphone ou ordinateur.', other: 'Autres wallets (Ledger, Trezor, SafePal...)', sign: 'Signer dans le wallet', pick: 'Choisissez le wallet de votre inscription. Sur ordinateur, vous pouvez utiliser un code QR, ou l\'app Ledger ou Trezor.', wopen: 'Ouverture de la liste des wallets...', tap: 'Wallet connecté. Appuyez sur le bouton et confirmez la signature ApproveAgent dans votre wallet.', wno: 'Ce wallet ne prend pas en charge la signature requise par Hyperliquid. Utilisez-en un autre avec la même adresse, ou la méthode manuelle.', warb: 'Le wallet n\'a pas partagé d\'adresse sur Arbitrum One. Réessayez et choisissez le réseau Arbitrum One.', wload: 'Liste des wallets indisponible. Vérifiez votre connexion et réessayez.',
+      badge: 'RENOUVELER LA CLÉ', time: 'ENVIRON 1 MINUTE', title: 'Renouvelez la clé.', sub: 'Une signature.', back: 'TRUSTALGO.CO',
       lead: 'Une signature dans votre wallet et le bot continue d\'opérer pendant 180 jours. L\'allocation, l\'historique et le seuil des frais ne changent pas.',
       go: 'Appuyez sur le bouton et confirmez les demandes dans votre wallet. La signature est gratuite et ne déplace aucun fonds.',
       phone: 'Ouvrez cette page dans votre wallet : choisissez celui de votre inscription.', desk: 'Aucun wallet trouvé sur cet ordinateur. Installez l\'extension de votre wallet depuis son site officiel et rechargez, ou ouvrez cette page sur votre téléphone.',
@@ -387,12 +393,41 @@ const TAC = (() => {
     $(RENEW ? 'rn-btns' : 'wallets').appendChild(b);
     if (RENEW) { $('rn-p').textContent = L.go; $('rn-hint').textContent = ''; }
   }
+  // Any other wallet, hardware ones included, through WalletConnect: the code is loaded only when the button is pressed.
+  async function openWC() {
+    let m;
+    try { m = await import('/assets/wc/wc.js'); } catch (_) { throw new Error(L.wload); }
+    try { return await m.open(WC_ID, 'TrustAlgo'); }
+    catch (e) { const x = e?.message || ''; throw new Error(x === 'WC_NO_SIGN' ? L.wno : x === 'WC_NO_ARBITRUM' ? L.warb : /reset|reject|declin|expired/i.test(x) ? L.no : L.wload); }
+  }
+  function addOther(first) {
+    const b = document.createElement('button');
+    b.className = 'btn ' + (first ? 'primary' : 'ghost'); b.textContent = L.other;
+    b.onclick = async () => {
+      const id = RENEW ? 'rn-msg' : 's1-msg', all = [...b.parentNode.querySelectorAll('button')];
+      all.forEach(x => x.disabled = true); say(id, L.wopen, 'info');
+      try { const w = await openWC(); all.forEach(x => x.disabled = false); await (RENEW ? renewWith(w) : connect(w)); }
+      catch (e) { say(id, e.message); all.forEach(x => x.disabled = false); }
+    };
+    $(RENEW ? 'rn-btns' : 'wallets').appendChild(b);
+    return b;
+  }
+  // A wallet app opens only from a tap: after the connection the signature waits for one more button.
+  const tapToSign = () => new Promise(ok => {
+    say('rn-msg', L.tap, 'info');
+    const old = [...$('rn-btns').children]; old.forEach(x => x.hidden = true);
+    const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = L.sign;
+    b.onclick = () => { b.remove(); old.forEach(x => x.hidden = false); ok(); };
+    $('rn-btns').appendChild(b);
+  });
   window.addEventListener('eip6963:announceProvider', (e) => addWallet(e.detail.info, e.detail.provider));
   window.dispatchEvent(new Event('eip6963:requestProvider'));
   setTimeout(() => {
     if (!found.size && window.ethereum) addWallet({ name: RENEW ? 'wallet' : t('Connect wallet') }, window.ethereum);
     if (!found.size && RENEW) return noWallet();
-    if (!found.size) {
+    if (WC_ON) addOther(!found.size);
+    if (!found.size && WC_ON) $('s1-intro').textContent = L.pick2;
+    else if (!found.size) {
       $('s1-intro').textContent = t('No browser wallet found. Install Rabby or MetaMask from their official website and reload, or use the manual method below.');
       $('manual').open = true;
     }
@@ -401,7 +436,7 @@ const TAC = (() => {
   // On a phone the wallet is an app: open this page inside its browser. The links use /renew/<lang>/ because some wallets drop "?renew=1".
   function noWallet() {
     const phone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
-    $('rn-p').textContent = phone ? L.phone : L.desk;
+    $('rn-p').textContent = phone ? L.phone : WC_ON ? L.pick : L.desk;
     const page = 'https://trustalgo.co/renew/' + LANG + '/';
     const add = (text, cls, href) => { const b = document.createElement(href ? 'a' : 'button'); b.className = 'btn ' + cls; b.textContent = text; if (href) b.href = href; $('rn-btns').appendChild(b); return b; };
     if (phone) {
@@ -409,6 +444,7 @@ const TAC = (() => {
       add(L.openin + ' Trust Wallet', 'ghost', 'https://link.trustwallet.com/open_url?coin_id=60&url=' + encodeURIComponent(page));
       add(L.openin + ' Coinbase Wallet', 'ghost', 'https://go.cb-w.com/dapp?cb_url=' + encodeURIComponent(page));
     }
+    if (WC_ON) { addOther(!phone); $('rn-hint').textContent = ''; return; }
     const c = add(L.copy, 'ghost');
     c.onclick = async () => { try { await navigator.clipboard.writeText(page); c.textContent = L.copied; } catch (_) { prompt('', page); } };
     $('rn-hint').textContent = phone ? L.hint : '';
@@ -430,12 +466,14 @@ const TAC = (() => {
         wait(L.w3);
         try { await ensureArbitrum(); } catch (_) { throw new Error(L.net); }
         const a = TAC.newKey(); agent = a;
+        if (prov.isWC) await tapToSign();
         wait(L.w4);
         try { await approveAgent(); } catch (e) { agent = null; throw e; }
       }
       wait(L.w5);
       const token = await register(user, agent.priv, 'renewal');
       agent = null;
+      if (prov.isWC) prov.end();
       renewed(token);
     } catch (e) {
       const m = e?.message || '';
@@ -586,6 +624,7 @@ const TAC = (() => {
       say('s2-msg', 'Connecting to TrustAlgo...', 'info');
       const token = await register(user, agent.priv, name);
       agent = null;
+      if (provider.isWC) provider.end();
       $('s2').classList.add('done');
       say('s2-msg', 'Connected. API wallet authorized for 180 days.', 'info');
       $('b-auth').hidden = true;
