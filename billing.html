@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
 <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.trustalgo.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <script>if(self!==top){document.documentElement.style.display='none';try{top.location=self.location}catch(e){}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TrustAlgo | Smart Contract Billing Authorization</title>
-  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="TrustAlgo | Smart Contract Billing" />
   <meta property="og:description" content="Authorize automatic payment of TrustAlgo invoices on Arbitrum One." />
   <link href="/assets/fonts/fonts.css" rel="stylesheet">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <script src="/assets/ethers/ethers-5.7.2.umd.min.js"></script>
   <style>
     :root {
       --bg: #07080A;
@@ -145,11 +147,12 @@
       <div><span>NETWORK</span><strong>Arbitrum One (42161)</strong></div>
       <div><span>ASSET</span><strong>USDC (Native)</strong></div>
       <div><span>CHARGES</span><strong>Only invoices issued to you</strong></div>
+      <div><span>MAXIMUM</span><strong>2,000 USDC in total</strong></div>
       <div><span>CONTRACT</span><strong>0x679a...9DbF</strong></div>
     </div>
 
     <div class="note">
-      <strong>Zero immediate charge:</strong> Signing the <code>Approve</code> transaction moves zero funds today. It only grants permission to collect the amount of an invoice already issued to you in the Telegram terminal. You can revoke it at any time.
+      <strong>Zero immediate charge:</strong> Signing the <code>Approve</code> transaction moves zero funds today. It only grants permission to collect the amount of an invoice already issued to you in the Telegram terminal. You can revoke it at any time. The permission stops at 2,000 USDC in total: beyond that amount you pay manually or authorize again.
     </div>
 
     <button id="approveBtn" class="btn btn-primary" onclick="executeWeb3Approval()">
@@ -255,7 +258,7 @@
         const abi = ["function approve(address spender, uint256 amount) public returns (bool)"];
 
         const usdcContract = new ethers.Contract(usdcAddress, abi, signer);
-        const maxApproval = ethers.utils.parseUnits("100000", 6);
+        const maxApproval = ethers.utils.parseUnits("2000", 6);
 
         btn.textContent = t("[ SIGN APPROVE IN YOUR WALLET... ]");
         const tx = await usdcContract.approve(trustAlgoContract, maxApproval);
