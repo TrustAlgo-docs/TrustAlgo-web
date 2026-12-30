@@ -5,7 +5,7 @@ export async function open(projectId, name) {
     projectId, optionalChains: [42161], showQrModal: true, disableProviderPing: true, telemetryEnabled: false,
     optionalMethods: ['eth_signTypedData_v4'], optionalEvents: ['chainChanged', 'accountsChanged'],
     metadata: { name, description: name, url: location.origin, icons: [location.origin + '/logo.png'] },
-    qrModalOptions: { themeMode: 'dark', themeVariables: { '--w3m-accent': '#79b8b8', '--w3m-font-family': 'Inter, sans-serif', '--w3m-border-radius-master': '1px' } }
+    qrModalOptions: { themeMode: 'dark', themeVariables: { '--wcm-font-family': 'Inter, sans-serif', '--wcm-accent-color': '#79b8b8', '--wcm-z-index': '1000' } }
   });
   if (p.session) { try { await p.disconnect(); } catch (_) {} }          // always start from a fresh choice of wallet
   await p.connect();
