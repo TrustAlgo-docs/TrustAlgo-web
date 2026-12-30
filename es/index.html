@@ -100,8 +100,7 @@
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .status {
       display: inline-flex; gap: 14px; align-items: center; flex-wrap: wrap;
-      border: 1px solid var(--line); background: rgba(0,0,0,0.35);
-      padding: 10px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted);
+      font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted);
     }
     .dot {
       width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
@@ -283,9 +282,7 @@
     @media (max-width: 640px) {
       header .nav-cta { display: none; }
       .btn-row-m .btn { width: 100%; text-align: center; box-sizing: border-box; }
-      .status { display: grid !important; grid-template-columns: auto 1fr; gap: 10px 12px !important; align-items: center; }
-      .status > .sep { display: none; }
-      .status > span:not(.dot) { grid-column: 2; }
+      .hero-eyebrow { display: none; }
     }
     @media (max-width: 760px) { .prep { grid-template-columns: 1fr; } }
     .scope { margin-top: 22px; }
@@ -310,15 +307,15 @@
     <main id="top">
       <section class="hero">
         <div>
-          <p class="kicker">Hyperliquid · trading sistemático</p>
+          <p class="hero-eyebrow kicker">Hyperliquid · trading sistemático</p>
           <h1>Trading automático<br />en <span>Hyperliquid.</span></h1>
-          <p class="lede">TrustAlgo ejecuta modelos de trading sistemáticos en tu propia cuenta de Hyperliquid. Nuestro API wallet puede abrir y cerrar operaciones. No puede retirar. Tus fondos siguen siendo tuyos, puedes parar cuando quieras y cada operación real se publica.</p>
+          <p class="lede">Modelos sistemáticos operan en tu propia cuenta de Hyperliquid. TrustAlgo puede abrir y cerrar operaciones, nunca retirar. Puedes parar en cualquier momento.</p>
           <div class="btn-row-m actions">
             <a class="btn btn-primary" href="/es/connect/?utm_source=hero">Conecta en 2 minutos</a> <a class="btn btn-ghost" href="#results">Ver resultados reales</a>
           </div>
-          <p class="newbie">Una firma desde tu wallet. Sin email ni formulario. ¿Nunca has usado cripto? <a href="/es/start/">Empieza por la guía para principiantes &rarr;</a></p>
+          <p class="newbie">¿Nunca has usado cripto? <a href="/es/start/">Empieza por la guía para principiantes &rarr;</a></p>
           <div class="status">
-            <span class="dot"></span> <span>ESTADO: <span class="hi">MOTOR ACTIVO</span></span> <span class="sep">|</span> <span>CUENTAS NUEVAS: ABIERTAS</span> <span class="sep">|</span> <span>MODELO: <span class="hi">v1.1 TREND + RANGE</span></span>
+            <span class="dot"></span> <span>ESTADO: <span class="hi">MOTOR ACTIVO</span></span>
           </div>
         </div>
         <aside class="panel" aria-label="Resultados reales">

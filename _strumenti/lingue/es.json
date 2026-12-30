@@ -4,10 +4,7 @@
 "<1>How it works</1> <2>Results</2> <3>Model</3> <4>Security</4> <5>FAQ</5> <6>Connect in 2 min</6>": "<1>Cómo funciona</1> <2>Resultados</2> <3>Modelo</3> <4>Seguridad</4> <5>FAQ</5> <6>Conecta en 2 min</6>",
 "Hyperliquid · systematic trading": "Hyperliquid · trading sistemático",
 "Automated trading<1/>on <2>Hyperliquid.</2>": "Trading automático<1/>en <2>Hyperliquid.</2>",
-"TrustAlgo runs systematic trading models on your own Hyperliquid account. Our API wallet can open and close trades. It cannot withdraw. Your funds stay with you, you can stop at any time, and every live trade is published.": "TrustAlgo ejecuta modelos de trading sistemáticos en tu propia cuenta de Hyperliquid. Nuestro API wallet puede abrir y cerrar operaciones. No puede retirar. Tus fondos siguen siendo tuyos, puedes parar cuando quieras y cada operación real se publica.",
 "<1>Connect in 2 minutes</1> <2>See live results</2>": "<1>Conecta en 2 minutos</1> <2>Ver resultados reales</2>",
-"One signature from your wallet. No email, no sign-up form. New to crypto? <1>Start with the beginner guide &rarr;</1>": "Una firma desde tu wallet. Sin email ni formulario. ¿Nunca has usado cripto? <1>Empieza por la guía para principiantes &rarr;</1>",
-"<1></1> <2>STATUS: <3>ENGINE ACTIVE</3></2> <4>|</4> <5>NEW ACCOUNTS: OPEN</5> <6>|</6> <7>MODEL: <8>v1.1 TREND + RANGE</8></7>": "<1></1> <2>ESTADO: <3>MOTOR ACTIVO</3></2> <4>|</4> <5>CUENTAS NUEVAS: ABIERTAS</5> <6>|</6> <7>MODELO: <8>v1.1 TREND + RANGE</8></7>",
 "Live track record": "Resultados reales",
 "<1>LIVE TRACK RECORD</1> <2>SINCE JUN 2026</2>": "<1>RESULTADOS REALES</1> <2>DESDE JUNIO DE 2026</2>",
 "<1>Q3 2026</1><2><3>+22.37%</3> net · 25 trades · max drawdown &minus;2.91%</2>": "<1>T3 2026</1><2><3>+22,37%</3> neto · 25 operaciones · drawdown máximo &minus;2,91%</2>",
@@ -690,5 +687,8 @@
 "TrustAlgo does not ask for your email, real name, phone number or documents. It only needs your wallet and Telegram to work. We do not sell or share your data with anyone.": "TrustAlgo no pide email, nombre real, teléfono ni documentos. Solo necesita tu wallet y Telegram para funcionar. No vendemos ni cedemos tus datos a nadie.",
 "The data controller is the founder of TrustAlgo, a private individual based in Italy. For any request about your data, write to the official terminal <1>@TrustAlgo_Terminal_Bot</1> with the /help command.": "El responsable del tratamiento es el fundador de TrustAlgo, persona física con sede en Italia. Para cualquier solicitud sobre tus datos, escribe al terminal oficial <1>@TrustAlgo_Terminal_Bot</1> con el comando /help.",
 "When you connect on <1>trustalgo.co/connect</1>: your public wallet address, the API wallet key (encrypted on arrival, never stored in plaintext), the name or nickname you choose and the page language.": "Cuando te conectas en <1>trustalgo.co/connect</1>: la dirección pública de tu wallet, la clave del API wallet (cifrada al llegar, nunca guardada en texto plano), el nombre o apodo que eliges y el idioma de la página.",
-"<1>PRIVACY</1><2>NO EMAIL</2>": "<1>PRIVACIDAD</1><2>SIN EMAIL</2>"
+"<1>PRIVACY</1><2>NO EMAIL</2>": "<1>PRIVACIDAD</1><2>SIN EMAIL</2>",
+"Systematic models trade on your own Hyperliquid account. TrustAlgo can open and close trades, never withdraw. You can stop at any time.": "Modelos sistemáticos operan en tu propia cuenta de Hyperliquid. TrustAlgo puede abrir y cerrar operaciones, nunca retirar. Puedes parar en cualquier momento.",
+"New to crypto? <1>Start with the beginner guide &rarr;</1>": "¿Nunca has usado cripto? <1>Empieza por la guía para principiantes &rarr;</1>",
+"<1></1> <2>STATUS: <3>ENGINE ACTIVE</3></2>": "<1></1> <2>ESTADO: <3>MOTOR ACTIVO</3></2>"
 }
