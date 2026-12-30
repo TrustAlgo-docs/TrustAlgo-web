@@ -78,6 +78,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
 .gloss span{font-size:15px}
 .step p+p{margin-top:9px}
 .time{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-left:8px;font-weight:400}
+.step p.done{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--badgetx)}.step p.done strong{color:var(--teal)}
 .warn{border:1px solid #4a3a2a;background:rgba(201,138,74,.06);border-radius:6px;padding:16px 18px;font-size:15px;margin:10px 0 0}
 .warn strong{color:#e0b88a}
 ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relative}ul.check li:before{content:"\2713";position:absolute;left:0;color:var(--teal)}
@@ -122,9 +123,11 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
     <div class="n">01</div>
     <div>
       <h3>Crea tu wallet<span class="time">10 MIN</span></h3>
-      <p>Instala <strong>Rabby</strong> (rabby.io) o <strong>MetaMask</strong> (metamask.io) en tu navegador, solo desde su sitio oficial. Elige <strong>Create new wallet</strong> y pon una contraseña. Para importes mayores puedes usar un wallet de hardware (Ledger o Trezor) conectado a cualquiera de los dos.</p>
+      <p><strong>En el ordenador:</strong> instala la extensión <strong>MetaMask</strong> (metamask.io) o <strong>Rabby</strong> (rabby.io). <strong>En el teléfono:</strong> instala la app MetaMask desde metamask.io.</p>
+      <p>Crea un wallet nuevo y pon una contraseña. Si la app ofrece entrar con Google o Apple, elige en su lugar la <strong>frase de recuperación</strong>. Usa este wallet solo para Hyperliquid, así queda separado de todo lo demás. Para importes mayores puedes conectar un wallet hardware (Ledger o Trezor).</p>
       <p>La app muestra tu <strong>frase de recuperación</strong>: escribe las palabras en papel, en orden, y guarda el papel en un lugar seguro. Nunca la fotografíes ni la escribas en un sitio web.</p>
-      <p>Tu wallet ya tiene una <strong>dirección</strong> que empieza por <code>0x</code>, de 42 caracteres. Es la dirección de tu wallet principal: se puede compartir sin riesgo y la usarás en el siguiente paso.</p>
+      <p>Tu wallet ya tiene una <strong>dirección</strong> que empieza por <code>0x</code>, de 42 caracteres. Funciona como un número de cuenta: sirve para recibir dinero y nadie puede usarla para quitarte los fondos.</p>
+      <p class="done"><strong>Listo cuando:</strong> la frase está en papel y ves tu dirección 0x.</p>
     </div>
   </article>
   <article class="step">
@@ -134,15 +137,17 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
       <p>En un exchange que puedas usar en tu país (por ejemplo Coinbase, Kraken o Binance), compra los USDC que quieras usar, al menos <strong>1.000 USDC</strong>, más <strong>unos euros de ETH</strong> (5&ndash;10 &euro; bastan). El ETH es necesario: paga la comisión de red (el &ldquo;gas&rdquo;) del depósito en Hyperliquid, normalmente unos céntimos. Sin ETH en Arbitrum no se puede enviar el depósito.</p>
       <p>Retira <strong>ambos</strong> a la dirección de tu wallet. Para los dos, cuando el exchange pida la red, elige <strong>Arbitrum One</strong>. Si ves USDC y USDC.e, elige <strong>USDC</strong>.</p>
       <p>Envía primero una pequeña cantidad de prueba, comprueba que llega a tu wallet y envía después el resto.</p>
+      <p class="done"><strong>Listo cuando:</strong> el wallet muestra tus USDC y un poco de ETH en Arbitrum One.</p>
     </div>
   </article>
   <article class="step">
     <div class="n">03</div>
     <div>
       <h3>Deposita en Hyperliquid<span class="time">5 MIN</span></h3>
-      <p>Escribe <strong>app.hyperliquid.xyz</strong> en tu navegador y guárdalo en favoritos. Pulsa <strong>Connect</strong>, elige tu wallet y aprueba. Conectar es gratis y no mueve dinero.</p>
+      <p>Escribe <strong>app.hyperliquid.xyz</strong> en tu navegador y guárdalo en favoritos. Pulsa <strong>Connect</strong>, elige tu wallet y aprueba. Conectar es gratis y no mueve dinero. En el teléfono, hazlo en el navegador interno de la app del wallet.</p>
       <p>Pulsa <strong>Deposit</strong>, elige USDC desde Arbitrum, introduce el importe y confirma en tu wallet; puede pedirte dos confirmaciones, y cada una gasta unos céntimos de ETH. El saldo aparece en Hyperliquid en un minuto aproximadamente. A partir de ahí, operar en Hyperliquid no requiere ETH.</p>
       <p><strong>Nunca deposites menos de 5 USDC</strong>: los depósitos menores no se acreditan y se pierden.</p>
+      <p class="done"><strong>Listo cuando:</strong> Hyperliquid muestra un saldo de al menos 1.000 USDC.</p>
     </div>
   </article>
   <article class="step">
@@ -157,8 +162,10 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
     <div>
       <h3>Conecta y activa<span class="time">5 MIN</span></h3>
       <p>Abre <a href="/es/connect/">trustalgo.co/connect</a>, conecta tu wallet y firma una vez. La página hace el resto: no hay ninguna clave que crear, copiar ni pegar. La firma es gratuita y no mueve dinero.</p>
+      <p>Donde pide un nombre, basta un apodo. El wallet puede pedirte que te conectes, que cambies a Arbitrum One y que firmes <strong>ApproveAgent</strong>: confirma estas solicitudes. <strong>Si ves una solicitud de enviar o retirar dinero, recházala.</strong></p>
       <p>En el teléfono, la página se abre dentro de la app de tu wallet. Si no puedes conectar el wallet, sigue el <a href="/es/setup/">método manual &rarr;</a></p>
-      <p>Tu cuenta se activa <strong>en 24 horas</strong>. Tu terminal de Telegram muestra saldo, posiciones y la comisión acumulada. La primera operación llega cuando el modelo da la señal; puede tardar días.</p>
+      <p>Al final, pulsa el botón que abre Telegram y toca <strong>Start</strong> (o Iniciar). Tu cuenta se activa <strong>en 24 horas</strong>. Tu terminal de Telegram muestra saldo, posiciones y la comisión acumulada. La primera operación llega cuando el modelo da la señal; puede tardar días.</p>
+      <p class="done"><strong>Listo cuando:</strong> el terminal de Telegram muestra tu cuenta.</p>
     </div>
   </article>
 </div>
@@ -170,6 +177,13 @@ ul.check{list-style:none;padding:0}ul.check li{padding-left:24px;position:relati
   <p><strong>TrustAlgo nunca te escribe primero</strong> para pedir fondos o claves. El soporte responde solo dentro del terminal de Telegram.</p>
   <p style="margin:0"><strong>Escribe tú mismo trustalgo.co y app.hyperliquid.xyz.</strong> Cuidado con los sitios de imitación y los resultados patrocinados. <a href="/es/official/">Canales oficiales &rarr;</a></p>
 </div>
+
+<h2>Qué es privado y qué no</h2>
+<ul>
+  <li><strong>TrustAlgo no pide email, teléfono ni documentos.</strong> Basta un apodo. Ve la dirección de tu wallet, tu cuenta de trading y tu perfil de Telegram.</li>
+  <li><strong>Hyperliquid es público.</strong> Quien tenga tu dirección puede ver su saldo y sus operaciones, pero no tu nombre. No publiques tu dirección junto a tu nombre.</li>
+  <li><strong>El exchange sabe quién eres.</strong> Donde compras los USDC verifican tu identidad y ven la dirección a la que retiras.</li>
+</ul>
 
 <h2>Cuánto cuesta empezar</h2>
 <p>Las comisiones del exchange por comprar USDC (las fija tu exchange), unos euros de ETH para las comisiones de red de Arbitrum (la mayor parte queda en tu wallet para la próxima vez) y nada por parte de Hyperliquid por depositar. Retirar de Hyperliquid cuesta después 1 USDC. TrustAlgo no cobra nada por el alta ni suscripción: cada trimestre pagas el 20% del beneficio por encima del máximo anterior de tu cuenta, y nada si no lo hay. <a href="/es/#pricing">Precio</a></p>
