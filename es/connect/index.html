@@ -167,7 +167,7 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
   <!-- 2 -->
   <section class="card off" id="s2">
     <h3><span class="n">02</span>Autoriza TrustAlgo<span class="ok">HECHO</span></h3>
-    <p>Tu wallet muestra una solicitud llamada <span class="mono">ApproveAgent</span>. Es una firma gratuita: sin gas, sin transferencia. Autoriza un nuevo API wallet llamado <span class="mono">trustalgo</span> durante 180 días.</p>
+    <p>Tu wallet muestra una solicitud llamada <span class="mono">ApproveAgent</span>. Es una firma gratuita: sin gas, sin transferencia. Autoriza un nuevo API wallet llamado <span class="mono" id="ag-name">api-1</span> durante 180 días.</p>
     <div id="new-only">
     <label for="f-name">NOMBRE O APODO (se muestra en tu terminal)</label>
     <input type="text" id="f-name" maxlength="50" autocomplete="nickname" placeholder="p. ej. Marco R.">
@@ -189,7 +189,7 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 <details id="manual">
   <summary id="mn-s">¿Sin wallet en el navegador, o en el móvil? Conéctate manualmente</summary>
   <div class="card" style="margin-top:12px">
-    <p id="mn-p">Crea tú el API wallet en <strong>app.hyperliquid.xyz/API</strong> (nombre <span class="mono">trustalgo</span>, Days Valid <strong>MAX</strong>), copia su clave privada y pégala aquí con la dirección de tu wallet <strong>principal</strong>. <a href="/es/setup/">Guía paso a paso &rarr;</a></p>
+    <p id="mn-p">Crea tú el API wallet en <strong>app.hyperliquid.xyz/API</strong> (nombre <span class="mono">api-1</span>, Days Valid <strong>MAX</strong>), copia su clave privada y pégala aquí con la dirección de tu wallet <strong>principal</strong>. <a href="/es/setup/">Guía paso a paso &rarr;</a></p>
     <p class="note" id="mn-n">En el móvil también puedes abrir esta página en el navegador de tu app wallet (MetaMask: <a href="https://metamask.app.link/dapp/trustalgo.co/es/connect/">abrir en MetaMask</a>).</p>
     <label for="m-addr" id="mn-a">DIRECCIÓN DEL WALLET PRINCIPAL (0x..., 42 caracteres)</label>
     <input type="text" id="m-addr" autocomplete="off" spellcheck="false">
@@ -317,7 +317,7 @@ const TAC = (() => {
       no: 'Richiesta rifiutata nel wallet. Non è cambiato nulla.', off: 'Il server non risponde. Non è cambiato nulla: riprova tra qualche minuto.', hl: 'Hyperliquid non risponde. Riprova tra un minuto.',
       reg: 'Questo wallet non è registrato. Collega il wallet principale con cui ti sei iscritto.', net: 'Rifiutato il passaggio ad Arbitrum One: serve solo per la firma, senza costi. Non è cambiato nulla.',
       save: 'La firma è valida ma il salvataggio non è riuscito. Non chiudere questa pagina: premi Riprova.', retry: 'Riprova il salvataggio', err: 'Operazione non riuscita: ',
-      ms: 'Metodo manuale (senza collegare il wallet)', mp: 'Crea un API wallet su app.hyperliquid.xyz/API con nome trustalgo e durata MAX, autorizzalo, poi incolla qui la sua chiave privata. Mai quella del wallet principale.', ma: 'INDIRIZZO DEL WALLET PRINCIPALE (0x...)', mk: 'CHIAVE PRIVATA DELL\'API WALLET', mr: 'Ho capito che il trading di futures perpetui può far perdere capitale, fino all\'intero deposito.', mb: 'Rinnova',
+      ms: 'Metodo manuale (senza collegare il wallet)', mp: 'Crea un API wallet su app.hyperliquid.xyz/API con nome api-1 e durata MAX, autorizzalo, poi incolla qui la sua chiave privata. Mai quella del wallet principale.', ma: 'INDIRIZZO DEL WALLET PRINCIPALE (0x...)', mk: 'CHIAVE PRIVATA DELL\'API WALLET', mr: 'Ho capito che il trading di futures perpetui può far perdere capitale, fino all\'intero deposito.', mb: 'Rinnova',
       foot: 'Il trading di futures perpetui può far perdere capitale, fino all\'intero deposito. I risultati passati, reali o simulati, non garantiscono quelli futuri. Nulla in questa pagina è consulenza finanziaria.' },
     en: { pick2: 'Use the same wallet you deposited to Hyperliquid with. Press the button and choose it from the list: software or hardware, on phone or computer.', other: 'Other wallets (Ledger, Trezor, SafePal...)', sign: 'Sign in your wallet', pick: 'Choose the wallet you registered with. On a computer you can use a QR code, or the Ledger or Trezor app.', wopen: 'Opening the wallet list...', tap: 'Wallet connected. Press the button and confirm the ApproveAgent signature in your wallet.', wno: 'This wallet does not support the signature required by Hyperliquid. Use another one with the same address, or the manual method.', warb: 'The wallet did not share an address on Arbitrum One. Try again and choose the Arbitrum One network.', wload: 'Wallet list not available. Check your connection and try again.',
       badge: 'KEY RENEWAL', time: 'ABOUT 1 MINUTE', title: 'Renew your key.', sub: 'One signature.', back: 'TRUSTALGO.CO',
@@ -331,7 +331,7 @@ const TAC = (() => {
       no: 'Request rejected in your wallet. Nothing was changed.', off: 'The server is not responding. Nothing was changed: try again in a few minutes.', hl: 'Hyperliquid is not responding. Try again in a minute.',
       reg: 'This wallet is not registered. Connect the main wallet you signed up with.', net: 'Switch to Arbitrum One rejected: it is needed only for the signature, at no cost. Nothing was changed.',
       save: 'The signature is valid but saving failed. Do not close this page: press Retry.', retry: 'Retry saving', err: 'Operation failed: ',
-      ms: 'Manual method (without connecting the wallet)', mp: 'Create an API wallet on app.hyperliquid.xyz/API named trustalgo with Days Valid MAX, authorize it, then paste its private key here. Never the key of your main wallet.', ma: 'MAIN WALLET ADDRESS (0x...)', mk: 'API WALLET PRIVATE KEY', mr: 'I understand that trading perpetual futures can lose capital, including my entire deposit.', mb: 'Renew', foot: '' },
+      ms: 'Manual method (without connecting the wallet)', mp: 'Create an API wallet on app.hyperliquid.xyz/API named api-1 with Days Valid MAX, authorize it, then paste its private key here. Never the key of your main wallet.', ma: 'MAIN WALLET ADDRESS (0x...)', mk: 'API WALLET PRIVATE KEY', mr: 'I understand that trading perpetual futures can lose capital, including my entire deposit.', mb: 'Renew', foot: '' },
     es: { pick2: 'Usa el mismo wallet con el que depositaste en Hyperliquid. Pulsa el botón y elígelo de la lista: software o hardware, en el teléfono o en el ordenador.', other: 'Otros wallets (Ledger, Trezor, SafePal...)', sign: 'Firmar en el wallet', pick: 'Elige el wallet con el que te registraste. En el ordenador puedes usar un código QR, o la app de Ledger o Trezor.', wopen: 'Abriendo la lista de wallets...', tap: 'Wallet conectado. Pulsa el botón y confirma la firma ApproveAgent en tu wallet.', wno: 'Este wallet no admite la firma que requiere Hyperliquid. Usa otro con la misma dirección, o el método manual.', warb: 'El wallet no ha compartido una dirección en Arbitrum One. Inténtalo de nuevo y elige la red Arbitrum One.', wload: 'Lista de wallets no disponible. Comprueba la conexión e inténtalo de nuevo.',
       badge: 'RENOVAR CLAVE', time: 'APROX. 1 MINUTO', title: 'Renueva tu clave.', sub: 'Una firma.', back: 'TRUSTALGO.CO',
       lead: 'Una firma en tu wallet y el bot sigue operando otros 180 días. La asignación, el historial y el umbral de la comisión no cambian.',
@@ -344,7 +344,7 @@ const TAC = (() => {
       no: 'Solicitud rechazada en tu wallet. No ha cambiado nada.', off: 'El servidor no responde. No ha cambiado nada: inténtalo en unos minutos.', hl: 'Hyperliquid no responde. Inténtalo en un minuto.',
       reg: 'Este wallet no está registrado. Conecta el wallet principal con el que te registraste.', net: 'Cambio a Arbitrum One rechazado: solo hace falta para la firma, sin coste. No ha cambiado nada.',
       save: 'La firma es válida pero no se ha podido guardar. No cierres esta página: pulsa Reintentar.', retry: 'Reintentar', err: 'No se ha podido completar: ',
-      ms: 'Método manual (sin conectar el wallet)', mp: 'Crea un API wallet en app.hyperliquid.xyz/API con nombre trustalgo y duración MAX, autorízalo y pega aquí su clave privada. Nunca la del wallet principal.', ma: 'DIRECCIÓN DEL WALLET PRINCIPAL (0x...)', mk: 'CLAVE PRIVADA DEL API WALLET', mr: 'Entiendo que operar con futuros perpetuos puede hacer perder capital, hasta todo el depósito.', mb: 'Renovar',
+      ms: 'Método manual (sin conectar el wallet)', mp: 'Crea un API wallet en app.hyperliquid.xyz/API con nombre api-1 y duración MAX, autorízalo y pega aquí su clave privada. Nunca la del wallet principal.', ma: 'DIRECCIÓN DEL WALLET PRINCIPAL (0x...)', mk: 'CLAVE PRIVADA DEL API WALLET', mr: 'Entiendo que operar con futuros perpetuos puede hacer perder capital, hasta todo el depósito.', mb: 'Renovar',
       foot: 'Operar con futuros perpetuos puede hacer perder capital, hasta todo el depósito. Los resultados pasados, reales o simulados, no garantizan los futuros. Nada en esta página es asesoramiento financiero.' },
     fr: { pick2: 'Utilisez le même wallet que pour votre dépôt sur Hyperliquid. Appuyez sur le bouton et choisissez-le dans la liste : logiciel ou matériel, sur téléphone ou ordinateur.', other: 'Autres wallets (Ledger, Trezor, SafePal...)', sign: 'Signer dans le wallet', pick: 'Choisissez le wallet de votre inscription. Sur ordinateur, vous pouvez utiliser un code QR, ou l\'app Ledger ou Trezor.', wopen: 'Ouverture de la liste des wallets...', tap: 'Wallet connecté. Appuyez sur le bouton et confirmez la signature ApproveAgent dans votre wallet.', wno: 'Ce wallet ne prend pas en charge la signature requise par Hyperliquid. Utilisez-en un autre avec la même adresse, ou la méthode manuelle.', warb: 'Le wallet n\'a pas partagé d\'adresse sur Arbitrum One. Réessayez et choisissez le réseau Arbitrum One.', wload: 'Liste des wallets indisponible. Vérifiez votre connexion et réessayez.',
       badge: 'RENOUVELER LA CLÉ', time: 'ENVIRON 1 MINUTE', title: 'Renouvelez la clé.', sub: 'Une signature.', back: 'TRUSTALGO.CO',
@@ -358,7 +358,7 @@ const TAC = (() => {
       no: 'Demande refusée dans votre wallet. Rien n\'a changé.', off: 'Le serveur ne répond pas. Rien n\'a changé : réessayez dans quelques minutes.', hl: 'Hyperliquid ne répond pas. Réessayez dans une minute.',
       reg: 'Ce wallet n\'est pas enregistré. Connectez le wallet principal de votre inscription.', net: 'Passage à Arbitrum One refusé : il sert uniquement à la signature, sans frais. Rien n\'a changé.',
       save: 'La signature est valide mais l\'enregistrement a échoué. Ne fermez pas cette page : appuyez sur Réessayer.', retry: 'Réessayer', err: 'Opération impossible : ',
-      ms: 'Méthode manuelle (sans connecter le wallet)', mp: 'Créez un API wallet sur app.hyperliquid.xyz/API nommé trustalgo avec durée MAX, autorisez-le, puis collez ici sa clé privée. Jamais celle du wallet principal.', ma: 'ADRESSE DU WALLET PRINCIPAL (0x...)', mk: 'CLÉ PRIVÉE DE L\'API WALLET', mr: 'Je comprends que le trading de contrats perpétuels peut faire perdre du capital, jusqu\'à la totalité du dépôt.', mb: 'Renouveler',
+      ms: 'Méthode manuelle (sans connecter le wallet)', mp: 'Créez un API wallet sur app.hyperliquid.xyz/API nommé api-1 avec durée MAX, autorisez-le, puis collez ici sa clé privée. Jamais celle du wallet principal.', ma: 'ADRESSE DU WALLET PRINCIPAL (0x...)', mk: 'CLÉ PRIVÉE DE L\'API WALLET', mr: 'Je comprends que le trading de contrats perpétuels peut faire perdre du capital, jusqu\'à la totalité du dépôt.', mb: 'Renouveler',
       foot: 'Le trading de contrats perpétuels peut faire perdre du capital, jusqu\'à la totalité du dépôt. Les performances passées, réelles ou simulées, ne garantissent pas les résultats futurs. Rien sur cette page ne constitue un conseil financier.' }
   };
   const Q = new URLSearchParams(location.search);
@@ -465,6 +465,7 @@ const TAC = (() => {
         try { const h = await fetch(API.replace('/api/onboard', '/')); if (!h.ok) throw 0; } catch (_) { throw new Error(L.off); }
         wait(L.w3);
         try { await ensureArbitrum(); } catch (_) { throw new Error(L.net); }
+        await pickName();
         const a = TAC.newKey(); agent = a;
         if (prov.isWC) await tapToSign();
         wait(L.w4);
@@ -554,11 +555,25 @@ const TAC = (() => {
       } else if (e?.code === 4001) { throw new Error('Switch to Arbitrum One was rejected: Hyperliquid signatures use that network (no gas is spent).'); }
     }
   }
+  // Neutral name: API wallet names are public, so they must not say who the client works with.
+  // A free name leaves the previous key working until it expires, and avoids replacing API wallets of other services.
+  let agentName = 'api-1';
+  async function pickName() {
+    const list = await hlInfo({ type: 'extraAgents', user });
+    const live = (Array.isArray(list) ? list : []).filter(a => !(a.validUntil < Date.now()))
+      .map(a => ({ name: String(a.name || '').split(' valid_until')[0], until: a.validUntil || Infinity }));
+    const taken = (n) => live.find(a => a.name === n);
+    const free = ['api-1', 'api-2'].find(n => !taken(n));
+    if (free && live.length < 3) { agentName = free; return; }
+    // Hyperliquid allows 3 named API wallets: reuse the older of ours
+    const ours = ['api-1', 'api-2'].map(taken).filter(Boolean).sort((a, b) => a.until - b.until);
+    agentName = (ours[0] || taken('trustalgo') || { name: free }).name;
+  }
   async function approveAgent() {
     const nonce = Date.now();
     const validUntil = nonce + 180 * 86400000 - 3600000;
     const action = { type: 'approveAgent', signatureChainId: ARB.chainId, hyperliquidChain: 'Mainnet',
-                     agentAddress: agent.address, agentName: 'trustalgo valid_until ' + validUntil, nonce };
+                     agentAddress: agent.address, agentName: agentName + ' valid_until ' + validUntil, nonce };
     const typed = {
       domain: { name: 'HyperliquidSignTransaction', version: '1', chainId: 42161, verifyingContract: '0x0000000000000000000000000000000000000000' },
       types: {
@@ -617,6 +632,7 @@ const TAC = (() => {
       if (!agent) {   // a retry after a network error reuses the API wallet already authorized
         say('s2-msg', 'Switching your wallet to Arbitrum One (signature only, no gas)...', 'info');
         await ensureArbitrum();
+        await pickName(); $('ag-name').textContent = agentName;
         agent = TAC.newKey();
         say('s2-msg', 'Confirm the ApproveAgent signature in your wallet...', 'info');
         try { await approveAgent(); } catch (e) { agent = null; throw e; }
