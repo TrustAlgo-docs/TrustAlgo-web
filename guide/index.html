@@ -166,10 +166,11 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
 <h2 id="key">Renewing the API key</h2>
 <p>Hyperliquid API wallets last at most 180 days. The terminal reminds you <strong>7 days and 24 hours</strong> before expiry. To renew:</p>
 <ol class="plain">
-  <li>On app.hyperliquid.xyz/API create a new API wallet, copy its private key and authorize it with Days Valid set to <strong>MAX</strong> (MAX is 180 days, the longest Hyperliquid allows).</li>
-  <li>In the Telegram terminal send <code>/renew</code>: it asks for your main wallet address and the new key, and deletes your messages after reading them.</li>
+  <li>In the Telegram terminal send <code>/renew</code> and open the link: it leads to <a href="/connect/?renew=1">trustalgo.co/connect</a>.</li>
+  <li>Connect your registered main wallet and sign once. The signature is free and moves no funds.</li>
+  <li>Return to the terminal to see the new expiry date.</li>
 </ol>
-<p>Nothing else changes: balance, threshold and allocation stay as they are.</p>
+<p>Nothing else changes: balance, threshold and allocation stay as they are. TrustAlgo never asks for a private key in chat.</p>
 
 <h2 id="commands">Telegram commands</h2>
 <table class="cmd">
