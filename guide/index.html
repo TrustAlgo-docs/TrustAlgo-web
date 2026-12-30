@@ -121,18 +121,12 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
     <p>Within a few minutes the terminal confirms the payment and new positions resume.</p>
   </div></article>
   <article class="step"><div class="n">B</div><div>
-    <h3>Automatic (smart contract)</h3>
-    <p>You sign, once, an approval for the TrustAlgo billing contract on Arbitrum One. Signing moves no funds. At 10:00 Italian time on the day of the invoice the contract collects the amount due, if any: zero clicks.</p>
-    <p>For this to work, <strong>keep at least the invoice amount in USDC in your wallet on Arbitrum</strong> before each quarter ends. Seven days before, the terminal tells you the estimated amount and whether your Arbitrum wallet is ready. If it is not, no transaction is sent and you can simply pay with method A.</p>
-  </div></article>
-  <article class="step"><div class="n">C</div><div>
     <h3>Transfer on Arbitrum One</h3>
     <p>Send the amount in USDC on Arbitrum One to the address in the invoice (the invoice has a MetaMask button with amount and address already filled in). From your registered wallet it is detected automatically. Only if you pay from a different wallet, confirm it with <code>/settle &lt;transaction hash&gt;</code>.</p>
   </div></article>
 </div>
 <table class="cmd">
   <tr><td>First day of the quarter, from 08:00 (Italian time)</td><td>Statement in the Telegram terminal. With a fee due, new positions pause until payment; open ones keep being managed.</td></tr>
-  <tr><td>Same day, 10:00</td><td>Automatic collection for accounts with the smart contract approved and enough USDC on Arbitrum.</td></tr>
   <tr><td>After 48 hours</td><td>Reminder: 24 hours left, with amount and payment buttons.</td></tr>
   <tr><td>After 72 hours</td><td>If still unpaid, the account is deactivated.</td></tr>
 </table>
@@ -148,7 +142,6 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
   <tr><td>High-water mark</td><td>The highest account value already reached at a statement. Fees apply only above it, so a loss is always recovered before a new fee.</td></tr>
   <tr><td>Main wallet</td><td>Your own wallet (MetaMask, Rabby, a hardware wallet...). It owns the Hyperliquid account and is the only one that can withdraw.</td></tr>
   <tr><td>API wallet</td><td>A key created on Hyperliquid that can place and cancel orders on your account but can never withdraw or transfer funds. It is what you give TrustAlgo.</td></tr>
-  <tr><td>Approval</td><td>A signature that lets the billing contract collect up to the authorized amount of USDC from your Arbitrum wallet. It moves no funds by itself and can be revoked at any time.</td></tr>
   <tr><td>Gas</td><td>The small network fee, paid in ETH, for transactions on Arbitrum (a few cents). Transfers inside Hyperliquid have no gas.</td></tr>
   <tr><td>Transaction hash</td><td>The unique ID of a blockchain transaction (0x followed by 64 characters), shown by your wallet or on arbiscan.io.</td></tr>
 </table>

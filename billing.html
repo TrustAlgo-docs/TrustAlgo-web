@@ -6,11 +6,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.trustalgo.co; object-src 'none'; base-uri 'none'; form-action 'none'">
   <script>if(self!==top){document.documentElement.style.display='none';try{top.location=self.location}catch(e){}}</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrustAlgo | Smart Contract Billing Authorization</title>
+  <title>TrustAlgo | Automatic payment discontinued</title>
   <link rel="icon" type="image/png" href="/logo.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="TrustAlgo | Smart Contract Billing" />
-  <meta property="og:description" content="Authorize automatic payment of TrustAlgo invoices on Arbitrum One." />
+  <meta property="og:title" content="TrustAlgo | Automatic payment discontinued" />
+  <meta property="og:description" content="Remove the permission given to the old billing contract." />
   <link href="/assets/fonts/fonts.css" rel="stylesheet">
   <script src="/assets/ethers/ethers-5.7.2.umd.min.js"></script>
   <style>
@@ -137,26 +137,23 @@
     </a>
 
     <p class="kicker">ARBITRUM ONE · L2 SETTLEMENT</p>
-    <h1>Smart Contract Billing Authorization</h1>
+    <h1>Automatic payment has been discontinued</h1>
     <p>
-      Authorize the TrustAlgo Billing Smart Contract on <strong>Arbitrum One</strong> using your Web3 wallet
-      (<strong>Rabby, MetaMask, Trust Wallet, Brave, Coinbase, Phantom</strong>).
+      TrustAlgo no longer collects fees through a smart contract. If you authorized it in the past, you can remove that permission here with the wallet you used.
     </p>
 
     <div class="spec-box">
       <div><span>NETWORK</span><strong>Arbitrum One (42161)</strong></div>
       <div><span>ASSET</span><strong>USDC (Native)</strong></div>
-      <div><span>CHARGES</span><strong>Only invoices issued to you</strong></div>
-      <div><span>MAXIMUM</span><strong>2,000 USDC in total</strong></div>
       <div><span>CONTRACT</span><strong>0x679a...9DbF</strong></div>
     </div>
 
     <div class="note">
-      <strong>Zero immediate charge:</strong> Signing the <code>Approve</code> transaction moves zero funds today. It only grants permission to collect the amount of an invoice already issued to you in the Telegram terminal. You can revoke it at any time. The permission stops at 2,000 USDC in total: beyond that amount you pay manually or authorize again.
+      <strong>What you sign:</strong> an <code>Approve</code> transaction with amount zero. It moves no funds and cancels the old permission. It costs a few cents of gas in ETH on Arbitrum.
     </div>
 
-    <button id="approveBtn" class="btn btn-primary" onclick="executeWeb3Approval()">
-      [ CONNECT WEB3 WALLET & AUTHORIZE USDC ]
+    <button id="approveBtn" class="btn btn-primary" onclick="rimuoviPermesso()">
+      [ CONNECT WALLET AND REMOVE PERMISSION ]
     </button>
 
     <div id="mobileHelper">
@@ -175,7 +172,7 @@
     </div>
 
     <div class="manual-box">
-      <strong>Prefer manual payments?</strong> You do not have to sign this Smart Contract. You can close this page and pay each invoice from your Hyperliquid account (Portfolio &rarr; Send, no gas) or on Arbitrum. Payments from your registered wallet are detected automatically by the Telegram Terminal.
+      <strong>How to pay an invoice:</strong> from your Hyperliquid account (Portfolio &rarr; Send, no gas) or on Arbitrum, to the address shown in the invoice. Payments from your registered wallet are detected automatically by the Telegram Terminal.
       <div style="margin-top: 12px;">
         <a href="https://t.me/TrustAlgo_Terminal_Bot" class="btn btn-ghost" style="margin-bottom: 0;">
           [ RETURN TO TELEGRAM TERMINAL ]
@@ -198,7 +195,7 @@
       btn.textContent = t("[ ✅ LINK COPIED — PASTE IN YOUR WALLET BROWSER ]");
     }
 
-    async function executeWeb3Approval() {
+    async function rimuoviPermesso() {
       const btn = document.getElementById('approveBtn');
 
       if (typeof window.ethereum === 'undefined') {
@@ -237,13 +234,13 @@
                 });
               } catch (addError) {
                 alert(t("Please switch your wallet network to Arbitrum One manually and try again."));
-                btn.textContent = t("[ CONNECT WEB3 WALLET & AUTHORIZE USDC ]");
+                btn.textContent = t("[ CONNECT WALLET AND REMOVE PERMISSION ]");
                 btn.disabled = false;
                 return;
               }
             } else {
               alert(t("Please switch your wallet network to Arbitrum One and try again."));
-              btn.textContent = t("[ CONNECT WEB3 WALLET & AUTHORIZE USDC ]");
+              btn.textContent = t("[ CONNECT WALLET AND REMOVE PERMISSION ]");
               btn.disabled = false;
               return;
             }
@@ -255,32 +252,27 @@
 
         const usdcAddress = "0xaf88d065e77c8cC2239327C5EDb3A432268e5831";
         const trustAlgoContract = "0x679a63184230209583DC08E8CE35411089679DbF";
-        const abi = ["function approve(address spender, uint256 amount) public returns (bool)"];
+        const abi = ["function approve(address spender, uint256 amount) public returns (bool)", "function allowance(address owner, address spender) view returns (uint256)"];
 
         const usdcContract = new ethers.Contract(usdcAddress, abi, signer);
-        const maxApproval = ethers.utils.parseUnits("2000", 6);
+        if ((await usdcContract.allowance(userWallet, trustAlgoContract)).isZero()) {
+          alert(t("This wallet has no permission to remove. Nothing to do."));
+          btn.textContent = t("[ CONNECT WALLET AND REMOVE PERMISSION ]");
+          btn.disabled = false;
+          return;
+        }
 
         btn.textContent = t("[ SIGN APPROVE IN YOUR WALLET... ]");
-        const tx = await usdcContract.approve(trustAlgoContract, maxApproval);
+        const tx = await usdcContract.approve(trustAlgoContract, 0);
 
         btn.textContent = t("[ CONFIRMING ON ARBITRUM L2... ]");
         await tx.wait();
 
-        try {
-          await fetch('https://api.trustalgo.co/api/billing_ack', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ wallet_address: userWallet, tx_hash: tx.hash })
-          });
-        } catch (e) {
-          console.warn("Backend notification skipped:", e);
-        }
-
         document.getElementById('mainContainer').innerHTML = `
           <div style="text-align: center; padding: 20px 0;">
-            <h1 style="color: var(--accent-2); margin-bottom: 14px;">✅ ${t("Billing Contract Authorized")}</h1>
+            <h1 style="color: var(--accent-2); margin-bottom: 14px;">✅ ${t("Permission removed")}</h1>
             <p style="margin-bottom: 24px;">
-              ${t("Your Arbitrum One USDC allowance has been confirmed on-chain.")}<br>
+              ${t("The old billing contract can no longer collect USDC from this wallet.")}<br>
               ${t("Transaction Hash:")}<br>
               <code style="color: var(--accent); font-size: 11px; word-break: break-all;">${tx.hash}</code>
             </p>
@@ -294,7 +286,7 @@
         } else {
           alert(t("❌ Error during transaction. Ensure you have a small amount of ETH on Arbitrum One for gas fees."));
         }
-        btn.textContent = t("[ CONNECT WEB3 WALLET & AUTHORIZE USDC ]");
+        btn.textContent = t("[ CONNECT WALLET AND REMOVE PERMISSION ]");
         btn.disabled = false;
       }
     }
