@@ -121,18 +121,12 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
     <p>En quelques minutes, le terminal confirme le paiement et les nouvelles positions reprennent.</p>
   </div></article>
   <article class="step"><div class="n">B</div><div>
-    <h3>Automatique (smart contract)</h3>
-    <p>Vous signez, une seule fois, une approbation pour le contrat de facturation TrustAlgo sur Arbitrum One. La signature ne déplace aucun fonds. À 10h00, heure italienne, le jour de la facture, le contrat prélève le montant dû, s'il y en a un : zéro clic.</p>
-    <p>Pour que cela fonctionne, <strong>gardez au moins le montant de la facture en USDC dans votre wallet sur Arbitrum</strong> avant la fin de chaque trimestre. Sept jours avant, le terminal indique le montant estimé et si votre wallet Arbitrum est prêt. S'il ne l'est pas, aucune transaction n'est envoyée et vous pouvez simplement payer avec la méthode A.</p>
-  </div></article>
-  <article class="step"><div class="n">C</div><div>
     <h3>Transfert sur Arbitrum One</h3>
     <p>Envoyez le montant en USDC sur Arbitrum One à l'adresse de la facture (la facture contient un bouton MetaMask avec montant et adresse déjà remplis). Depuis votre wallet enregistré, il est détecté automatiquement. Uniquement si vous payez depuis un autre wallet, confirmez-le avec <code>/settle &lt;hash de la transaction&gt;</code>.</p>
   </div></article>
 </div>
 <table class="cmd">
   <tr><td>Premier jour du trimestre, dès 08h00 (heure italienne)</td><td>Relevé dans le terminal Telegram. Si des frais sont dus, les nouvelles positions sont suspendues jusqu'au paiement ; celles déjà ouvertes restent gérées.</td></tr>
-  <tr><td>Le même jour, 10h00</td><td>Prélèvement automatique pour les comptes dont le smart contract est approuvé et avec assez d'USDC sur Arbitrum.</td></tr>
   <tr><td>Après 48 heures</td><td>Rappel : il reste 24 heures, avec montant et boutons de paiement.</td></tr>
   <tr><td>Après 72 heures</td><td>Si la facture reste impayée, le compte est désactivé.</td></tr>
 </table>
@@ -148,7 +142,6 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
   <tr><td>High-water mark</td><td>La valeur la plus haute déjà atteinte par le compte lors d'un relevé. Les frais ne s'appliquent qu'au-dessus : une perte est donc toujours récupérée avant de nouveaux frais.</td></tr>
   <tr><td>Wallet principal</td><td>Votre propre wallet (MetaMask, Rabby, un wallet matériel...). Il possède le compte Hyperliquid et c'est le seul à pouvoir retirer.</td></tr>
   <tr><td>API wallet</td><td>Une clé créée sur Hyperliquid qui peut passer et annuler des ordres sur votre compte mais jamais retirer ni transférer de fonds. C'est elle que vous donnez à TrustAlgo.</td></tr>
-  <tr><td>Approbation</td><td>Une signature qui permet au contrat de facturation de prélever jusqu'au montant d'USDC autorisé depuis votre wallet Arbitrum. Seule, elle ne déplace aucun fonds et peut être révoquée à tout moment.</td></tr>
   <tr><td>Gas</td><td>Les petits frais de réseau, payés en ETH, pour les transactions sur Arbitrum (quelques centimes). Les transferts à l'intérieur de Hyperliquid ne coûtent pas de gas.</td></tr>
   <tr><td>Hash de la transaction</td><td>L'identifiant unique d'une transaction blockchain (0x suivi de 64 caractères), affiché par votre wallet ou sur arbiscan.io.</td></tr>
 </table>

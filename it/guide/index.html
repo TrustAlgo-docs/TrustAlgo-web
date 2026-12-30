@@ -121,18 +121,12 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
     <p>In pochi minuti il terminale conferma il pagamento e i nuovi ingressi riprendono.</p>
   </div></article>
   <article class="step"><div class="n">B</div><div>
-    <h3>Automatico (smart contract)</h3>
-    <p>Firmi, una volta sola, un'approvazione per il contratto di fatturazione di TrustAlgo su Arbitrum One. La firma non sposta fondi. Alle 10:00 ora italiana del giorno della fattura il contratto incassa l'importo dovuto, se c'è: zero clic.</p>
-    <p>Perché funzioni, <strong>tieni almeno l'importo della fattura in USDC nel tuo wallet su Arbitrum</strong> prima della fine di ogni trimestre. Sette giorni prima il terminale ti dice l'importo stimato e se il wallet Arbitrum è pronto. Se non lo è, non parte nessuna transazione e puoi semplicemente pagare con il metodo A.</p>
-  </div></article>
-  <article class="step"><div class="n">C</div><div>
     <h3>Trasferimento su Arbitrum One</h3>
     <p>Invia l'importo in USDC su Arbitrum One all'indirizzo in fattura (la fattura ha un pulsante MetaMask con importo e indirizzo già compilati). Dal tuo wallet registrato è riconosciuto in automatico. Solo se paghi da un wallet diverso, confermalo con <code>/settle &lt;hash della transazione&gt;</code>.</p>
   </div></article>
 </div>
 <table class="cmd">
   <tr><td>Primo giorno del trimestre, dalle 08:00 (ora italiana)</td><td>Rendiconto nel terminale Telegram. Con una fee da pagare, i nuovi ingressi sono sospesi fino al pagamento; le posizioni aperte continuano a essere gestite.</td></tr>
-  <tr><td>Stesso giorno, 10:00</td><td>Incasso automatico per i conti con lo smart contract approvato e abbastanza USDC su Arbitrum.</td></tr>
   <tr><td>Dopo 48 ore</td><td>Promemoria: restano 24 ore, con importo e pulsanti di pagamento.</td></tr>
   <tr><td>Dopo 72 ore</td><td>Se non è ancora pagata, il conto viene disattivato.</td></tr>
 </table>
@@ -148,7 +142,6 @@ ol.plain{padding-left:20px}ol.plain li{margin:0 0 10px}
   <tr><td>High-water mark</td><td>Il valore più alto già raggiunto dal conto a un rendiconto. La fee si applica solo sopra quel valore, quindi una perdita va sempre recuperata prima di una nuova fee.</td></tr>
   <tr><td>Wallet principale</td><td>Il tuo wallet (MetaMask, Rabby, un wallet hardware...). È il proprietario del conto Hyperliquid e l'unico che può prelevare.</td></tr>
   <tr><td>API wallet</td><td>Una chiave creata su Hyperliquid che può inviare e cancellare ordini sul tuo conto ma non può mai prelevare o trasferire fondi. È quella che dai a TrustAlgo.</td></tr>
-  <tr><td>Approvazione</td><td>Una firma che permette al contratto di fatturazione di incassare fino all'importo di USDC autorizzato dal tuo wallet Arbitrum. Da sola non sposta fondi e può essere revocata in qualsiasi momento.</td></tr>
   <tr><td>Gas</td><td>La piccola commissione di rete, pagata in ETH, per le transazioni su Arbitrum (pochi centesimi). I trasferimenti dentro Hyperliquid non hanno gas.</td></tr>
   <tr><td>Hash della transazione</td><td>Il codice unico di una transazione su blockchain (0x seguito da 64 caratteri), mostrato dal tuo wallet o su arbiscan.io.</td></tr>
 </table>
