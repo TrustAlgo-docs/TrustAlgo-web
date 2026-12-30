@@ -20,7 +20,9 @@ export async function open(projectId, name) {
       if (method === 'eth_requestAccounts') return [acc[2]];
       if (method === 'eth_chainId') return '0xa4b1';
       if (method === 'wallet_switchEthereumChain') return null;
-      try { return await p.request({ method, params }); }
+      // The chain must be named: the library follows the wallet's current network (often Ethereum), and MetaMask refuses a
+      // signature whose domain is on another one. Naming Arbitrum makes the wallet move to it by itself.
+      try { return await p.signer.request({ method, params }, 'eip155:42161'); }
       catch (e) { if ((e?.code >= 5000 && e.code < 5003) || /reject|denied|cancel/i.test(e?.message || '')) throw Object.assign(new Error('rejected'), { code: 4001 }); throw e; }
     }
   };

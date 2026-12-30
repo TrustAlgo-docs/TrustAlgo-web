@@ -407,7 +407,7 @@ const TAC = (() => {
   // Any other wallet, hardware ones included, through WalletConnect: the code is loaded only when the button is pressed.
   async function openWC() {
     let m;
-    try { m = await import('/assets/wc/wc.js'); } catch (_) { throw new Error(L.wload); }
+    try { m = await import('/assets/wc/wc.js?v=2'); } catch (_) { throw new Error(L.wload); }
     try { return await m.open(WC_ID, 'TrustAlgo'); }
     catch (e) { const x = e?.message || ''; throw new Error(x === 'WC_NO_SIGN' ? L.wno : x === 'WC_NO_ARBITRUM' ? L.warb : /reset|reject|declin|expired/i.test(x) ? L.no : L.wload); }
   }
