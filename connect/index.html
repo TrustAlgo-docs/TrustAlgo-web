@@ -123,17 +123,17 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
   <a class="brand" href="/"><img src="/logo.png" alt="TrustAlgo logo">TRUSTALGO</a>
   <a class="back" href="/">&larr; TRUSTALGO.CO</a>
 </header>
-<div class="meta"><span class="badge">CONNECT</span><span class="date">ABOUT 2 MINUTES</span></div>
-<h1>Connect your account.<span>One signature.</span></h1>
+<div class="meta"><span class="badge" id="h-badge">CONNECT</span><span class="date">ABOUT 2 MINUTES</span></div>
+<h1 id="h-title">Connect your account.<span>One signature.</span></h1>
 </div></section>
 <div class="wrap">
 <article>
-<p class="lead">Connect the wallet you use on Hyperliquid and sign once. This page creates an <strong>API wallet</strong> for TrustAlgo: it can trade on your account, it can <strong>never withdraw</strong>. Your funds never leave Hyperliquid. No email, no sign-up form.</p>
+<p class="lead" id="h-lead">Connect the wallet you use on Hyperliquid and sign once. This page creates an <strong>API wallet</strong> for TrustAlgo: it can trade on your account, it can <strong>never withdraw</strong>. Your funds never leave Hyperliquid. No email, no sign-up form.</p>
 
 <noscript><div class="warn">This page needs JavaScript. You can also connect from the <a href="https://t.me/TrustAlgo_Terminal_Bot">Telegram terminal</a>.</div></noscript>
 
 <div class="wiz">
-  <div class="warn" style="margin:0 0 18px"><p style="margin:0 0 8px"><strong>Have these ready first</strong></p>
+  <div class="warn" id="ready" style="margin:0 0 18px"><p style="margin:0 0 8px"><strong>Have these ready first</strong></p>
   <p style="margin:0 0 6px"><strong>Your own wallet:</strong> a software wallet (MetaMask, Rabby) or a hardware wallet (Ledger, Trezor). Not an exchange account.</p>
   <p style="margin:0 0 6px"><strong>At least 1,000 USDC on Arbitrum One</strong>, deposited from that wallet to Hyperliquid.</p>
   <p style="margin:0"><strong>A few euros of ETH on Arbitrum One</strong> in the same wallet: it stays there and pays the network fee of the deposit.</p></div>
@@ -156,6 +156,7 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
   <section class="card off" id="s2">
     <h3><span class="n">02</span>Authorize TrustAlgo<span class="ok">DONE</span></h3>
     <p>Your wallet shows a request called <span class="mono">ApproveAgent</span>. It is a free signature: no gas, no transfer. It authorizes a new API wallet named <span class="mono">trustalgo</span> for 180 days.</p>
+    <div id="new-only">
     <label for="f-name">NAME OR NICKNAME (shown in your terminal)</label>
     <input type="text" id="f-name" maxlength="50" autocomplete="nickname" placeholder="e.g. Marco R.">
     <details>
@@ -166,6 +167,7 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
         <div><label for="a-sol">SOL %</label><input type="number" id="a-sol" min="0" max="100" value="25"></div>
       </div>
     </details>
+    </div>
     <label class="chk"><input type="checkbox" id="f-risk"><span>I understand that trading perpetual futures can lose capital, including my entire deposit, and that TrustAlgo is not financial advice.</span></label>
     <div class="btns" style="margin-top:14px"><button class="btn primary" id="b-auth">Sign and connect</button></div>
     <p class="msg" id="s2-msg"></p>
@@ -174,7 +176,7 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
   <!-- 3 -->
   <section class="card off" id="s3">
     <h3><span class="n">03</span>Open your Telegram terminal<span class="ok">DONE</span></h3>
-    <p>Last step: open the terminal and press <strong>Start</strong>. It links this account to your Telegram; balance, positions and quarterly statements live there.</p>
+    <p id="s3-intro">Last step: open the terminal and press <strong>Start</strong>. It links this account to your Telegram; balance, positions and quarterly statements live there.</p>
     <div class="btns"><a class="btn primary" id="b-tg" href="https://t.me/TrustAlgo_Terminal_Bot" target="_blank" rel="noopener">Open Telegram terminal</a></div>
     <p class="msg info" id="s3-msg">The link works once. Your account is activated within 24 hours.</p>
   </section>
@@ -189,7 +191,7 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
     <input type="text" id="m-addr" autocomplete="off" spellcheck="false">
     <label for="m-key">API WALLET PRIVATE KEY (64 characters)</label>
     <input type="password" id="m-key" autocomplete="off" spellcheck="false">
-    <label for="m-name">NAME OR NICKNAME</label>
+    <label for="m-name" id="m-name-l">NAME OR NICKNAME</label>
     <input type="text" id="m-name" maxlength="50">
     <label class="chk"><input type="checkbox" id="m-risk"><span>I understand that trading perpetual futures can lose capital, including my entire deposit.</span></label>
     <div class="btns" style="margin-top:14px"><button class="btn ghost" id="b-manual">Connect</button></div>
@@ -206,8 +208,8 @@ summary{cursor:pointer;color:var(--teal);font-size:14px}
 </ul>
 <div class="warn"><p style="margin:0"><strong>Check the address bar: trustalgo.co/connect.</strong> TrustAlgo never messages you first and never asks for your recovery phrase. <a href="/official/">Official channels &rarr;</a></p></div>
 
-<h2>Before you start</h2>
-<p>You need Telegram installed and a Hyperliquid account with at least <strong>1,000 USDC</strong>, deposited from your own software or hardware wallet. On that wallet, both the USDC and the ETH for the network fee must be on <strong>Arbitrum One</strong>: funds sent on another network do not reach Hyperliquid. New to crypto? <a href="/start/">Start from zero &rarr;</a></p>
+<h2 id="before-h">Before you start</h2>
+<p id="before-p">You need Telegram installed and a Hyperliquid account with at least <strong>1,000 USDC</strong>, deposited from your own software or hardware wallet. On that wallet, both the USDC and the ETH for the network fee must be on <strong>Arbitrum One</strong>: funds sent on another network do not reach Hyperliquid. New to crypto? <a href="/start/">Start from zero &rarr;</a></p>
 </article>
 <footer>
 Trading perpetual futures can lose capital, including your entire deposit. Past performance, live or simulated, does not guarantee future results. Nothing on this page is financial advice.
@@ -284,12 +286,27 @@ const TAC = (() => {
   const API = 'https://api.trustalgo.co/api/onboard';
   const HL = 'https://api.hyperliquid.xyz';
   const BOT = 'https://t.me/TrustAlgo_Terminal_Bot';
-  const MIN_USDC = 1000;
+  const RENEW = new URLSearchParams(location.search).get('renew') === '1';   // active clients: replace the API key only
+  const MIN_USDC = RENEW ? 10 : 1000;
   const ARB = { chainId: '0xa4b1', chainName: 'Arbitrum One', nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
                 rpcUrls: ['https://arb1.arbitrum.io/rpc'], blockExplorerUrls: ['https://arbiscan.io'] };
   const $ = (id) => document.getElementById(id);
   const say = (id, t, cls = 'err') => { const e = $(id); e.textContent = t || ''; e.className = 'msg ' + cls; };
   const NAME_RE = /^[a-zA-Z0-9 _\-.@]{2,50}$/;
+
+  if (RENEW) {
+    document.title = 'Renew your API key | TrustAlgo';
+    $('h-badge').textContent = 'RENEW KEY';
+    $('h-title').firstChild.textContent = 'Renew your API key.';
+    $('h-lead').textContent = 'Connect the main wallet you registered with and sign once. A new API wallet replaces the old one for 180 days. Your allocation, history and fee threshold stay the same.';
+    for (const id of ['ready', 'new-only', 'm-name', 'm-name-l', 'before-h', 'before-p']) $(id).hidden = true;
+    $('f-name').value = $('m-name').value = 'renewal';
+    $('b-auth').textContent = 'Sign and renew';
+    $('b-manual').textContent = 'Renew';
+    $('s3').querySelector('h3').childNodes[1].textContent = 'Back to your Telegram terminal';
+    $('s3-intro').textContent = 'Your key is already updated. Open the terminal and press Start to see the new expiry date.';
+    $('s3-msg').textContent = '';
+  }
 
   let provider = null, user = null, agent = null;   // agent = {priv,address}: kept only in memory
 
@@ -350,7 +367,7 @@ const TAC = (() => {
       }
       say('s1-msg', b.perp < MIN_USDC ? 'Your USDC is in Spot: on Hyperliquid use Transfer to move it to Perps, or the activation may be refused.' : '', 'info');
       $('s1').classList.add('done'); $('s2').classList.remove('off'); $('wallets').hidden = true;
-      $('f-name').focus();
+      if (!RENEW) $('f-name').focus();
     } catch (e) {
       say('s1-msg', e?.code === 4001 ? 'Request rejected in your wallet.' : (e.message || 'Wallet error.'));
     }
@@ -412,7 +429,7 @@ const TAC = (() => {
     let r;
     try {
       r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ client_name: name, api_key: addr, api_secret: priv, alloc_btc: alloc[0], alloc_eth: alloc[1], alloc_sol: alloc[2] }) });
+        body: JSON.stringify({ client_name: name, api_key: addr, api_secret: priv, alloc_btc: alloc[0], alloc_eth: alloc[1], alloc_sol: alloc[2], renew: RENEW }) });
     } catch (_) {
       throw new Error('The TrustAlgo server is not reachable right now. Nothing was saved. Try again in a few minutes, or write to @TrustAlgo_Terminal_Bot.');
     }
