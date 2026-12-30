@@ -27,7 +27,7 @@ CSS = ('header{position:relative;z-index:20!important}'
 # Scelta della lingua: vale quella scelta dal visitatore, altrimenti quella del browser. Solo dalle pagine inglesi.
 VAI = ("<script>/*lingua*/(function(){var d=document.documentElement.lang,q=/[?&]lang=en(&|$)/.test(location.search),s=null;"
        "try{if(q)localStorage.setItem('ta_lang','en');s=localStorage.getItem('ta_lang')}catch(e){}"
-       "if(d!=='en'||q)return;var l=(s||(navigator.language||'en')).slice(0,2).toLowerCase();"
+       "if(d!=='en'||q||/[?&]renew=1/.test(location.search))return;var l=(s||(navigator.language||'en')).slice(0,2).toLowerCase();"
        "if(l==='it'||l==='es'||l==='fr')location.replace('/'+l+location.pathname.replace(/index\\.html$/,'')+location.search+location.hash)})()</script>")
 
 
@@ -43,7 +43,7 @@ def pulisci(s):
 def selettore(p, l):
     v = ''.join(f'<a href="{url(p, k)}{"?lang=en" if k == "en" else ""}" hreflang="{k}" lang="{k}"'
                 + (' aria-current="true"' if k == l else '')
-                + f''' onclick="try{{localStorage.setItem('ta_lang','{k}')}}catch(e){{}};this.search=(location.search.replace(/[?&]lang=en/,'').replace(/^&/,'?')+{"'&lang=en'" if k == "en" else "''"}).replace(/^&/,'?');this.hash=location.hash">{n[1]}</a>'''
+                + f''' onclick="try{{localStorage.setItem('ta_lang','{k}')}}catch(e){{}};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+{"'&lang=en'" if k == "en" else "''"}).replace(/^&/,'?');this.hash=location.hash">{n[1]}</a>'''
                 for k, n in LINGUE.items())
     return f'<!--L--><details class="lang"><summary aria-label="{ETICHETTA[l]}">{LINGUE[l][0]}</summary><div>{v}</div></details><!--/L-->'
 
@@ -145,7 +145,7 @@ def js_testi(s):
             out += re.findall(r"new Error\('([^']+)'\)", blocco)
             for riga in re.findall(r"say\('[^']+', (.*)", blocco):
                 out += [x for x in re.findall(r"'([^']{6,})'", riga) if ' ' in x or x.endswith('.')]
-    return [x for x in dict.fromkeys(out) if x not in ('invalid key',)]
+    return [x for x in dict.fromkeys(out) if x != 'invalid key' and ' + ' not in x]
 
 
 SERVER = ["Invalid client name format.", "Invalid Ethereum/Hyperliquid wallet address.", "Invalid Agent Private Key format (must be 64 hex chars).",
@@ -217,7 +217,11 @@ def main():
     for f, s in nuovi.items():
         os.makedirs(os.path.dirname(os.path.join(SITO, f)) or '.', exist_ok=True)
         open(os.path.join(SITO, f), 'w', encoding='utf-8').write(s)
-    print('Pagine scritte:', len(nuovi))
+    usati = {x for p, s in puliti.items() for x in testi(s, p)}
+    vecchi = set(D['it']) - usati
+    print('Pagine scritte:', len(nuovi), '| traduzioni non piu\' usate:', len(vecchi))
+    if '--pulisci' in sys.argv:
+        for l in D: json.dump({k: v for k, v in D[l].items() if k in usati}, open(os.path.join(QUI, l + '.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 
 
 if __name__ == '__main__':
