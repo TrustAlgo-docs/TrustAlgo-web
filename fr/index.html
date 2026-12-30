@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustAlgo | Trading systématique sur Hyperliquid</title>
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <meta property="og:locale" content="fr_FR"><meta property="og:type" content="website" />
+  <meta property="og:url" content="https://trustalgo.co/fr/" />
+  <meta property="og:title" content="TrustAlgo | Trading systématique sur Hyperliquid" />
+  <meta property="og:description" content="Des modèles de trading systématiques sur votre propre compte Hyperliquid. Non-custodial : l'API wallet peut trader, il ne peut pas retirer. Chaque opération réelle est publiée." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TrustAlgo | Trading systématique sur Hyperliquid" />
+  <meta name="twitter:description" content="Des modèles de trading systématiques sur votre propre compte Hyperliquid. Non-custodial : l'API wallet peut trader, il ne peut pas retirer. Chaque opération réelle est publiée." />
+  <meta property="og:image" content="https://trustalgo.co/og/home-v5.jpg" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta name="twitter:image" content="https://trustalgo.co/og/home-v5.jpg" />
+  <meta name="description" content="Des modèles de trading systématiques sur votre propre compte Hyperliquid. Non-custodial : l'API wallet peut trader, il ne peut pas retirer. Chaque opération réelle est publiée." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07080A;
+      --bg-2: #0C0E12;
+      --panel: rgba(14, 17, 22, 0.72);
+      --line: rgba(121, 184, 184, 0.16);
+      --line-soft: rgba(226, 232, 240, 0.08);
+      --accent: #79B8B8;
+      --accent-2: #C8E6E4;
+      --text: #E8EEF4;
+      --muted: #8B98A8;
+      --warn: #D19A66;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, sans-serif;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    .grid {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(121,184,184,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(121,184,184,0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
+    }
+    .glow {
+      position: fixed; width: 720px; height: 420px; left: 50%; top: -80px;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba(121,184,184,0.16), transparent 68%);
+      pointer-events: none; z-index: 0;
+    }
+    header, main, footer { position: relative; z-index: 1; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 0 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .mark {
+      width: 56px; height: 56px; display: block; object-fit: contain;
+      background: transparent;
+      filter: drop-shadow(0 0 14px rgba(121, 184, 184, 0.22));
+    }
+    .brand-name { letter-spacing: 0.28em; font-size: 13px; font-weight: 500; }
+    nav { display: flex; gap: 22px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 0.04em; }
+    nav a:hover { color: var(--text); }
+    .nav-cta {
+      border: 1px solid var(--accent); color: var(--bg) !important; background: var(--accent);
+      padding: 8px 12px; font-family: "JetBrains Mono", monospace; font-size: 11px !important;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .hero { padding: 72px 0 36px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: end; }
+    .kicker {
+      font-family: "JetBrains Mono", monospace; color: var(--accent);
+      letter-spacing: 0.22em; font-size: 12px; text-transform: uppercase; margin-bottom: 18px;
+    }
+    h1 {
+      font-weight: 500; letter-spacing: -0.03em; font-size: clamp(42px, 6vw, 72px);
+      line-height: 0.95; margin-bottom: 22px;
+    }
+    h1 span { color: var(--accent-2); }
+    .lede { color: var(--muted); font-weight: 300; font-size: 17px; max-width: 560px; margin-bottom: 28px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 28px; }
+    .btn {
+      text-decoration: none; font-family: "JetBrains Mono", monospace;
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 14px 18px; border: 1px solid transparent; cursor: pointer; display: inline-block;
+    }
+    .btn-primary { background: var(--accent); color: #071011; }
+    .btn-primary:hover { background: transparent; color: var(--accent); border-color: var(--accent); }
+    .btn-ghost { color: var(--text); background: transparent; border-color: var(--line-soft); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status {
+      display: inline-flex; gap: 14px; align-items: center; flex-wrap: wrap;
+      border: 1px solid var(--line); background: rgba(0,0,0,0.35);
+      padding: 10px 14px; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted);
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 10px var(--accent); animation: blink 1.6s infinite;
+    }
+    @keyframes blink { 50% { opacity: 0.35; } }
+    .hi { color: var(--accent); }
+    .panel {
+      border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(8px);
+      padding: 22px;
+    }
+    .panel-top {
+      display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace;
+      font-size: 11px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 18px;
+    }
+    .flow { display: grid; gap: 10px; }
+    .node {
+      display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center;
+      border: 1px solid var(--line-soft); padding: 12px;
+    }
+    .node b { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--accent); font-weight: 500; letter-spacing: 0.06em; }
+    .node span { font-size: 13px; color: var(--text); }
+    .rail { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.45; }
+    section { padding: 28px 0 10px; }
+    .sec-label {
+      font-family: "JetBrains Mono", monospace; color: var(--accent);
+      letter-spacing: 0.18em; font-size: 11px; margin-bottom: 10px;
+    }
+    h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card { border: 1px solid var(--line-soft); background: rgba(12,14,18,0.65); padding: 22px; min-height: 180px; }
+    .card .idx { font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 12px; margin-bottom: 16px; }
+    .card h3 { font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; font-weight: 300; }
+    .split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 28px; align-items: start; padding: 42px 0; }
+    .principles { display: grid; gap: 0; }
+    .principles div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line-soft); }
+    .principles strong { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: var(--accent-2); }
+    .principles p { color: var(--muted); font-size: 14px; }
+    
+    .form-section {
+      margin: 28px 0 64px; border: 1px solid var(--line);
+      padding: 36px 28px; background: linear-gradient(120deg, rgba(121,184,184,0.05), transparent 42%), rgba(12,14,18,0.8);
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 24px; margin-top: 24px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+    .form-control {
+      background: rgba(7, 8, 10, 0.8); border: 1px solid var(--line-soft); color: var(--text);
+      padding: 14px; font-family: "JetBrains Mono", monospace; font-size: 13px; transition: border-color 0.2s; width: 100%;
+    }
+    .form-control:focus { outline: none; border-color: var(--accent); }
+    .form-error-msg { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--warn); display: none; margin-top: 4px; }
+    .helper-text { font-size: 12px; color: var(--muted); font-weight: 300; margin-top: -4px; margin-bottom: 4px; line-height: 1.4; }
+    
+    footer.site {
+      border-top: 1px solid var(--line-soft);
+      margin-top: 12px;
+      padding: 28px 0 40px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 22px 28px;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: Inter, sans-serif;
+    }
+    footer.site strong {
+      display: block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    footer.site p { font-weight: 300; line-height: 1.65; }
+    footer.site a { color: var(--accent); text-decoration: none; }
+    footer.site a:hover { color: var(--accent-2); }
+    footer.site .risk {
+      grid-column: 1 / -1;
+      border-top: 1px solid var(--line-soft);
+      padding-top: 16px;
+      font-size: 12px;
+      max-width: 760px;
+    }
+
+    .steps { display: grid; gap: 12px; margin-top: 8px; }
+    .step {
+      display: grid; grid-template-columns: 56px 1fr; gap: 16px;
+      border: 1px solid var(--line-soft); background: rgba(12,14,18,0.65); padding: 18px 18px;
+    }
+    .step .n {
+      font-family: "JetBrains Mono", monospace; color: var(--accent); font-size: 13px; letter-spacing: 0.08em;
+    }
+    .step h3 { font-size: 16px; font-weight: 500; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 14px; font-weight: 300; }
+    .step a { color: var(--accent-2); }
+    .note {
+      margin-top: 14px; border: 1px solid var(--line); padding: 14px 16px;
+      font-size: 13px; color: var(--muted); background: rgba(121,184,184,0.05);
+    }
+    .note strong { color: var(--accent-2); font-weight: 500; }
+
+    .spec {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+      border: 1px solid var(--line); margin: 8px 0 36px;
+    }
+    .spec div { padding: 16px 18px; border-right: 1px solid var(--line-soft); }
+    .spec div:last-child { border-right: 0; }
+    .spec span {
+      display: block; font-family: "JetBrains Mono", monospace; font-size: 10px;
+      letter-spacing: 0.16em; color: var(--accent); margin-bottom: 6px;
+    }
+    .spec strong { font-weight: 500; font-size: 14px; letter-spacing: 0.01em; }
+    .scope { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 14px; }
+    .scope article { border: 1px solid var(--line-soft); padding: 22px; background: rgba(12,14,18,0.65); min-height: 220px; }
+    .scope .idx { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; margin-bottom: 14px; }
+    .scope h3 { font-size: 18px; font-weight: 500; margin-bottom: 10px; }
+    .scope ul { list-style: none; display: grid; gap: 8px; }
+    .scope li { color: var(--muted); font-size: 14px; font-weight: 300; padding-left: 12px; position: relative; }
+    .scope li:before { content: ""; position: absolute; left: 0; top: 0.65em; width: 5px; height: 1px; background: var(--accent); }
+    .never { border-color: rgba(121,184,184,0.28); }
+    footer { align-items: flex-start; }
+    .fine { max-width: 640px; line-height: 1.7; }
+    
+    @media (max-width: 860px) {
+      nav .hide { display: none; }
+      .hero, .split, .grid-3, .form-grid, .scope, .spec, footer.site { grid-template-columns: 1fr; }
+      .spec div { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+      .principles div { grid-template-columns: 1fr; gap: 4px; }
+      header { padding-top: 16px; }
+      .hero { padding-top: 36px; }
+    }
+    .principles a{color:var(--accent);text-decoration:none;white-space:nowrap}
+    .principles a:hover{text-decoration:underline}
+
+    .track { margin-top: 6px; }
+    .track .node span strong { color: var(--accent-2); font-weight: 500; }
+    .panel-foot { margin-top: 14px; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.06em; }
+    .panel-foot a { color: var(--accent); text-decoration: none; }
+    .card a, .lede a, .fine a, .faq a, .results-links a { color: var(--accent); text-decoration: none; }
+    .card a:hover, .lede a:hover, .faq a:hover, .results-links a:hover { text-decoration: underline; }
+    .tr-wrap { overflow-x: auto; border: 1px solid var(--line-soft); background: rgba(12,14,18,0.65); }
+    table.tr { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px; }
+    table.tr th { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; color: var(--muted); font-weight: 500; text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line-soft); }
+    table.tr td { padding: 16px 18px; border-bottom: 1px solid var(--line-soft); color: var(--text); font-weight: 300; vertical-align: top; }
+    table.tr tr:last-child td { border-bottom: 0; }
+    table.tr td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.tr td.pos { color: var(--accent-2); font-weight: 500; }
+    table.tr td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .results-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.04em; }
+    .story p { color: var(--muted); font-weight: 300; font-size: 16px; margin-bottom: 16px; max-width: 620px; }
+    .story p strong { color: var(--text); font-weight: 500; }
+    .story .sign { font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.08em; color: var(--accent); }
+    .faq { border-top: 1px solid var(--line-soft); }
+    .faq details { border-bottom: 1px solid var(--line-soft); }
+    .faq summary { list-style: none; cursor: pointer; padding: 18px 36px 18px 0; font-size: 16px; font-weight: 500; position: relative; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary:after { content: "+"; position: absolute; right: 4px; top: 16px; color: var(--accent); font-family: "JetBrains Mono", monospace; font-size: 18px; }
+    .faq details[open] summary:after { content: "\2013"; }
+    .faq details p { color: var(--muted); font-weight: 300; font-size: 15px; padding: 0 0 18px; max-width: 760px; }
+    .section-gap { padding-top: 56px; }
+    .newbie { margin: -12px 0 24px; font-size: 14px; color: var(--muted); font-weight: 300; }
+    .newbie a { color: var(--accent); text-decoration: none; font-weight: 400; }
+    .newbie a:hover { text-decoration: underline; }
+    .prep { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; margin: 6px 0 28px; }
+    .prep > div { border: 1px solid var(--line-soft); background: rgba(12,14,18,0.65); padding: 22px 22px 18px; }
+    .prep .idx { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.1em; color: var(--accent); margin-bottom: 14px; }
+    .prep ul { list-style: none; margin: 0; padding: 0; }
+    .prep li { color: var(--muted); font-size: 14px; font-weight: 300; padding: 7px 0 7px 22px; position: relative; border-top: 1px solid var(--line-soft); }
+    .prep li:first-child { border-top: 0; }
+    .prep li:before { content: "\2713"; position: absolute; left: 0; color: var(--accent); }
+    .prep ol { list-style: none; margin: 0; padding: 0; counter-reset: s; }
+    .prep ol li { padding-left: 34px; }
+    .prep ol li:before { counter-increment: s; content: "0" counter(s); font-family: "JetBrains Mono", monospace; font-size: 11px; top: 9px; }
+    .prep li strong { color: var(--text); font-weight: 500; }
+    .prep a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 760px) { .prep { grid-template-columns: 1fr; } }
+    .scope { margin-top: 22px; }
+  </style>
+
+<!--L--><link rel="canonical" href="https://trustalgo.co/fr/"><link rel="alternate" hreflang="en" href="https://trustalgo.co/"><link rel="alternate" hreflang="it" href="https://trustalgo.co/it/"><link rel="alternate" hreflang="es" href="https://trustalgo.co/es/"><link rel="alternate" hreflang="fr" href="https://trustalgo.co/fr/"><link rel="alternate" hreflang="x-default" href="https://trustalgo.co/"><style>header{position:relative;z-index:20!important}.lang{position:relative;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.08em}.lang summary{cursor:pointer;list-style:none;padding:8px 10px;border:1px solid rgba(121,184,184,.28);color:#c8e6e4;white-space:nowrap}.lang summary::-webkit-details-marker{display:none}.lang summary:after{content:" \25BE"}.lang div{position:absolute;right:0;top:calc(100% + 6px);z-index:50;background:#0c1114;border:1px solid rgba(121,184,184,.28);min-width:140px}.lang div a{display:block;padding:12px 14px;color:#c3cbcf!important;text-decoration:none;font-size:13px;letter-spacing:.02em}.lang div a:hover,.lang div a[aria-current]{background:#1b3335;color:#e8ecef!important}.hdr-r{display:flex;align-items:center;gap:14px}@media(max-width:640px){.hdr-r .back{display:none}header nav{gap:10px!important}header .brand{gap:8px!important}.brand-name{letter-spacing:.1em!important;font-size:12px!important}.brand .mark{width:44px!important;height:44px!important}.nav-cta{text-align:center}table.cmd td:first-child{white-space:normal!important;width:34%!important;overflow-wrap:anywhere}}</style>
+<!--/L--></head>
+<body>
+  <div class="grid"></div>
+  <div class="glow"></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">
+        <img class="mark" src="/logo.png" alt="TrustAlgo Logo" />
+        <span class="brand-name">TRUSTALGO</span>
+      </a>
+      <nav>
+        <a class="hide" href="#how">Fonctionnement</a> <a class="hide" href="#results">Résultats</a> <a class="hide" href="#model">Modèle</a> <a class="hide" href="#security">Sécurité</a> <a class="hide" href="#faq">FAQ</a> <!--L--><details class="lang"><summary aria-label="Langue">FR</summary><div><a href="/?lang=en" hreflang="en" lang="en" onclick="try{localStorage.setItem('ta_lang','en')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'&lang=en').replace(/^&/,'?');this.hash=location.hash">English</a><a href="/it/" hreflang="it" lang="it" onclick="try{localStorage.setItem('ta_lang','it')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Italiano</a><a href="/es/" hreflang="es" lang="es" onclick="try{localStorage.setItem('ta_lang','es')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Español</a><a href="/fr/" hreflang="fr" lang="fr" aria-current="true" onclick="try{localStorage.setItem('ta_lang','fr')}catch(e){};this.search=(location.search.replace(/[?&]lang=[a-z]+/,'').replace(/^&/,'?')+'').replace(/^&/,'?');this.hash=location.hash">Français</a></div></details><!--/L--><a class="nav-cta" href="/fr/connect/?utm_source=nav">Connexion en 2 min</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div>
+          <p class="kicker">Hyperliquid · trading systématique</p>
+          <h1>Trading automatique<br />sur <span>Hyperliquid.</span></h1>
+          <p class="lede">TrustAlgo exécute des modèles de trading systématiques sur votre propre compte Hyperliquid. Notre API wallet peut ouvrir et clôturer des opérations. Il ne peut pas retirer. Vos fonds restent chez vous, vous pouvez arrêter à tout moment et chaque opération réelle est publiée.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="/fr/connect/?utm_source=hero">Connectez-vous en 2 minutes</a> <a class="btn btn-ghost" href="#results">Voir les résultats réels</a>
+          </div>
+          <p class="newbie">Une signature de votre wallet. Pas d'e-mail, pas de formulaire. Nouveau dans la crypto ? <a href="/fr/start/">Commencez par le guide du débutant &rarr;</a></p>
+          <div class="status">
+            <span class="dot"></span> <span>ÉTAT : <span class="hi">MOTEUR ACTIF</span></span> <span>|</span> <span>NOUVEAUX COMPTES : OUVERTS</span> <span>|</span> <span>MODÈLE : <span class="hi">v1.1 TREND + RANGE</span></span>
+          </div>
+        </div>
+        <aside class="panel" aria-label="Résultats réels">
+          <div class="panel-top">
+            <span>RÉSULTATS RÉELS</span> <span>DEPUIS JUIN 2026</span>
+          </div>
+          <div class="flow track">
+            <div class="node"><b>T3 2026</b><span><strong>+22,37 %</strong> net · 25 opérations · drawdown maximal &minus;2,91 %</span></div>
+            <div class="rail"></div>
+            <div class="node"><b>1 OCT &ndash; 15 NOV</b><span>15 opérations · 4 gagnantes, 11 perdantes · <strong>net positif</strong></span></div>
+            <div class="rail"></div>
+            <div class="node"><b>NOV 2026</b><span>22 opérations · 6 gagnantes, 16 perdantes · <strong>+0,6 %</strong></span></div>
+            <div class="rail"></div>
+                      </div>
+          <p class="panel-foot"><a href="/notes/november-2026/">Lire le dernier rapport (en anglais) &rarr;</a></p>
+        </aside>
+
+        <div class="spec" aria-label="Conditions principales">
+          <div><span>EXCHANGE</span><strong>Hyperliquid uniquement</strong></div>
+          <div><span>CONSERVATION</span><strong>Votre propre wallet</strong></div>
+          <div><span>PRIX</span><strong>20 % des nouveaux profits</strong></div>
+          <div><span>MINIMUM</span><strong>1 000 USDC</strong></div>
+        </div>
+      </section>
+
+      <section id="how" class="section-gap">
+        <p class="sec-label">01 — FONCTIONNEMENT</p>
+        <h2>Trois étapes. Votre compte, vos clés.</h2>
+        <div class="grid-3">
+          <article class="card">
+            <div class="idx">ÉTAPE 01</div>
+            <h3>Approvisionnez votre compte Hyperliquid</h3>
+            <p>Déposez au moins 1 000 USDC sur votre propre compte Hyperliquid. Les fonds ne passent jamais chez TrustAlgo. Jamais utilisé de wallet crypto ? <a href="/fr/start/">Guide du débutant &rarr;</a></p>
+          </article>
+          <article class="card">
+            <div class="idx">ÉTAPE 02</div>
+            <h3>Autorisez un API wallet</h3>
+            <p>Créez un API wallet sur Hyperliquid et connectez-le à TrustAlgo. Il peut passer et clôturer des ordres, il ne peut pas retirer, et vous pouvez le révoquer à tout moment. <a href="/fr/setup/">Guide pas à pas &rarr;</a></p>
+          </article>
+          <article class="card">
+            <div class="idx">ÉTAPE 03</div>
+            <h3>Suivez tout sur Telegram</h3>
+            <p>Le modèle trade automatiquement. Votre terminal Telegram affiche le solde, les positions ouvertes, l'historique des opérations et un rapport hebdomadaire.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="results" class="section-gap">
+        <p class="sec-label">02 — RÉSULTATS RÉELS</p>
+        <h2>Des résultats réels, publiés au fur et à mesure.</h2>
+        <p class="lede">Tous les chiffres ci-dessous proviennent du trading réel, pas d'un backtest. Les opérations perdantes sont incluses.</p>
+        <div class="tr-wrap">
+          <table class="tr">
+            <tr><th>PÉRIODE</th><th>EXCHANGE</th><th>OPÉRATIONS</th><th>GAGNANTES / PERDANTES</th><th>RÉSULTAT NET</th></tr>
+            <tr>
+              <td>23 juin &ndash; 29 sept. 2026<small>T3 2026</small></td>
+              <td>Hyperliquid</td>
+              <td class="num">25</td><td class="num">10 / 15</td>
+              <td class="num pos">+22,37 %<small>drawdown maximal &minus;2,91 %</small></td>
+            </tr>
+            <tr>
+              <td>1er oct. &ndash; 15 nov. 2026</td>
+              <td>Hyperliquid</td>
+              <td class="num">15</td><td class="num">4 / 11</td>
+              <td class="num pos">Positif<small>plus longue série de pertes : 8</small></td>
+            </tr>
+            <tr>
+              <td>Novembre 2026<small>mois complet, recoupe en partie la ligne précédente</small></td>
+              <td>Hyperliquid</td>
+              <td class="num">22</td><td class="num">6 / 16</td>
+              <td class="num pos">+0,6 %<small>drawdown maximal &minus;13,5 %</small></td>
+            </tr>
+          </table>
+        </div>
+        <p class="fine" style="margin-top:14px;color:var(--muted);font-size:13px;font-weight:300;">Les résultats nets incluent les frais de trading et excluent les paiements de funding. Le drawdown du T3 est mesuré sur les opérations clôturées ; le résultat et le drawdown de novembre sur la valeur du compte, funding compris. Depuis le lancement : 51 opérations clôturées, 16 gagnantes, 35 perdantes. Le modèle est conçu ainsi : de petites pertes, des gains moins fréquents mais plus importants.</p>
+        <div class="results-links">
+          <a href="/notes/november-2026/">Rapport de novembre 2026 (EN) &rarr;</a> <a href="/notes/live-results/">Rapport oct. &ndash; nov. (EN) &rarr;</a> <a href="/notes/performance-q3.html">Rapport T3 2026 (EN) &rarr;</a> <a href="/notes/by-design/">Pourquoi la plupart des opérations perdent (EN) &rarr;</a>
+        </div>
+      </section>
+
+      <section class="split section-gap" id="model">
+        <div>
+          <p class="sec-label">03 — MODÈLES</p>
+          <h2>Des modèles systématiques. Figés et audités.</h2>
+          <p class="lede">Chaque modèle passe en réel seulement après le même parcours : backtest sur des années de données, version figée, puis comparaison mensuelle entre réel et backtest. De nouveaux modèles ne sont ajoutés que s'ils le réussissent.</p>
+        </div>
+        <div class="principles">
+          <div>
+            <strong>MODÈLE ACTUEL</strong>
+            <p>v1.1: trend-following on BTC, ETH and SOL perpetuals, long and short, on hourly signals, plus range models on BTC and ETH that trade only while the trend model is flat. Every position is protected by a stop placed on Hyperliquid. <a href="/notes/by-design/">Trend &rarr;</a> <a href="/notes/range-models/">Range &rarr;</a></p>
+          </div>
+          <div>
+            <strong>RISQUE</strong>
+            <p>Le drawdown est contrôlé chaque heure, compte par compte, par rapport à des limites fixées à l'avance : vérification, puis exposition réduite de moitié, puis arrêt des nouvelles entrées.</p>
+          </div>
+          <div>
+            <strong>PRIX</strong>
+            <p>20 % du profit au-dessus du précédent plus haut de votre compte, facturés chaque trimestre. Pas d'abonnement, pas de frais d'activation. <a href="#pricing">Prix &rarr;</a></p>
+          </div>
+          <div>
+            <strong>TRANSPARENCE</strong>
+            <p>Les résultats réels sont publiés chaque mois, toutes opérations clôturées comprises. Chaque mois, le réel est comparé au backtest. <a href="/notes/live-audit/">Dernier audit (EN) &rarr;</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="split section-gap" id="story">
+        <div>
+          <p class="sec-label">04 — POURQUOI TRUSTALGO</p>
+          <h2>Conçu par un trader, pour remplacer les réveils nocturnes.</h2>
+        </div>
+        <div class="story">
+          <p>TrustAlgo n'est pas né comme un produit. Tout a commencé en <strong>2020</strong>, avec du trading manuel sur des exchanges centralisés.</p>
+          <p>Étudier et tester des stratégies est devenu une passion. Les exécuter à la main n'était pas tenable : il fallait surveiller les positions jour et nuit, avec des <strong>réveils en pleine nuit</strong> juste pour clôturer une opération.</p>
+          <p>Depuis <strong>un an et demi</strong>, tout ce travail vise un seul but : transformer des stratégies testées en un système qui les exécute exactement comme prévu, jour et nuit, sans que personne n'ait à rester éveillé.</p>
+          <p>TrustAlgo est ce système.</p>
+          <p class="sign">&mdash; LE FONDATEUR</p>
+        </div>
+      </section>
+
+      <section class="split section-gap" id="security">
+        <div>
+          <p class="sec-label">05 — SÉCURITÉ</p>
+          <h2>Ce que vous autorisez, et ce que devient la clé.</h2>
+          <p class="lede">Vous autorisez un API wallet, pas votre wallet principal. Sa clé n'est jamais stockée en clair. Voici ce qu'elle devient, étape par étape, dès que vous l'envoyez.</p>
+        </div>
+        <div class="principles">
+          <div>
+            <strong>1. TRANSMISSION</strong>
+            <p>La clé circule par une connexion chiffrée HTTPS/TLS directement vers le service d'inscription, isolé du reste.</p>
+          </div>
+          <div>
+            <strong>2. CHIFFREMENT</strong>
+            <p>Dès sa validation, la clé est chiffrée en mémoire par un chiffrement symétrique authentifié. Elle n'est jamais écrite dans les journaux.</p>
+          </div>
+          <div>
+            <strong>3. STOCKAGE</strong>
+            <p>La base de données ne conserve que la clé chiffrée. La clé maîtresse nécessaire au déchiffrement est conservée à part, hors de la base de données.</p>
+          </div>
+          <div>
+            <strong>4. EXÉCUTION</strong>
+            <p>La clé est déchiffrée en mémoire uniquement par le processus qui envoie les ordres à Hyperliquid, un instant avant la signature, puis effacée aussitôt.</p>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="scope">
+          <article>
+            <div class="idx" style="color:var(--accent-2)">VOUS GARDEZ</div>
+            <h3>Conservation et contrôle</h3>
+            <ul>
+              <li>Votre wallet principal et le droit de retrait</li>
+              <li>Vos USDC, sur votre compte Hyperliquid</li>
+              <li>Le droit de révoquer l'API wallet, à tout moment</li>
+            </ul>
+          </article>
+          <article>
+            <div class="idx" style="color:var(--accent)">TRUSTALGO FAIT</div>
+            <h3>L'exécution, rien d'autre</h3>
+            <ul>
+              <li>Ouvre et clôture des opérations sur BTC, ETH et SOL</li>
+              <li>Place un stop sur chaque position</li>
+              <li>Signale chaque opération sur Telegram</li>
+            </ul>
+          </article>
+          <article class="never">
+            <div class="idx" style="color:var(--accent)">TRUSTALGO NE PEUT PAS</div>
+            <h3>Toucher à vos fonds</h3>
+            <ul>
+              <li>Retirer ou déplacer vos fonds</li>
+              <li>Trader ailleurs que sur Hyperliquid</li>
+              <li>Voir ou utiliser la clé de votre wallet principal</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="section-gap">
+        <p class="sec-label">06 — FAQ</p>
+        <h2>Vos questions avant de commencer.</h2>
+        <div class="faq">
+          <details>
+            <summary>Je n'ai jamais utilisé de crypto. Puis-je participer ?</summary>
+            <p>Oui. Le <a href="/fr/start/">guide du débutant</a> part de zéro : créer un wallet, acheter des USDC, déposer sur Hyperliquid et créer l'API wallet. Comptez environ 45 minutes, une seule fois. En cas de blocage, demandez sur <a href="https://t.me/TrustAlgo_Terminal_Bot">Telegram</a>.</p>
+          </details>
+          <details>
+            <summary>Combien faut-il pour commencer ?</summary>
+            <p>Au moins 1 000 USDC sur votre compte Hyperliquid. Les soldes plus petits se heurtent aux tailles d'ordre minimales de Hyperliquid sur BTC, ETH et SOL. Vous les déposez depuis votre propre wallet, logiciel (MetaMask, Rabby) ou matériel (Ledger, Trezor). Le wallet doit contenir les USDC et quelques euros d'ETH, tous deux sur Arbitrum One : l'ETH paie les frais de réseau du transfert. Ensuite, trader sur Hyperliquid ne demande pas d'ETH.</p>
+          </details>
+          <details>
+            <summary>Combien ça coûte ?</summary>
+            <p>20 % des nouveaux profits. Chaque trimestre (1er janvier, 1er avril, 1er juillet, 1er octobre), TrustAlgo compare la valeur de votre compte à son précédent plus haut, hors dépôts et retraits. Si le compte est au-dessus, vous recevez une facture de 20 % de ce profit, avec 72 heures pour payer. Sinon, vous ne payez rien et les pertes doivent être récupérées avant tous nouveaux frais. Pas d'abonnement ni de frais d'activation ; les frais de trading de Hyperliquid s'appliquent. <a href="#pricing">Exemple &rarr;</a></p>
+          </details>
+          <details>
+            <summary>Quand puis-je commencer ?</summary>
+            <p>Maintenant. <a href="/fr/connect/?utm_source=faq">Connectez votre compte en 2 minutes</a> : une signature de votre wallet, puis appuyez sur Start dans le terminal Telegram. Pas d'e-mail ni de formulaire. Les comptes sont activés sous 24 heures.</p>
+          </details>
+          <details>
+            <summary>Je suis actif, mais il n'y a pas encore d'opérations. Y a-t-il un problème ?</summary>
+            <p>Probablement pas. Les modèles ne tradent que lorsque leurs conditions sont réunies : dans les backtests, environ 35 opérations par mois entre BTC, ETH et SOL, réparties de façon irrégulière ; plusieurs jours peuvent donc passer sans aucune. Consultez /status et /positions dans le terminal Telegram à tout moment ; un rapport hebdomadaire arrive tout seul.</p>
+          </details>
+          <details>
+            <summary>Puis-je retirer ou arrêter à tout moment ?</summary>
+            <p>Oui. Vos fonds restent sur votre compte Hyperliquid et seul votre wallet principal peut les retirer. Pour arrêter, demandez sur Telegram de suspendre les nouvelles opérations, ou révoquez l'API wallet sur <a href="https://app.hyperliquid.xyz/API" target="_blank" rel="noopener">app.hyperliquid.xyz/API</a>. Si vous le révoquez, les positions ouvertes restent sur votre compte et c'est à vous de les gérer. <a href="/fr/guide/#stop">Comment arrêter, pas à pas &rarr;</a></p>
+          </details>
+          <details>
+            <summary>À quelles pertes dois-je m'attendre ?</summary>
+            <p>Les pertes font partie de la méthode. La plupart des opérations se clôturent sur une petite perte prévue, et les longues séries de pertes sont normales. Dans les backtests depuis 2021, le drawdown le plus profond du modèle actuel a été d'environ 40 %, et les stress tests montrent qu'il peut dépasser 60 %. N'engagez que du capital que vous pouvez vous permettre de voir baisser. <a href="/notes/by-design/">À quoi s'attendre, en chiffres (EN) &rarr;</a></p>
+          </details>
+          <details>
+            <summary>Combien risque chaque opération ?</summary>
+            <p>La taille des positions suit des règles, pas des convictions. Les positions de tendance risquent environ 1,5&ndash;2 % du capital alloué à cette crypto, défini par leur stop. Les positions de range ont une taille fixe, avec un stop placé de sorte qu'une seule perte reste au maximum autour de 6 % du compte, à exposition standard. Le capital est réparti à 50 % BTC, 25 % ETH et 25 % SOL pour tous les comptes : c'est la répartition avec laquelle les modèles ont été testés.</p>
+          </details>
+          <details>
+            <summary>L'API wallet expire-t-il ?</summary>
+            <p>Oui. Les API wallets de Hyperliquid durent au maximum 180 jours ; choisissez donc MAX (180 jours) à la création. Le terminal Telegram vous prévient 7 jours et 24 heures avant l'expiration : envoyez /renew et suivez le lien pour le renouveler sur ce site avec une signature du wallet. Rien d'autre ne change.</p>
+          </details>
+          <details>
+            <summary>Comment résilier ?</summary>
+            <p>À tout moment, depuis le terminal Telegram : le modèle cesse d'ouvrir de nouvelles opérations. Si votre compte est ce jour-là au-dessus de son précédent plus haut, un relevé final couvre les frais accumulés jusque-là. Vos fonds n'ont jamais été chez TrustAlgo, il n'y a donc rien à retirer chez nous. <a href="/fr/guide/#stop">Comment arrêter &rarr;</a></p>
+          </details>
+          <details>
+            <summary>Que verrai-je après l'inscription ?</summary>
+            <p>Un terminal Telegram privé avec un menu à boutons (/menu) : solde, positions ouvertes avec entrée, stop et résultat, historique des opérations et frais accumulés, ainsi qu'un rapport hebdomadaire et un rapport mensuel. Il est disponible en anglais, italien, espagnol et français.</p>
+          </details>
+          <details>
+            <summary>D'autres modèles seront-ils ajoutés ?</summary>
+            <p>Oui, mais seulement des modèles qui réussissent le même parcours : des années de backtests, une version figée et des audits mensuels en réel. Les résultats réels de chaque modèle seront publiés séparément.</p>
+          </details>
+          <details>
+            <summary>Ma clé API est-elle en sécurité ?</summary>
+            <p>L'API wallet peut trader mais ne peut pas retirer, et sa clé est chiffrée dès réception et jamais stockée en clair. <a href="#security">Comment la clé est traitée &rarr;</a></p>
+          </details>
+        </div>
+      </section>
+
+      <section id="pricing" class="form-section">
+        <p class="sec-label">07 — PRIX</p>
+        <h2>20 % des nouveaux profits. Pas d'abonnement.</h2>
+        <p class="lede">Pas d'abonnement, pas de frais d'activation, pas de frais sur votre capital. À la fin de chaque trimestre, vous recevez vos résultats ; vous ne payez que si votre compte est au-dessus de son précédent plus haut.</p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="idx">TARIF</div>
+            <h3>20%</h3>
+            <p>Du profit au-dessus du précédent plus haut de votre compte, hors dépôts et retraits. Identique pour toutes les tailles de compte.</p>
+          </article>
+          <article class="card">
+            <div class="idx">QUAND</div>
+            <h3>Chaque trimestre</h3>
+            <p>1er janvier, 1er avril, 1er juillet et 1er octobre. Sans nouveau plus haut, rien à payer : les pertes doivent d'abord être récupérées.</p>
+          </article>
+          <article class="card">
+            <div class="idx">COMMENT</div>
+            <h3>72 heures pour payer</h3>
+            <p>Résultats, taux, montant et adresse de paiement arrivent dans votre terminal Telegram. Vous payez en USDC depuis Hyperliquid ou Arbitrum.</p>
+          </article>
+        </div>
+
+        <div class="prep">
+          <div>
+            <p class="idx">EXEMPLE</p>
+            <ul>
+              <li>Vous commencez avec 10 000 USDC et ajoutez 1 000 : votre seuil est de 11 000</li>
+              <li>Le trimestre se termine à 12 000 : profit 1 000, <strong>frais 200 USDC</strong>, nouveau seuil 12 000</li>
+              <li>Le trimestre suivant se termine à 11 500 : <strong>aucuns frais</strong>, et le seuil ne baisse pas</li>
+            </ul>
+          </div>
+          <div>
+            <p class="idx">COMMENT COMMENCER</p>
+            <ol>
+              <li><strong>Déposez au moins 1 000 USDC sur Hyperliquid</strong> depuis votre propre wallet, logiciel ou matériel. Il faut des USDC et un peu d'ETH, tous deux sur Arbitrum One. Nouveau dans la crypto ? <a href="/fr/start/">Guide du débutant</a>.</li>
+              <li><strong>Connectez-vous en 2 minutes</strong> sur <a href="/fr/connect/?utm_source=pricing">trustalgo.co/connect</a> : une signature, pas d'e-mail.</li>
+              <li><strong>Appuyez sur Start dans Telegram :</strong> votre compte est activé sous 24 heures.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div style="margin-top: 36px;">
+          <a class="btn btn-primary" href="/fr/connect/?utm_source=sito">Connectez-vous en 2 minutes</a> <a class="btn btn-ghost" href="https://t.me/TrustAlgo_Official" target="_blank" rel="noopener">Suivre les résultats réels</a>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site">
+      <div>
+        <strong>TrustAlgo</strong>
+        <p>Des modèles de trading systématiques sur Hyperliquid. Non-custodial : vos fonds ne quittent jamais votre compte.</p>
+      </div>
+      <div>
+        <strong>Explorer</strong>
+        <p><a href="/notes/november-2026/">Résultats réels (EN)</a><br /><a href="/notes/">Notes (EN)</a><br /><a href="/fr/start/">Guide du débutant</a><br /><a href="/fr/setup/">Guide de configuration</a><br /><a href="/fr/guide/">Guide client</a><br /><a href="/fr/official/">Canaux officiels</a></p>
+      </div>
+      <div>
+        <strong>Révoquer</strong>
+        <p>L'API wallet peut trader. Il ne peut pas retirer. Supprimez-le à tout moment sur <a href="https://app.hyperliquid.xyz/API" target="_blank" rel="noopener">app.hyperliquid.xyz/API</a>.</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p>Le support est sur Telegram : <a href="https://t.me/TrustAlgo_Terminal_Bot">TrustAlgo Terminal</a>. E-mail : <a href="mailto:info@trustalgo.co">info@trustalgo.co</a>. Annonces : canal <a href="https://t.me/TrustAlgo_Official" target="_blank" rel="noopener">TrustAlgo | Official</a>. Nous n'écrivons jamais en premier. <a href="/fr/official/">Canaux officiels</a></p>
+      </div>
+      <p class="risk">Le trading de futures perpétuels peut entraîner une perte en capital, y compris la totalité de votre dépôt. Les performances passées, réelles ou simulées, ne garantissent pas les résultats futurs. Ce site n'est ni un conseil en investissement, ni une sollicitation, ni une offre de compte géré. C'est vous qui autorisez l'API wallet et vous pouvez le révoquer.</p>
+    </footer>
+  </div>
+
+</body>
+</html>

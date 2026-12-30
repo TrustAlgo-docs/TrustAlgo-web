@@ -6,3 +6,13 @@ GitHub Pages non pubblica le cartelle che iniziano con "_": questi file restano 
 - `card/card_og.html` + `render_og3.py`: versione precedente delle card (senza barra dati).
 - `pagine/build*.py`: generatori delle note (`notes/...`), `home.py`, `setup.py`, `start.py`, `pages2.py`: generatori di home e guide.
   I percorsi dentro gli script puntano alla cartella di lavoro usata per crearli: vanno adattati prima di rilanciarli.
+
+## Lingue (IT / ES / FR)
+
+Le pagine inglesi sono gli originali. Quelle in `/it`, `/es`, `/fr` si creano da sole: non modificarle a mano.
+
+1. Modifica la pagina inglese (home, connect, start, setup, guide, official, billing).
+2. Aggiorna le frasi cambiate in `_strumenti/lingue/it.json`, `es.json`, `fr.json` (`python3 _strumenti/lingue/traduci.py --testi` elenca quelle mancanti).
+3. Lancia `python3 _strumenti/lingue/traduci.py`: riscrive tutte le lingue. Se manca una traduzione si ferma e la elenca.
+
+Il visitatore vede la lingua del browser finche' non ne sceglie una dal menu. Note e report (`/notes`) sono solo in inglese, la privacy in italiano e inglese.
