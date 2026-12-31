@@ -252,6 +252,11 @@
     table.tr tr:last-child td { border-bottom: 0; }
     table.tr td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     table.tr td.pos { color: var(--accent-2); font-weight: 500; }
+    table.tr td.neg { color: #d9a0a0; font-weight: 500; }
+    table.tr .bar { display: inline-block; vertical-align: middle; height: 8px; margin-left: 10px; background: var(--accent); opacity: .75; }
+    table.tr .bar.n { background: #d9a0a0; }
+    @media (max-width: 640px) { table.tr { min-width: 0; } table.tr .bar { display: none; } table.tr th:nth-child(2), table.tr td:nth-child(2) { display: none; } table.tr th, table.tr td { padding: 12px 12px; } }
+    table.tr tr.pend td { color: var(--muted); }
     table.tr td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
     .results-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.04em; }
     .story p { color: var(--muted); font-weight: 300; font-size: 16px; margin-bottom: 16px; max-width: 620px; }
@@ -362,32 +367,22 @@
       </section>
 
       <section id="results" class="section-gap">
-        <p class="sec-label">02 — RÉSULTATS RÉELS</p>
-        <h2>Des résultats réels, publiés au fur et à mesure.</h2>
-        <p class="lede">Tous les chiffres ci-dessous proviennent du trading réel, pas d'un backtest. Les opérations perdantes sont incluses.</p>
+        <p class="sec-label">02 — RÉSULTATS EN DIRECT</p>
+        <h2>Résultats en direct, mois par mois.</h2>
+        <p class="lede">Chaque chiffre ci-dessous provient du trading réel, pas d'un backtest. Les mois en perte sont inclus.</p>
         <div class="tr-wrap">
           <table class="tr">
-            <tr><th>PÉRIODE</th><th>OPÉRATIONS</th><th>GAGNANTES / PERDANTES</th><th>RÉSULTAT NET</th></tr>
-            <tr>
-              <td>23 juin &ndash; 29 sept. 2026<small>T3 2026</small></td>
-              <td class="num">25</td><td class="num">10 / 15</td>
-              <td class="num pos">+22,37 %<small>drawdown maximal &minus;2,91 %</small></td>
-            </tr>
-            <tr>
-              <td>1er oct. &ndash; 15 nov. 2026</td>
-              <td class="num">15</td><td class="num">4 / 11</td>
-              <td class="num pos">Positif<small>plus longue série de pertes : 8</small></td>
-            </tr>
-            <tr>
-              <td>Novembre 2026<small>mois complet, recoupe en partie la ligne précédente</small></td>
-              <td class="num">22</td><td class="num">6 / 16</td>
-              <td class="num pos">+0,6 %<small>drawdown maximal &minus;13,5 %</small></td>
-            </tr>
+            <tr><th>MOIS</th><th>PLATEFORME</th><th>RENDEMENT</th><th>DEPUIS LE 9 SEPT.</th></tr>
+            <tr class="pend"><td>Juin – août 2026<small>en direct sur Bybit · chiffres mensuels en cours d'ajout à partir des relevés de la plateforme</small></td><td>Bybit</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+            <tr><td>Septembre 2026</td><td>Hyperliquid</td><td class="num pos">+6,7 %<span class="bar" style="width:70px"></span></td><td class="num">+6,7 %</td></tr>
+            <tr><td>Octobre 2026</td><td>Hyperliquid</td><td class="num neg">&minus;4,4 %<span class="bar n" style="width:46px"></span></td><td class="num">+2,0 %</td></tr>
+            <tr><td>Novembre 2026</td><td>Hyperliquid</td><td class="num pos">+0,4 %<span class="bar" style="width:4px"></span></td><td class="num">+2,4 %</td></tr>
+            <tr><td>Décembre 2026<small>au 30 déc., mois non clôturé</small></td><td>Hyperliquid</td><td class="num neg">&minus;1,9 %<span class="bar n" style="width:20px"></span></td><td class="num">+0,5 %</td></tr>
           </table>
         </div>
-        <p class="fine" style="margin-top:14px;color:var(--muted);font-size:13px;font-weight:300;">Les résultats nets incluent les frais de trading et excluent les paiements de funding. Le drawdown du T3 est mesuré sur les opérations clôturées ; le résultat et le drawdown de novembre sur la valeur du compte, funding compris. Depuis le lancement : 51 opérations clôturées, 16 gagnantes, 35 perdantes. Le modèle est conçu ainsi : de petites pertes, des gains moins fréquents mais plus importants.</p>
+        <p class="fine" style="margin-top:14px;color:var(--muted);font-size:13px;font-weight:300;">Rendements sur la valeur du compte d'après l'historique de portefeuille Hyperliquid, après frais de trading et funding inclus. Compte Hyperliquid depuis le 9 septembre 2026 : +0,5 % sans dépôt ni retrait, 81 trades clôturés (19 gagnants), drawdown maximal −21,9 % (sommet le 9 déc., pas encore récupéré). Le compte fonctionne à 1,5 fois l'exposition standard : gains et pertes sont plus importants qu'avec le réglage par défaut. Des rapports antérieurs mesuraient certaines périodes sur les trades clôturés : ces chiffres les remplacent.</p>
         <div class="results-links">
-          <a href="/fr/notes/november-2026/">Rapport de novembre 2026 &rarr;</a> <a href="/fr/notes/">Tous les rapports &rarr;</a> <a href="/fr/notes/by-design/">Pourquoi la plupart des opérations perdent &rarr;</a>
+          <a href="/fr/notes/november-2026/">Rapport de novembre 2026 &rarr;</a> <a href="/fr/notes/">Tous les rapports &rarr;</a> <a href="/fr/notes/by-design/">Pourquoi la plupart des trades perdent &rarr;</a>
         </div>
       </section>
 
@@ -510,7 +505,7 @@
       </div>
       <div>
         <strong>Explorer</strong>
-        <p><a href="/fr/notes/november-2026/">Résultats réels</a><br /><a href="/fr/notes/">Notes</a><br /><a href="/fr/about/">Comment fonctionne TrustAlgo</a><br /><a href="/fr/start/">Guide du débutant</a><br /><a href="/fr/setup/">Guide de configuration</a><br /><a href="/fr/guide/">Guide client</a><br /><a href="/fr/official/">Canaux officiels</a><br /><a href="/fr/privacy/">Confidentialité</a></p>
+        <p><a href="/fr/#results">Résultats réels</a><br /><a href="/fr/notes/">Notes</a><br /><a href="/fr/about/">Comment fonctionne TrustAlgo</a><br /><a href="/fr/start/">Guide du débutant</a><br /><a href="/fr/setup/">Guide de configuration</a><br /><a href="/fr/guide/">Guide client</a><br /><a href="/fr/official/">Canaux officiels</a><br /><a href="/fr/privacy/">Confidentialité</a></p>
       </div>
       <div>
         <strong>Révoquer</strong>

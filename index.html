@@ -252,6 +252,11 @@
     table.tr tr:last-child td { border-bottom: 0; }
     table.tr td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
     table.tr td.pos { color: var(--accent-2); font-weight: 500; }
+    table.tr td.neg { color: #d9a0a0; font-weight: 500; }
+    table.tr .bar { display: inline-block; vertical-align: middle; height: 8px; margin-left: 10px; background: var(--accent); opacity: .75; }
+    table.tr .bar.n { background: #d9a0a0; }
+    @media (max-width: 640px) { table.tr { min-width: 0; } table.tr .bar { display: none; } table.tr th:nth-child(2), table.tr td:nth-child(2) { display: none; } table.tr th, table.tr td { padding: 12px 12px; } }
+    table.tr tr.pend td { color: var(--muted); }
     table.tr td small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
     .results-links { display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 16px; font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.04em; }
     .story p { color: var(--muted); font-weight: 300; font-size: 16px; margin-bottom: 16px; max-width: 620px; }
@@ -370,33 +375,21 @@
 
       <section id="results" class="section-gap">
         <p class="sec-label">02 — LIVE TRACK RECORD</p>
-        <h2>Live results, published as they happen.</h2>
-        <p class="lede">Every number below comes from live trading, not from a backtest. Losing trades are included.</p>
+        <h2>Live results, month by month.</h2>
+        <p class="lede">Every number below comes from live trading, not from a backtest. Losing months are included.</p>
         <div class="tr-wrap">
           <table class="tr">
-            <tr><th>PERIOD</th><th>TRADES</th><th>WON / LOST</th><th>NET RESULT</th></tr>
-            <tr>
-              <td>23 Jun &ndash; 29 Sep 2026<small>Q3 2026</small></td>
-              <td class="num">25</td><td class="num">10 / 15</td>
-              <td class="num pos">+22.37%<small>max drawdown &minus;2.91%</small></td>
-            </tr>
-            <tr>
-              <td>1 Oct &ndash; 15 Nov 2026</td>
-              <td class="num">15</td><td class="num">4 / 11</td>
-              <td class="num pos">Positive<small>longest losing streak: 8</small></td>
-            </tr>
-            <tr>
-              <td>November 2026<small>full month, overlaps the row above</small></td>
-              <td class="num">22</td><td class="num">6 / 16</td>
-              <td class="num pos">+0.6%<small>max drawdown &minus;13.5%</small></td>
-            </tr>
+            <tr><th>MONTH</th><th>VENUE</th><th>RETURN</th><th>SINCE 9 SEP</th></tr>
+            <tr class="pend"><td>June – August 2026<small>ran live on Bybit · monthly figures being added from the exchange records</small></td><td>Bybit</td><td class="num">&mdash;</td><td class="num">&mdash;</td></tr>
+            <tr><td>September 2026</td><td>Hyperliquid</td><td class="num pos">+6.7%<span class="bar" style="width:70px"></span></td><td class="num">+6.7%</td></tr>
+            <tr><td>October 2026</td><td>Hyperliquid</td><td class="num neg">&minus;4.4%<span class="bar n" style="width:46px"></span></td><td class="num">+2.0%</td></tr>
+            <tr><td>November 2026</td><td>Hyperliquid</td><td class="num pos">+0.4%<span class="bar" style="width:4px"></span></td><td class="num">+2.4%</td></tr>
+            <tr><td>December 2026<small>to 30 Dec, month not closed</small></td><td>Hyperliquid</td><td class="num neg">&minus;1.9%<span class="bar n" style="width:20px"></span></td><td class="num">+0.5%</td></tr>
           </table>
         </div>
-        <p class="fine" style="margin-top:14px;color:var(--muted);font-size:13px;font-weight:300;">Net results include trading fees and exclude funding payments. Q3 drawdown measured on closed trades; November result and drawdown on account value, including funding. Since launch: 51 closed trades, 16 won, 35 lost. That is how the model is designed to work: small losses, fewer but larger wins.</p>
+        <p class="fine" style="margin-top:14px;color:var(--muted);font-size:13px;font-weight:300;">Returns on account value from Hyperliquid's portfolio history, after trading fees and including funding. Hyperliquid account since 9 September 2026: +0.5% with no deposits or withdrawals, 81 closed trades (19 won), largest drawdown −21.9% (peak 9 Dec, not yet recovered). The account runs at 1.5× the default exposure, so gains and losses are larger than at the standard setting. Earlier reports measured some periods on closed trades: the figures here replace them.</p>
         <div class="results-links">
-          <a href="/notes/november-2026/">November 2026 report &rarr;</a>
-          <a href="/notes/">All reports &rarr;</a>
-          <a href="/notes/by-design/">Why most trades lose &rarr;</a>
+          <a href="/notes/november-2026/">November 2026 report &rarr;</a> <a href="/notes/">All reports &rarr;</a> <a href="/notes/by-design/">Why most trades lose &rarr;</a>
         </div>
       </section>
 
@@ -520,7 +513,7 @@
       </div>
       <div>
         <strong>Explore</strong>
-        <p><a href="/notes/november-2026/">Live results</a><br /><a href="/notes/">Notes</a><br /><a href="/about/">How TrustAlgo works</a><br /><a href="/start/">Beginner guide</a><br /><a href="/setup/">Setup guide</a><br /><a href="/guide/">Client guide</a><br /><a href="/official/">Official channels</a><br /><a href="/privacy/">Privacy</a></p>
+        <p><a href="/#results">Live results</a><br /><a href="/notes/">Notes</a><br /><a href="/about/">How TrustAlgo works</a><br /><a href="/start/">Beginner guide</a><br /><a href="/setup/">Setup guide</a><br /><a href="/guide/">Client guide</a><br /><a href="/official/">Official channels</a><br /><a href="/privacy/">Privacy</a></p>
       </div>
       <div>
         <strong>Revoke</strong>
